@@ -205,6 +205,11 @@
     GREEN: ["GREEN: no obvious trap", "That's not a promise. About half of these die too."]
   };
   var MEANS = [
+    [/^fake crowd/i, "A big holder count should mean lots of people. This one looks like one person with many wallets, who can sell them all at once."],
+    [/who bought still holds/i, "In a real crowd, a lot of people sell within minutes. When almost nobody does, it can be one person with many wallets."],
+    [/real buyers? in 24 hours/i, "Jupiter counts the buyers that don't look like bots. Here there are almost none."],
+    [/ever traded it/i, "Most of these wallets never bought it. Someone sent them the coin, and that makes the holder count look big."],
+    [/hold the same amount/i, "Real people buy different amounts. The same amount again and again is usually one person."],
     [/sniped own launch|dev bought .*at launch/i, "The dev bought its own coin right at launch. If those coins were moved, they can sit in other wallets and still be dumped."],
     [/sniped in first/i, "These wallets bought in the first seconds, mostly bots. They paid the least and can sell on you any time."],
     [/serial launcher|dev created \d+ coins?, \d+ dead/i, "The same wallet launches coin after coin, and they die."],
