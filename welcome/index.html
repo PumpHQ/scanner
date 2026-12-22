@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pump HQ Scanner: three steps to your first colors</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0718">
+<link rel="icon" href="../assets/favicon.png">
+<style>
+  :root { --bg: #0b0714; --bg2: #140b24; --card: rgba(24, 15, 42, .78); --line: rgba(160, 120, 255, .18); --text: #f1eefb; --muted: #b3abcb;
+          --neon: #7cff4f; --red: #ff5d6c; --orange: #ff9a4d; --green: #2fd18b; --amber: #ffcf5a; --pink: #ff6fb3; --purple: #b18cff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--text); font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+         background: radial-gradient(900px 480px at 80% -8%, rgba(123, 63, 214, .38), transparent 60%),
+                     linear-gradient(180deg, var(--bg2) 0%, var(--bg) 45%, #07050d 100%); min-height: 100vh; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 18px 56px; }
+  a { color: #8fd8ff; }
+  header { display: flex; align-items: center; gap: 10px; padding: 16px 0 8px; font-weight: 800; font-size: 15px; }
+  header img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 0 0 1px var(--line); }
+  h1 { font-size: clamp(29px, 6vw, 42px); line-height: 1.1; letter-spacing: -1px; margin: 8px 0 8px; font-weight: 800; }
+  .lead { color: #d8d1ec; margin: 0 0 20px; font-size: 17px; }
+  .phone { padding: 15px 16px 16px; border-radius: 14px; border: 1px solid rgba(255, 207, 90, .45); background: rgba(255, 207, 90, .09); margin: 0 0 22px; }
+  .phone h2 { margin: 0 0 6px; font-size: 20px; color: var(--amber); }
+  .phone p { margin: 0 0 10px; font-size: 15.5px; }
+  .addr { display: block; font: 700 17px/1.4 ui-monospace, Consolas, monospace; color: #fff; word-break: break-all; margin: 0 0 12px; }
+  html:not(.is-phone) .phone-only { display: none; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 11px 18px; border-radius: 12px;
+         font-family: inherit; font-weight: 800; font-size: 16px; line-height: 1.2; text-decoration: none; border: 0; cursor: pointer; background: var(--neon); color: #0b1a05; }
+  .btn.alt { background: rgba(255, 255, 255, .07); color: var(--text); border: 1px solid var(--line); }
+  .is-phone .btn { width: 100%; }
+  .step { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 18px 18px 66px; margin: 0 0 12px; }
+  .step::before { content: attr(data-n); position: absolute; left: 18px; top: 18px; width: 34px; height: 34px; border-radius: 10px; display: grid;
+                  place-items: center; font-weight: 800; color: #0b1a05; background: var(--neon); }
+  .step h2 { margin: 3px 0 4px; font-size: 20px; }
+  .step p { margin: 0 0 12px; color: #d8d1ec; }
+  .step small { display: block; color: var(--muted); font-size: 14px; margin-top: 10px; }
+  .is-phone .step { padding-left: 18px; padding-top: 62px; }
+  h2.sec { font-size: 23px; margin: 36px 0 12px; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+  .c { background: var(--card); border: 1px solid var(--line); border-left: 4px solid currentColor; border-radius: 12px; padding: 11px 13px; font-weight: 700; }
+  .c span { display: block; color: var(--muted); font-weight: 500; font-size: 14.5px; }
+  details { border-top: 1px solid var(--line); padding: 12px 2px; }
+  details:last-of-type { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 700; }
+  details p { margin: 7px 0 0; color: var(--muted); font-size: 15px; }
+  footer { color: var(--muted); font-size: 13px; margin-top: 26px; }
+  code { background: rgba(255, 255, 255, .08); border-radius: 5px; padding: 1px 6px; font-family: ui-monospace, Consolas, monospace; font-size: 14.5px; }
+</style>
+<script>
+  if (/iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent)) document.documentElement.className = "is-phone";
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="../assets/mascot.png" alt="">Pump HQ Scanner</header>
+  <h1>Three steps to your first colors</h1>
+  <p class="lead">Most people are done within 10 minutes.</p>
+
+  <div class="phone phone-only">
+    <h2>Now switch to your computer</h2>
+    <p>The Scanner runs in Chrome, Brave or Edge on a computer, so the steps below happen there. Open this address on it:</p>
+    <span class="addr">pumphq.github.io/scanner/welcome</span>
+    <button class="btn" id="send" type="button">Send it to my computer</button>
+  </div>
+
+  <div class="step" data-n="1">
+    <h2>Copy your key</h2>
+    <p>It's on Whop, under Pump HQ Scanner, then <b>Software</b>. It starts with <code>P-</code>.</p>
+    <a class="btn" href="https://whop.com/t-1fcf/exp_ANriOuTFNEp5Ua/app/" target="_blank" rel="noopener">Open my key on Whop</a>
+    <small>Whop shows a price instead of a key? You're signed in with a different email. If you paid with Apple Pay or Google Pay, sign in with the email on
+      your receipt.<br>No key yet? <a href="https://whop.com/checkout/plan_qbBLfRcK1e0cu?utm_source=welcome_page">Start your free day</a> ($0 today, then $14.99 a week,
+      cancel any time).</small>
+  </div>
+
+  <div class="step" data-n="2">
+    <h2>Add the Scanner to your browser</h2>
+    <p>One click in the Chrome Web Store. Already added it? Go to step 3.</p>
+    <a class="btn" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej" target="_blank" rel="noopener">Open the Chrome Web Store</a>
+    <small>Works the same in Brave. In Edge the button says <b>Get</b>, then <b>Allow</b>. On a Mac use Chrome, Brave or Edge, not Safari.</small>
+  </div>
+
+  <div class="step" data-n="3">
+    <h2>Paste the key, then open Pulse</h2>
+    <p>Click the puzzle piece at the top right of your browser, then <b>Pump HQ Scanner</b>. Paste the key, press <b>Activate</b>, and open Axiom Pulse.</p>
+    <a class="btn" href="https://axiom.trade/pulse" target="_blank" rel="noopener">Open Axiom Pulse</a>
+    <small>Pulse was already open? Refresh that tab once. New coins get their colors a few seconds after they show up.</small>
+  </div>
+
+  <h2 class="sec">What the colors mean</h2>
+  <div class="cols">
+    <div class="c" style="color:var(--red)">Red<span>Most of this dev's coins died.</span></div>
+    <div class="c" style="color:var(--orange)">Orange<span>A copy of an older coin.</span></div>
+    <div class="c" style="color:var(--purple)">Purple<span>Pretends to be a celebrity's or brand's coin.</span></div>
+    <div class="c" style="color:var(--green)">Green<span>The first coin with that name. Not the same as safe.</span></div>
+    <div class="c" style="color:var(--pink)">Pink<span>Leading a story lots of devs are launching on right now. Runs more, dumps more.</span></div>
+    <div class="c" style="color:#8b8d94">No color<span>Nothing was flagged. Also not the same as safe.</span></div>
+  </div>
+
+  <h2 class="sec">Try this first</h2>
+  <p class="lead" style="margin-bottom:0">Click any coin and stay on it for 5 seconds. The trap check runs by itself and tells you RED, YELLOW or GREEN, with the reasons. Most new coins
+    come back RED. That's normal: most new coins are bad.</p>
+
+  <h2 class="sec">Something's not right?</h2>
+  <details><summary>No colors on Pulse</summary><p>Refresh the Pulse tab. Then click the Scanner's icon: it says whether your key is active and whether it can see the coin rows. One key works on one
+    computer at a time; after switching computers it can take up to 2 hours.</p></details>
+  <details><summary>"That key isn't valid"</summary><p>Copy it again from Whop, under Pump HQ Scanner, then Software. It starts with P-.</p></details>
+  <details><summary>"Your payment didn't go through"</summary><p>Your bank turned the charge down. Fix the card on <a href="https://whop.com/@me/settings/memberships">Whop's membership
+    page</a>, then press Activate again. Whop also retries by itself for about 5 days, and then the membership ends.</p></details>
+  <details><summary>I want to cancel</summary><p>On Whop: your profile, then <a href="https://whop.com/@me/settings/orders/">Orders</a>, pick Pump HQ Scanner, then Cancel membership. You keep it until the time you
+    paid for runs out.</p></details>
+  <details><summary>Still stuck</summary><p>Message us on Whop with a screenshot and we'll sort it out: <a href="https://whop.com/t-1fcf/support/">open the support chat</a>.</p></details>
+
+  <footer>Read-only: it never asks for your wallet, your seed phrase or a signature. Nothing here is financial advice. <a href="../privacy.html">Privacy</a> · © 2026 Pump HQ</footer>
+</div>
+<script>
+  var b = document.getElementById("send"), url = "https://pumphq.github.io/scanner/welcome/";
+  function said(t) { b.textContent = t; setTimeout(function () { b.textContent = "Send it to my computer"; }, 4000); }
+  function copy() {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { said("Link copied. Paste it to yourself."); }, function () { said("Type the address above on your computer"); });
+    } else { said("Type the address above on your computer"); }
+  }
+  b.addEventListener("click", function () {
+    if (!navigator.share) { copy(); return; }
+    navigator.share({ title: "Pump HQ Scanner setup", text: "Open this on my computer:", url: url }).catch(function (e) { if (!e || e.name !== "AbortError") copy(); });
+  });
+</script>
+</body>
+</html>

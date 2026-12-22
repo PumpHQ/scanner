@@ -171,16 +171,16 @@
 
   <header class="hero" id="top">
     <div>
-      <span class="pill"><i></i> For Axiom Pulse &amp; Terminal Trenches · Chrome, Brave &amp; Edge</span>
+      <span class="pill"><i></i> For your computer · Axiom Pulse &amp; Terminal Trenches · Chrome, Brave &amp; Edge</span>
       <h1>See who you're dealing with <span class="glow">before you buy.</span></h1>
       <p class="lead">Pump HQ Scanner labels every coin on Axiom's Pulse and Terminal's Trenches by its dev's record: serial ruggers, farmers,
-         copycats and OGs, the moment it shows up.</p>
+         copycats and OGs, seconds after it shows up.</p>
       <div class="cta">
         <a class="btn primary" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej" target="_blank" rel="noopener">Add to Chrome</a>
         <a class="btn ghost" href="https://whop.com/checkout/plan_qbBLfRcK1e0cu">Try it free for 1 day</a>
       </div>
-      <p class="fine">v2.2.4 · Now on the Chrome Web Store, works in Brave and Edge too · Read-only: it never touches your wallet</p>
-      <p class="fine">🆕 <a href="pro/" style="color:var(--amber)">Scanner Pro</a>: see who bought the launch, with an alert the second they sell.</p>
+      <p class="fine">v2.2.4 · On the Chrome Web Store, works in Brave and Edge too · Not for phones · Read-only: it never touches your wallet</p>
+      <p class="fine">🆕 <a href="pro/" style="color:var(--amber)">Scanner Pro</a>: see who bought the launch, with an alert seconds after they sell.</p>
     </div>
     <div class="hero-art"><div class="mascot"><img src="assets/mascot.png" alt="The Pump HQ chef"></div></div>
   </header>
@@ -204,8 +204,8 @@
       <p class="sub">All of it runs on your Scanner key from Pump HQ on Whop. Members get the member price.</p>
       <div class="grid">
         <div class="card"><div class="icon">🛡</div><h3>Trap checks</h3><p>Snipers, bundles, whale flippers: RED / YELLOW / GREEN in seconds, right from the row.</p></div>
-        <div class="card"><div class="icon">🔥</div><h3>Really good devs</h3><p>Devs with real pumps in the last 30 hours who aren't farming, tracked for you and refreshed every 15 minutes. A record of recent pumps, not a promise about the next coin.</p></div>
-        <div class="card"><div class="icon">🔔</div><h3>Launch alerts</h3><p>A pop-up the moment a dev you track launches a new coin.</p></div>
+        <div class="card"><div class="icon">🔥</div><h3>Devs who pumped recently</h3><p>When a dev has two real pumps in the last 30 hours and isn't farming, they're tracked for you. The bar is high, so the list is often empty. A record of recent pumps, not a promise about the next coin.</p></div>
+        <div class="card"><div class="icon">🔔</div><h3>Launch alerts</h3><p>A pop-up when a dev you track launches a new coin. It listens to a free public feed that misses some launches, so don't rely on it alone.</p></div>
         <div class="card"><div class="icon">⏱</div><h3>60-second check</h3><p>Where their new coin's price sits one minute in.</p></div>
       </div>
     </div>
@@ -224,7 +224,7 @@
 
   <section id="install">
     <div class="kicker">INSTALL</div>
-    <h2>Up and running in a minute</h2>
+    <h2>Up and running in minutes</h2>
     <p class="sub">The Scanner is on the Chrome Web Store: one click in Chrome, Brave or Edge, no Developer mode, and the store keeps it updated.</p>
     <div class="cta" style="margin: -16px 0 28px;"><a class="btn primary" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej" target="_blank" rel="noopener">Add to Chrome</a> <a class="btn ghost" href="https://whop.com/checkout/plan_qbBLfRcK1e0cu">Try it free for 1 day</a></div>
     <ol class="steps">
@@ -245,16 +245,16 @@
       <details><summary>Is it safe?</summary><p>It's read-only. It never reads your wallet, never signs anything and never trades. Since version 2.0.0 the extension holds no logic of its own: it sends the coin addresses on your screen to the Pump HQ server and draws the colours that come back. The <a href="privacy.html">privacy policy</a> lists exactly what it sends and where.</p></details>
       <details><summary>Do I need Developer mode?</summary><p>Not anymore. Install it from the <a href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej" target="_blank" rel="noopener">Chrome Web Store</a> and leave Developer mode off. Only the file version needs it: if you use that one, leave Developer mode on, or the extension turns off.</p></details>
       <details><summary>How do I check the file I downloaded is the real one?</summary><p>This is only for the file version; the store copy comes straight from Google. Every release has one fingerprint. Check the zip in PowerShell with <code>Get-FileHash pumphq-scanner.zip</code> (Mac/Linux: <code>shasum -a 256 pumphq-scanner.zip</code>) and compare it with the SHA-256 under "Rather install from a file?" above. If it doesn't match, you didn't get it from here: delete it.</p></details>
-      <details><summary>What does it send, exactly?</summary><p>Three things, all to the Pump HQ server: your Scanner key, the addresses of the coins on your Pulse or Trenches screen (that's how it gets the colours back), and a random install ID made on your computer so one key can't be shared. Prices and candles for the coin panel come from DexScreener and GeckoTerminal. Nothing else leaves your browser: no wallet, no balances, no browsing. The <a href="privacy.html">privacy policy</a> has the full list.</p></details>
+      <details><summary>What does it send, exactly?</summary><p>To the Pump HQ server: your Scanner key, the addresses of the coins on your Pulse or Trenches screen and of the coins you trap-check (that's how it gets the colours and verdicts back), and a random install ID made on your computer so one key can't be shared, with the version number. Prices and candles for the coin panel come from DexScreener and GeckoTerminal. Nothing else leaves your browser: no wallet, no balances, no browsing. The <a href="privacy.html">privacy policy</a> has the full list.</p></details>
       <details><summary>How do updates work?</summary><p>The Chrome Web Store copy updates itself. On the file version, the popup tells you when there's a new version: download it again, extract it over the same folder, and hit the reload arrow on the extensions page. Your settings and key stay put either way.</p></details>
-      <details><summary>How do I get a Scanner key?</summary><p>Scanner keys are a weekly subscription on Whop (Scanner, Pro or Pro+), and everything in the Scanner runs on one. The Scanner plan starts with 1 day free. Pump HQ members can go monthly instead: get the <a href="https://whop.com/checkout/plan_rBqKgAQQtG9NG">monthly plan here</a> and skip the setup fee with the code from the group.</p></details>
+      <details><summary>How do I get a Scanner key?</summary><p>On Whop, and everything in the Scanner runs on one. The Scanner is $14.99 a week or <a href="https://whop.com/checkout/plan_aYs2awnUngBcQ">$29.99 a month</a> (about half the price of paying weekly), and both start with 1 day free. Pro and Pro+ are weekly. Pump HQ members get every plan at the weekly price per month: your links are in your Whop messages.</p></details>
       <details><summary>Does a GREEN trap check mean it's safe to buy?</summary><p>No. It means no obvious traps were found. Most pump.fun coins still die, so size small and never trade money you can't lose. Nothing here is financial advice.</p></details>
     </div>
   </section>
 
   <div class="band">
     <h2>Stop getting rugged. Start seeing it coming.</h2>
-    <p class="sub" style="margin:0 auto">Takes a minute to set up.</p>
+    <p class="sub" style="margin:0 auto">Takes a few minutes to set up. On your computer, not your phone.</p>
     <div class="cta"><a class="btn primary" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej" target="_blank" rel="noopener">Add to Chrome</a><a class="btn ghost" href="https://whop.com/checkout/plan_qbBLfRcK1e0cu">Try it free for 1 day</a></div>
   </div>
 

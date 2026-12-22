@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pump HQ Scanner: see who launched it before you buy it</title>
+<meta name="description" content="Puts the dev's record right on new coins on Axiom. For your computer: Chrome, Brave or Edge. First day free.">
+<meta property="og:title" content="See who launched it before you buy it">
+<meta property="og:description" content="Pump HQ Scanner puts the dev's record right on new coins on Axiom. For your computer. First day free.">
+<meta property="og:image" content="https://pumphq.github.io/scanner/assets/og.png">
+<meta property="og:url" content="https://pumphq.github.io/scanner/start/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0718">
+<link rel="icon" href="../assets/favicon.png">
+<style>
+  :root {
+    --bg: #0b0714; --bg2: #140b24; --card: rgba(24, 15, 42, .78); --line: rgba(160, 120, 255, .18);
+    --text: #f1eefb; --muted: #b3abcb; --neon: #7cff4f; --red: #ff5d6c; --orange: #ff9a4d; --green: #2fd18b; --amber: #ffcf5a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--text); font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+         background: radial-gradient(900px 480px at 80% -8%, rgba(123, 63, 214, .38), transparent 60%),
+                     linear-gradient(180deg, var(--bg2) 0%, var(--bg) 45%, #07050d 100%); min-height: 100vh; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 0 18px 48px; }
+  a { color: #8fd8ff; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 0 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; color: var(--text); text-decoration: none; }
+  .brand img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 0 0 1px var(--line); }
+  .where { font-size: 12.5px; font-weight: 700; color: #0b1a05; background: var(--neon); border-radius: 999px; padding: 5px 11px; white-space: nowrap; }
+  h1 { font-size: clamp(31px, 8.6vw, 46px); line-height: 1.07; letter-spacing: -1.1px; margin: 10px 0 10px; font-weight: 800; }
+  .lead { font-size: 17px; color: #d8d1ec; margin: 0 0 14px; }
+  .lead b { color: var(--red); }
+  .row { position: relative; margin: 0 0 16px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255, 93, 108, .45); background: #0b0c10; }
+  .row img { display: block; width: 100%; height: auto; }
+  .call { display: flex; align-items: center; gap: 10px; padding: 10px 14px 12px; font-weight: 800; font-size: 19px; line-height: 1.25; }
+  .call small { display: block; font-weight: 500; font-size: 13.5px; color: var(--muted); }
+  .btn { display: flex; align-items: center; justify-content: center; text-align: center; width: 100%; min-height: 54px; padding: 12px 18px;
+         border-radius: 13px; font-family: inherit; font-weight: 800; font-size: 18px; line-height: 1.2; text-decoration: none; border: 0; cursor: pointer; }
+  .btn.go { background: var(--neon); color: #0b1a05; box-shadow: 0 8px 26px rgba(124, 255, 79, .25); }
+  .btn.alt { background: rgba(255, 255, 255, .06); color: var(--text); border: 1px solid var(--line); font-size: 16px; min-height: 48px; margin-top: 10px; }
+  .fine { color: var(--muted); font-size: 14px; margin: 9px 0 0; text-align: center; }
+  .phone { margin: 16px 0 0; padding: 13px 15px 15px; border-radius: 14px; border: 1px solid rgba(255, 207, 90, .4); background: rgba(255, 207, 90, .08); }
+  .phone b { color: var(--amber); }
+  .phone p { margin: 0; font-size: 15px; }
+  .addr { display: block; margin-top: 8px; font: 600 14px/1.4 ui-monospace, Consolas, monospace; color: #fff; word-break: break-all; }
+  html:not(.is-phone) .phone-only { display: none; }
+  h2 { font-size: 24px; letter-spacing: -.4px; margin: 38px 0 12px; line-height: 1.2; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin: 0 0 12px; }
+  .card img { display: block; width: 100%; height: auto; }
+  .card div { padding: 11px 14px 14px; }
+  .card h3 { margin: 0 0 3px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .o { color: var(--orange); } .r { color: var(--red); } .g { color: var(--green); }
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .plan { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; text-decoration: none; color: var(--text); display: block; }
+  .plan.best { border-color: rgba(124, 255, 79, .55); }
+  .plan strong { display: block; font-size: 25px; letter-spacing: -.5px; line-height: 1.2; }
+  .plan span { color: var(--muted); font-size: 14px; display: block; }
+  .plan em { font-style: normal; font-weight: 800; color: var(--neon); font-size: 14.5px; display: block; margin-top: 8px; }
+  ol { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+  ol li { counter-increment: s; position: relative; padding: 0 0 14px 44px; color: #ddd6f0; }
+  ol li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
+                  font-weight: 800; color: #0b1a05; background: var(--neon); }
+  ol b { color: #fff; }
+  .honest { border-radius: 14px; border: 1px solid var(--line); background: rgba(0, 0, 0, .28); padding: 15px 16px; }
+  .honest p { margin: 0 0 9px; font-size: 15px; color: #d8d1ec; } .honest p:last-child { margin: 0; }
+  details { border-top: 1px solid var(--line); padding: 12px 2px; }
+  details:last-of-type { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 700; }
+  details p { margin: 7px 0 0; color: var(--muted); font-size: 15px; }
+  footer { color: var(--muted); font-size: 13px; margin-top: 26px; text-align: center; }
+</style>
+<script>
+  if (/iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent)) document.documentElement.className = "is-phone";
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="../"><img src="../assets/mascot.png" alt="" width="34" height="34">Pump HQ Scanner</a>
+    <span class="where">For your computer</span>
+  </header>
+
+  <h1>See who launched it before you buy it.</h1>
+  <p class="lead">It puts the dev's record right on new coins on Axiom. <b>Red</b> means most of that dev's coins already died.</p>
+
+  <div class="row">
+    <img src="../assets/start_rug.webp" width="640" height="175" alt="A coin row on Axiom Pulse with a red edge and the tags: dev: 47 of 47 dead, 60 launches">
+    <div class="call"><span aria-hidden="true">☠️</span><span class="r">This dev: 47 of 47 coins dead.<small>A real row on Axiom Pulse. The tag shows up by itself.</small></span></div>
+  </div>
+
+  <a class="btn go" href="https://whop.com/checkout/plan_qbBLfRcK1e0cu?utm_source=start_page">Start my free day</a>
+  <p class="fine">$0 today. Then $14.99 a week, or $29.99 a month. Cancel any time.</p>
+
+  <div class="phone phone-only">
+    <p><b>On your phone right now?</b> It runs on a computer, in Chrome, Brave or Edge, not on phones. The free day lasts 24 hours from the moment you
+    start it, so if you're not at your computer yet, send yourself the link and start it there.</p>
+    <button class="btn alt" id="send" type="button">Send it to my computer</button>
+    <span class="addr" id="addr">pumphq.github.io/scanner/start</span>
+  </div>
+
+  <h2>What it shows you</h2>
+  <div class="card"><img src="../assets/start_copy.webp" width="645" height="175" loading="lazy" alt="A coin row with an orange edge and the tag: copy of $DEGEN ($34.30M), different X">
+    <div><h3 class="o">Copycats</h3><p>A newer coin using an older coin's name, and whether its X account is a different one.</p></div></div>
+  <div class="card"><img src="../assets/start_trap.webp" width="569" height="521" loading="lazy" alt="A trap check: RED, trap signs found. 97% sniped in the first 30 seconds by 69 wallets, dev created 63 coins, 48 dead">
+    <div><h3 class="r">Trap checks</h3><p>Open a coin and stay on it for 5 seconds. You get RED, YELLOW or GREEN with the reasons: snipers, bundles, the dev's history.</p></div></div>
+
+  <h2>What it won't do</h2>
+  <div class="honest">
+    <p><b>It won't tell you what to buy.</b> It shows you what's wrong with a coin. The choice stays yours.</p>
+    <p><b>Most checks come back RED,</b> because most new coins are bad: about 8 in 10 coins our members checked since mid-October.</p>
+    <p><b>GREEN isn't a promise.</b> Within a day, 71% of RED coins were dead or dumped, and so were 51% of GREEN ones (3,642 RED and 143 GREEN coins,
+    October to mid-November 2026).</p>
+  </div>
+
+  <h2>What it costs</h2>
+  <div class="plans">
+    <a class="plan" href="https://whop.com/checkout/plan_qbBLfRcK1e0cu?utm_source=start_page"><strong>$14.99</strong><span>a week, first day free</span><em>Start weekly →</em></a>
+    <a class="plan best" href="https://whop.com/checkout/plan_aYs2awnUngBcQ?utm_source=start_page"><strong>$29.99</strong><span>a month, first day free. About half the price of paying weekly.</span><em>Start monthly →</em></a>
+  </div>
+  <p class="fine">Whop takes the payment and adds sales tax where it applies. Want live alerts when a coin's insiders sell? <a href="../pro/">See Pro</a>.</p>
+
+  <h2>What happens after you start</h2>
+  <ol>
+    <li><b>Whop asks for an email and a card.</b> Use an email you can open on your computer: that's how you sign in there to get your key.</li>
+    <li><b>On your computer, open <a href="../welcome/">pumphq.github.io/scanner/welcome</a>.</b> It has the three clicks: your key, the tool, paste.</li>
+    <li><b>Open Axiom Pulse.</b> New coins get their colors a few seconds after they show up. Most people have a working key within 10 minutes of paying.</li>
+  </ol>
+
+  <h2>Good to know</h2>
+  <details><summary>Is it safe?</summary><p>It's read-only. It never asks for your wallet, your seed phrase or a signature, and it never trades. The <a href="../privacy.html">privacy
+    policy</a> lists exactly what it sends.</p></details>
+  <details><summary>Does it work on a phone or an iPad?</summary><p>No. It works inside Axiom, pump.fun and Terminal in Chrome, Brave or Edge on a computer. A Mac is fine, but not Safari.</p></details>
+  <details><summary>How do I cancel?</summary><p>On Whop: your profile, then Orders, pick Pump HQ Scanner, then Cancel membership. You keep it until the time you paid for runs out. Cancel
+    during the free day and you're never charged.</p></details>
+  <details><summary>How many trap checks do I get?</summary><p>50 a day, on the free day too. Colors on Pulse don't count toward that.</p></details>
+
+  <p style="margin:26px 0 0"><a class="btn go" href="https://whop.com/checkout/plan_qbBLfRcK1e0cu?utm_source=start_page">Start my free day</a></p>
+  <footer>Not made by or connected to Axiom, Terminal or pump.fun. Nothing here is financial advice.<br>
+    "Dead" means the coin never graduated and sits near its launch price. <a href="../privacy.html">Privacy</a> · © 2026 Pump HQ</footer>
+</div>
+<script>
+  // "Send it to my computer": the phone's own share sheet (messages, mail, notes); where there isn't one, copy the address.
+  var b = document.getElementById("send"), url = "https://pumphq.github.io/scanner/start/";
+  function said(t) { b.textContent = t; setTimeout(function () { b.textContent = "Send it to my computer"; }, 4000); }
+  function copy() {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { said("Link copied. Paste it to yourself."); }, function () { said("Type the address below on your computer"); });
+    } else { said("Type the address below on your computer"); }
+  }
+  b.addEventListener("click", function () {
+    if (!navigator.share) { copy(); return; }
+    navigator.share({ title: "Pump HQ Scanner", text: "Open this on my computer:", url: url }).catch(function (e) { if (!e || e.name !== "AbortError") copy(); });
+  });
+</script>
+</body>
+</html>
