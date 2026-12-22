@@ -32,6 +32,8 @@ within 15 minutes:
 | Under 5 minutes old | 66% |
 | 1 to 4 hours old | 29% (only 49 coins) |
 
+What every icon on Axiom means, and when it turns red: https://pumphq.github.io/scanner/icons/
+
 All numbers, and what each one means: https://pumphq.github.io/scanner/numbers/
 
 ## Good to know

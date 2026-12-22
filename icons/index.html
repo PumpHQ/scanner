@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Axiom Pulse icons explained: what every number means and when it turns red</title>
+<link rel="canonical" href="https://pumphq.github.io/scanner/icons/">
+<meta name="description" content="The chef hat, ghost, crosshair, boxes, leaf and DS next to a coin on Axiom, in plain words. We read 2,052 rows to see when each number turns red.">
+<meta property="og:title" content="What every icon on Axiom means, and when it turns red">
+<meta property="og:description" content="The dev can hold 20% of a coin and the number is still green. All the icons in plain words, from 2,052 real rows.">
+<meta property="og:image" content="https://pumphq.github.io/scanner/assets/og_icons.png">
+<meta property="og:url" content="https://pumphq.github.io/scanner/icons/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0718">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../assets/favicon.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "What every icon on Axiom means, and when it turns red", "description": "The holder icons on Axiom's Pulse and coin page in plain words, with the value at which each number turns red, counted from 2,052 rows.", "datePublished": "2026-12-22", "author": {"@type": "Organization", "name": "Pump HQ"}, "publisher": {"@type": "Organization", "name": "Pump HQ"}, "mainEntityOfPage": "https://pumphq.github.io/scanner/icons/", "image": "https://pumphq.github.io/scanner/assets/og_icons.png"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does DS mean on Axiom?", "acceptedAnswer": {"@type": "Answer", "text": "DS means \"dev sold\": the wallet that launched the coin has sold everything. It isn't good news. In our count of 777 coins, 73% of the ones whose dev had sold out lost half their value within 15 minutes, against 45% when the dev hadn't sold."}}, {"@type": "Question", "name": "What is the chef hat icon on Axiom?", "acceptedAnswer": {"@type": "Answer", "text": "The dev: the share of the supply that the wallet that launched the coin still holds. It stays green for a long time. We saw it green at 20%, and red only on one coin, at 33%."}}, {"@type": "Question", "name": "What does the ghost icon mean on Axiom?", "acceptedAnswer": {"@type": "Answer", "text": "Insiders: the share held by wallets that look tied to the people behind the coin. The number turns red from 5%."}}, {"@type": "Question", "name": "What do the boxes mean on Axiom?", "acceptedAnswer": {"@type": "Answer", "text": "Bundlers: the share held by wallets that bought together at the launch, usually one person with many wallets. The number turns red from 10%."}}, {"@type": "Question", "name": "When does the top 10 number turn red on Axiom?", "acceptedAnswer": {"@type": "Answer", "text": "From 15%. We read 2,052 rows on Axiom's Pulse in December 2026: everything above 15% was red, everything below was green."}}, {"@type": "Question", "name": "Does green or \"Audit: Safe\" mean a coin is safe?", "acceptedAnswer": {"@type": "Answer", "text": "No. We filmed a coin that said \"Audit: Safe\" while bundlers held 67% of it. 17 minutes later it was down 94%. Another one had all six holder numbers in green and was down 65% after 28 minutes."}}]}]}
+</script>
+<style>
+  :root {
+    --bg: #0b0714; --bg2: #140b24; --card: rgba(24, 15, 42, .78); --line: rgba(160, 120, 255, .18);
+    --text: #f1eefb; --muted: #b3abcb; --neon: #7cff4f; --red: #ff5d6c; --green: #2fd18b; --amber: #ffcf5a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--text); font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+         background: radial-gradient(900px 480px at 80% -8%, rgba(123, 63, 214, .38), transparent 60%),
+                     linear-gradient(180deg, var(--bg2) 0%, var(--bg) 45%, #07050d 100%); min-height: 100vh; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 18px 48px; }
+  a { color: #8fd8ff; }
+  :focus-visible { outline: 3px solid #8fd8ff; outline-offset: 2px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 0 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; color: var(--text); text-decoration: none; }
+  .brand img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 0 0 1px var(--line); }
+  .where { font-size: 12.5px; font-weight: 700; color: #0b1a05; background: var(--neon); border-radius: 999px; padding: 6px 12px; white-space: nowrap; text-decoration: none; }
+  h1 { font-size: clamp(30px, 8.4vw, 44px); line-height: 1.07; letter-spacing: -1.1px; margin: 10px 0 12px; font-weight: 800; }
+  .lead { font-size: 17px; color: #d8d1ec; margin: 0 0 16px; }
+  .big { border: 1px solid rgba(255, 93, 108, .45); background: linear-gradient(180deg, rgba(255, 93, 108, .20), rgba(255, 93, 108, .07)); border-radius: 16px; padding: 16px 18px; }
+  .big b { display: block; font-size: 44px; line-height: 1; letter-spacing: -1.5px; color: #ff8390; }
+  .big span { display: block; margin-top: 8px; font-size: 16.5px; }
+  h2.sec { font-size: 23px; line-height: 1.2; letter-spacing: -.4px; margin: 34px 0 12px; }
+  .n { border: 1px solid var(--line); background: var(--card); border-radius: 16px; padding: 16px 17px; margin: 0 0 12px; }
+  .n h3 { margin: 0 0 6px; font-size: 19px; line-height: 1.25; letter-spacing: -.2px; }
+  .n p { margin: 0 0 11px; color: #ded8ef; }
+  .n p:last-child { margin-bottom: 0; }
+  .cmp { display: grid; gap: 7px; margin: 0 0 11px; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: baseline; font-size: 15px; }
+  .row b { font-size: 17px; font-variant-numeric: tabular-nums; }
+  .row i { grid-column: 1 / -1; display: block; height: 9px; border-radius: 6px; background: rgba(255, 255, 255, .09); overflow: hidden; }
+  .row i::before { content: ""; display: block; height: 100%; width: var(--w); border-radius: 6px; background: var(--c, #8f7bd6); }
+  .cap { margin: 0 0 9px; font-size: 13.5px; font-weight: 700; color: var(--muted); }
+  .take { border-left: 3px solid var(--amber); padding-left: 12px; }
+  .cta { margin: 26px 0 0; border: 1px solid rgba(124, 255, 79, .38); background: rgba(124, 255, 79, .07); border-radius: 16px; padding: 18px; }
+  .cta h2 { margin: 0 0 6px; font-size: 21px; letter-spacing: -.3px; }
+  .cta p { margin: 0 0 13px; color: #ded8ef; }
+  .btn { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 54px; padding: 12px 18px; border-radius: 13px; font-weight: 800; font-size: 18px; line-height: 1.2; text-decoration: none; background: var(--neon); color: #0b1a05; }
+  .alt { display: block; margin-top: 12px; text-align: center; font-size: 15.5px; }
+  .how { color: var(--muted); font-size: 14.5px; }
+  .how p { margin: 0 0 10px; }
+  footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; }
+  .sheet { list-style: none; margin: 0 0 8px; padding: 4px 16px; border: 1px solid var(--line); background: var(--card); border-radius: 16px; }
+  .sheet li { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 13px; align-items: center; padding: 12px 0; border-top: 1px solid rgba(160, 120, 255, .13); }
+  .sheet li:first-child { border-top: 0; }
+  .sheet b { display: block; font-size: 16.5px; line-height: 1.25; }
+  .sheet span { color: var(--muted); font-size: 14.5px; line-height: 1.4; }
+  .sheet span b { color: var(--text); }
+  .sheet em { font-style: normal; font-weight: 800; font-size: 14.5px; text-align: right; line-height: 1.25; white-space: nowrap; }
+  .sheet em.r { color: #ff8390; } .sheet em.g { color: var(--green); }
+  .sheet svg, .n h3 svg { color: #c9bdf0; }
+  .n h3 { display: flex; align-items: center; gap: 10px; }
+  .pair { display: grid; gap: 14px; }
+  .pair figure { margin: 0; border: 1px solid var(--line); background: var(--card); border-radius: 16px; overflow: hidden; }
+  .pair img { display: block; width: 100%; height: auto; }
+  .pair figcaption { padding: 13px 16px 15px; color: #ded8ef; }
+  .pair figcaption b { display: block; font-size: 21px; line-height: 1.2; letter-spacing: -.3px; color: #ff8390; margin-bottom: 3px; }
+  .note { margin: 10px 2px 0; color: var(--muted); font-size: 14px; }
+  @media (min-width: 620px) { .pair { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="../"><img src="../assets/mascot.png" alt="" width="34" height="34">Pump HQ</a>
+    <a class="where" href="../check/?r=icons">Check a coin free</a>
+  </header>
+
+  <main>
+  <h1>What every icon on Axiom means</h1>
+  <p class="lead">The percentages next to a coin are shares of its supply. They answer one question: who can sell on you? We read 2,052 rows on Axiom's Pulse to see when each one turns red.</p>
+
+  <ul class="sheet">
+      <li><svg width="26" height="26" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14V16C8.68629 16 6 18.6863 6 22H4C4 17.5817 7.58172 14 12 14ZM12 13C8.685 13 6 10.315 6 7C6 3.685 8.685 1 12 1C15.315 1 18 3.685 18 7C18 10.315 15.315 13 12 13ZM12 11C14.21 11 16 9.21 16 7C16 4.79 14.21 3 12 3C9.79 3 8 4.79 8 7C8 9.21 9.79 11 12 11ZM18 21.5L15.0611 23.0451L15.6224 19.7725L13.2447 17.4549L16.5305 16.9775L18 14L19.4695 16.9775L22.7553 17.4549L20.3776 19.7725L20.9389 23.0451L18 21.5Z"/></svg><span><b>Top 10</b>The ten biggest wallets together</span><em class="r">Red from 15%</em></li>
+      <li><svg width="26" height="26" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z" /> <path d="M6 17h12" /> </svg><span><b>Dev</b>The wallet that launched the coin</span><em class="g">Green even<br>at 20%</em></li>
+      <li><svg width="26" height="26" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M11 5.07089C7.93431 5.5094 5.5094 7.93431 5.07089 11H7V13H5.07089C5.5094 16.0657 7.93431 18.4906 11 18.9291V17H13V18.9291C16.0657 18.4906 18.4906 16.0657 18.9291 13H17V11H18.9291C18.4906 7.93431 16.0657 5.5094 13 5.07089V7H11V5.07089ZM3.05493 11C3.51608 6.82838 6.82838 3.51608 11 3.05493V1H13V3.05493C17.1716 3.51608 20.4839 6.82838 20.9451 11H23V13H20.9451C20.4839 17.1716 17.1716 20.4839 13 20.9451V23H11V20.9451C6.82838 20.4839 3.51608 17.1716 3.05493 13H1V11H3.05493ZM14 12C14 13.1046 13.1046 14 12 14C10.8954 14 10 13.1046 10 12C10 10.8954 10.8954 10 12 10C13.1046 10 14 10.8954 14 12Z"/></svg><span><b>Snipers</b>Early wallets, mostly bots</span><em class="r">Red from 5%</em></li>
+      <li><svg width="26" height="26" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C16.9706 2 21 6.02944 21 11V18.5C21 20.433 19.433 22 17.5 22C16.3001 22 15.2413 21.3962 14.6107 20.476C14.0976 21.3857 13.1205 22 12 22C10.8795 22 9.9024 21.3857 9.38728 20.4754C8.75869 21.3962 7.69985 22 6.5 22C4.63144 22 3.10487 20.5357 3.00518 18.692L3 18.5V11C3 6.02944 7.02944 2 12 2ZM12 4C8.21455 4 5.1309 7.00478 5.00406 10.7593L5 11L4.99927 18.4461L5.00226 18.584C5.04504 19.3751 5.70251 20 6.5 20C6.95179 20 7.36652 19.8007 7.64704 19.4648L7.73545 19.3478C8.57033 18.1248 10.3985 18.2016 11.1279 19.4904C11.3053 19.8038 11.6345 20 12 20C12.3651 20 12.6933 19.8044 12.8687 19.4934C13.5692 18.2516 15.2898 18.1317 16.1636 19.2151L16.2606 19.3455C16.5401 19.7534 16.9976 20 17.5 20C18.2797 20 18.9204 19.4051 18.9931 18.6445L19 18.5V11C19 7.13401 15.866 4 12 4ZM12 12C13.1046 12 14 13.1193 14 14.5C14 15.8807 13.1046 17 12 17C10.8954 17 10 15.8807 10 14.5C10 13.1193 10.8954 12 12 12ZM9.5 8C10.3284 8 11 8.67157 11 9.5C11 10.3284 10.3284 11 9.5 11C8.67157 11 8 10.3284 8 9.5C8 8.67157 8.67157 8 9.5 8ZM14.5 8C15.3284 8 16 8.67157 16 9.5C16 10.3284 15.3284 11 14.5 11C13.6716 11 13 10.3284 13 9.5C13 8.67157 13.6716 8 14.5 8Z"/></svg><span><b>Insiders</b>Wallets that look tied to the team</span><em class="r">Red from 5%</em></li>
+      <li><svg width="26" height="26" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z" /> <path d="m7 16.5-4.74-2.85" /> <path d="m7 16.5 5-3" /> <path d="M7 16.5v5.17" /> <path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z" /> <path d="m17 16.5-5-3" /> <path d="m17 16.5 4.74-2.85" /> <path d="M17 16.5v5.17" /> <path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z" /> <path d="M12 8 7.26 5.15" /> <path d="m12 8 4.74-2.85" /> <path d="M12 13.5V8" /> </svg><span><b>Bundlers</b>Wallets that bought together at launch</span><em class="r">Red from 10%</em></li>
+      <li><svg width="26" height="26" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20.998 3V5C20.998 14.6274 15.6255 19 8.99805 19L5.24077 18.9999C5.0786 19.912 4.99805 20.907 4.99805 22H2.99805C2.99805 20.6373 3.11376 19.3997 3.34381 18.2682C3.1133 16.9741 2.99805 15.2176 2.99805 13C2.99805 7.47715 7.4752 3 12.998 3C14.998 3 16.998 4 20.998 3ZM12.998 5C8.57977 5 4.99805 8.58172 4.99805 13C4.99805 13.3624 5.00125 13.7111 5.00759 14.0459C6.26198 12.0684 8.09902 10.5048 10.5019 9.13176L11.4942 10.8682C8.6393 12.4996 6.74554 14.3535 5.77329 16.9998L8.99805 17C15.0132 17 18.8692 13.0269 18.9949 5.38766C17.6229 5.52113 16.3481 5.436 14.7754 5.20009C13.6243 5.02742 13.3988 5 12.998 5Z"/></svg><span><b>Fresh wallets</b>Brand-new wallets</span><em class="r">Red from 5%</em></li>
+  </ul>
+  <p class="note"><b>DS</b> in blue, next to the chef hat, means the dev sold everything.</p>
+
+  <h2 class="sec">Green doesn't mean safe</h2>
+  <div class="pair">
+    <figure><img src="../assets/icons_trap.webp" width="918" height="1328" alt="Axiom's info box of a coin: Audit says Safe, but the top 10 hold 57%, snipers 38%, insiders 66% and bundlers 67%, all red. The dev's 11% is green." loading="lazy">
+      <figcaption><b>17 minutes later: down 94%</b>"Audit: Safe", while bundlers held 67% of it.</figcaption></figure>
+    <figure><img src="../assets/icons_green.webp" width="918" height="1328" alt="Axiom's info box of another coin: Audit says Safe and all six holder numbers are green, with 1,003 holders." loading="lazy">
+      <figcaption><b>28 minutes later: down 65%</b>All six numbers green, 1,003 holders.</figcaption></figure>
+  </div>
+  <p class="note">Two real coins we filmed on December 5, 2026. Both said "Safe".</p>
+
+  <h2 class="sec">What each number doesn't tell you</h2>
+
+  <section class="n">
+    <h3><svg width="26" height="26" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z" /> <path d="M6 17h12" /> </svg>Dev, and the blue DS</h3>
+    <p>The dev can own a fifth of the coin and the number is still green. In all those rows we saw it red on one coin only, at 33%.</p>
+    <p><b>DS</b> means "dev sold". A third of the rows we read had it. Many traders like to see it, but in our count of 777 coins, 73% of the ones whose dev had sold out lost half within 15 minutes. When the dev hadn't sold, it was 45%.</p>
+    <p class="take">The time next to it (42s, 3mo, 1y) is how old the dev's wallet is. If it's seconds old, nobody can look up what that person launched before.</p>
+  </section>
+
+  <section class="n">
+    <h3><svg width="26" height="26" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14V16C8.68629 16 6 18.6863 6 22H4C4 17.5817 7.58172 14 12 14ZM12 13C8.685 13 6 10.315 6 7C6 3.685 8.685 1 12 1C15.315 1 18 3.685 18 7C18 10.315 15.315 13 12 13ZM12 11C14.21 11 16 9.21 16 7C16 4.79 14.21 3 12 3C9.79 3 8 4.79 8 7C8 9.21 9.79 11 12 11ZM18 21.5L15.0611 23.0451L15.6224 19.7725L13.2447 17.4549L16.5305 16.9775L18 14L19.4695 16.9775L22.7553 17.4549L20.3776 19.7725L20.9389 23.0451L18 21.5Z"/></svg>Top 10</h3>
+    <p>The higher it is, the fewer people it takes to crash the price.</p>
+    <p class="take">A low number isn't proof of anything. One person can sit in a hundred small wallets, and coins under 25% crashed at least as often as the rest.</p>
+  </section>
+
+  <section class="n">
+    <h3><svg width="26" height="26" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M11 5.07089C7.93431 5.5094 5.5094 7.93431 5.07089 11H7V13H5.07089C5.5094 16.0657 7.93431 18.4906 11 18.9291V17H13V18.9291C16.0657 18.4906 18.4906 16.0657 18.9291 13H17V11H18.9291C18.4906 7.93431 16.0657 5.5094 13 5.07089V7H11V5.07089ZM3.05493 11C3.51608 6.82838 6.82838 3.51608 11 3.05493V1H13V3.05493C17.1716 3.51608 20.4839 6.82838 20.9451 11H23V13H20.9451C20.4839 17.1716 17.1716 20.4839 13 20.9451V23H11V20.9451C6.82838 20.4839 3.51608 17.1716 3.05493 13H1V11H3.05493ZM14 12C14 13.1046 13.1046 14 12 14C10.8954 14 10 13.1046 10 12C10 10.8954 10.8954 10 12 10C13.1046 10 14 10.8954 14 12Z"/></svg>Snipers</h3>
+    <p>This is what they still hold, not what they bought. On the first coin above it fell from 40% to 38% in 12 seconds, while we were filming.</p>
+    <p class="take">So a green 0% can also mean that they've already sold.</p>
+  </section>
+
+  <section class="n">
+    <h3><svg width="26" height="26" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C16.9706 2 21 6.02944 21 11V18.5C21 20.433 19.433 22 17.5 22C16.3001 22 15.2413 21.3962 14.6107 20.476C14.0976 21.3857 13.1205 22 12 22C10.8795 22 9.9024 21.3857 9.38728 20.4754C8.75869 21.3962 7.69985 22 6.5 22C4.63144 22 3.10487 20.5357 3.00518 18.692L3 18.5V11C3 6.02944 7.02944 2 12 2ZM12 4C8.21455 4 5.1309 7.00478 5.00406 10.7593L5 11L4.99927 18.4461L5.00226 18.584C5.04504 19.3751 5.70251 20 6.5 20C6.95179 20 7.36652 19.8007 7.64704 19.4648L7.73545 19.3478C8.57033 18.1248 10.3985 18.2016 11.1279 19.4904C11.3053 19.8038 11.6345 20 12 20C12.3651 20 12.6933 19.8044 12.8687 19.4934C13.5692 18.2516 15.2898 18.1317 16.1636 19.2151L16.2606 19.3455C16.5401 19.7534 16.9976 20 17.5 20C18.2797 20 18.9204 19.4051 18.9931 18.6445L19 18.5V11C19 7.13401 15.866 4 12 4ZM12 12C13.1046 12 14 13.1193 14 14.5C14 15.8807 13.1046 17 12 17C10.8954 17 10 15.8807 10 14.5C10 13.1193 10.8954 12 12 12ZM9.5 8C10.3284 8 11 8.67157 11 9.5C11 10.3284 10.3284 11 9.5 11C8.67157 11 8 10.3284 8 9.5C8 8.67157 8.67157 8 9.5 8ZM14.5 8C15.3284 8 16 8.67157 16 9.5C16 10.3284 15.3284 11 14.5 11C13.6716 11 13 10.3284 13 9.5C13 8.67157 13.6716 8 14.5 8Z"/></svg>Insiders</h3>
+    <p>Only the wallets the site can link to the team are in this number.</p>
+    <p class="take">0% doesn't mean there aren't any. It means none were recognized.</p>
+  </section>
+
+  <section class="n">
+    <h3><svg width="26" height="26" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z" /> <path d="m7 16.5-4.74-2.85" /> <path d="m7 16.5 5-3" /> <path d="M7 16.5v5.17" /> <path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z" /> <path d="m17 16.5-5-3" /> <path d="m17 16.5 4.74-2.85" /> <path d="M17 16.5v5.17" /> <path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z" /> <path d="M12 8 7.26 5.15" /> <path d="m12 8 4.74-2.85" /> <path d="M12 13.5V8" /> </svg>Bundlers</h3>
+    <p>Usually one person with many wallets, who can sell all of them at once.</p>
+    <p class="take">It tells you who can dump on you, but not when.</p>
+  </section>
+
+  <section class="n">
+    <h3><svg width="26" height="26" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20.998 3V5C20.998 14.6274 15.6255 19 8.99805 19L5.24077 18.9999C5.0786 19.912 4.99805 20.907 4.99805 22H2.99805C2.99805 20.6373 3.11376 19.3997 3.34381 18.2682C3.1133 16.9741 2.99805 15.2176 2.99805 13C2.99805 7.47715 7.4752 3 12.998 3C14.998 3 16.998 4 20.998 3ZM12.998 5C8.57977 5 4.99805 8.58172 4.99805 13C4.99805 13.3624 5.00125 13.7111 5.00759 14.0459C6.26198 12.0684 8.09902 10.5048 10.5019 9.13176L11.4942 10.8682C8.6393 12.4996 6.74554 14.3535 5.77329 16.9998L8.99805 17C15.0132 17 18.8692 13.0269 18.9949 5.38766C17.6229 5.52113 16.3481 5.436 14.7754 5.20009C13.6243 5.02742 13.3988 5 12.998 5Z"/></svg>Fresh wallets</h3>
+    <p>One person can make hundreds of new wallets in a few minutes, to look like a crowd. Real beginners have new wallets too, so read it together with the others.</p>
+  </section>
+
+  <h2 class="sec">The other boxes</h2>
+
+  <section class="n">
+    <h3><svg width="26" height="26" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v4M8 17v4M16 4v4M16 14v6"/><rect x="5.5" y="7" width="5" height="10" rx="1"/><rect x="13.5" y="8" width="5" height="6" rx="1"/></svg>Pro traders</h3>
+    <p>Here the colors are the other way round: green when they hold a lot, red when they hold almost nothing. It was green on the coin that fell 94%.</p>
+  </section>
+
+  <section class="n">
+    <h3><svg width="26" height="26" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M2 22C2 17.5817 5.58172 14 10 14C14.4183 14 18 17.5817 18 22H16C16 18.6863 13.3137 16 10 16C6.68629 16 4 18.6863 4 22H2ZM10 13C6.685 13 4 10.315 4 7C4 3.685 6.685 1 10 1C13.315 1 16 3.685 16 7C16 10.315 13.315 13 10 13ZM10 11C12.21 11 14 9.21 14 7C14 4.79 12.21 3 10 3C7.79 3 6 4.79 6 7C6 9.21 7.79 11 10 11ZM18.2837 14.7028C21.0644 15.9561 23 18.752 23 22H21C21 19.564 19.5483 17.4671 17.4628 16.5271L18.2837 14.7028ZM17.5962 3.41321C19.5944 4.23703 21 6.20361 21 8.5C21 11.3702 18.8042 13.7252 16 13.9776V11.9646C17.6967 11.7222 19 10.264 19 8.5C19 7.11935 18.2016 5.92603 17.041 5.35635L17.5962 3.41321Z"/></svg>Holders</h3>
+    <p>How many wallets own the coin. It's easy to fake, and more wasn't better: <a href="../numbers/">coins with 250 holders or more crashed more often</a>.</p>
+  </section>
+
+  <section class="n">
+    <h3>"Audit: Safe"</h3>
+    <p>Both coins above had it. It doesn't tell you whether somebody is about to dump on you.</p>
+  </section>
+
+  <section class="n">
+    <h3>"Paid"</h3>
+    <p>Somebody paid DexScreener to show the coin's picture and links there, from $299. It's an ad, not a check.</p>
+  </section>
+
+  <div class="cta">
+    <h2>Too much to read on every coin?</h2>
+    <p>Paste a pump.fun coin and get RED, YELLOW or GREEN with the reasons, in about 3 seconds. Free, on your phone, no wallet.</p>
+    <a class="btn" href="../check/?r=icons">Check a coin</a>
+    <a class="alt" href="https://whop.com/t-1fcf/pump-hq-scanner?utm_source=icons">On a computer? The Scanner puts it on every coin on Axiom.</a>
+  </div>
+
+  <h2 class="sec">How we counted</h2>
+  <div class="how">
+    <p>On December 5 and 8, 2026 we read 2,052 rows of 399 different coins from all three columns of Axiom's Pulse and saved each number with its color. "Red from 15%" means every number above it was red and every number below it was green. The page rounds, so right at the limit you can see both.</p>
+    <p>For the dev we saw green up to 20% and red at 33%. The limit is somewhere in between.</p>
+    <p>The crash numbers are from our count of 777 coins: <a href="../numbers/">which memecoin numbers are really bad</a>. Axiom can change its colors at any time.</p>
+  </div>
+  </main>
+
+  <footer>Not made by or connected to Axiom, pump.fun or DexScreener. This page explains risks, it isn't financial advice.<br>
+    <a href="../privacy.html">Privacy</a> · © 2026 Pump HQ</footer>
+</div>
+</body>
+</html>
