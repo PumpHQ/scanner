@@ -44,7 +44,7 @@
   .phone b { color: var(--amber); }
   .phone p { margin: 0; font-size: 15px; }
   .addr { display: block; margin-top: 8px; font: 600 14px/1.4 ui-monospace, Consolas, monospace; color: #fff; word-break: break-all; }
-  html:not(.is-phone) .phone-only { display: none; }
+  html:not(.is-phone) .phone-only, .is-phone .pc-only { display: none; }
   h2 { font-size: 24px; letter-spacing: -.4px; margin: 38px 0 12px; line-height: 1.2; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin: 0 0 12px; }
   .card img { display: block; width: 100%; height: auto; }
@@ -92,6 +92,8 @@
 
   <a class="btn go" href="https://whop.com/checkout/plan_qbBLfRcK1e0cu?utm_source=start_page">Start my free day</a>
   <p class="fine">$0 today. Then $14.99 a week, or $29.99 a month. Cancel any time.</p>
+  <a class="btn alt phone-only" href="../check/?r=start">Check a coin on your phone first (free)</a>
+  <p class="fine pc-only">Not sure yet? <a href="../check/?r=start">Check one coin for free</a> first.</p>
 
   <div class="phone phone-only">
     <p><b>On your phone right now?</b> It runs on a computer, in Chrome, Brave or Edge, not on phones. The free day lasts 24 hours from the moment you
@@ -141,6 +143,10 @@
     "Dead" means the coin never graduated and sits near its launch price. <a href="../privacy.html">Privacy</a> · © 2026 Pump HQ</footer>
 </div>
 <script>
+  // Who came from the free check page: its own name on the checkout links, so we can see if that page brings members.
+  if (/[?&]from=check\b/.test(location.search)) document.querySelectorAll('a[href*="utm_source=start_page"]').forEach(function (a) {
+    a.href = a.href.replace("utm_source=start_page", "utm_source=check_page");
+  });
   // "Send it to my computer": the phone's own share sheet (messages, mail, notes); where there isn't one, copy the address.
   var b = document.getElementById("send"), url = "https://pumphq.github.io/scanner/start/";
   function said(t) { b.textContent = t; setTimeout(function () { b.textContent = "Send it to my computer"; }, 4000); }

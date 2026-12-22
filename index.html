@@ -79,6 +79,7 @@
   .btn.primary { background: var(--neon); color: #0b1a05; box-shadow: 0 0 0 1px rgba(124, 255, 79, .6), 0 8px 30px rgba(124, 255, 79, .28); }
   .btn.primary:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px var(--neon), 0 12px 38px rgba(124, 255, 79, .4); }
   .btn.ghost { color: var(--text); background: rgba(255, 255, 255, .04); border: 1px solid var(--line); }
+  html:not(.is-phone) .phone-only, .is-phone .pc-only { display: none !important; }
   .btn.ghost:hover { border-color: rgba(177, 140, 255, .5); background: rgba(177, 140, 255, .08); }
   .fine { color: var(--muted); font-size: 14px; margin-top: 16px; }
   .fine a { color: var(--muted); }
@@ -154,6 +155,7 @@
   footer a { color: var(--muted); }
   footer .brand img { width: 28px; height: 28px; border-radius: 8px; }
 </style>
+<script>if (/iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent)) document.documentElement.classList.add("is-phone");</script>
 </head>
 <body>
 <div class="stars" aria-hidden="true"></div>
@@ -166,7 +168,8 @@
       <a class="hide-sm" href="#features">Features</a>
       <a class="hide-sm" href="#install">Install</a>
       <a class="hide-sm" href="#faq">FAQ</a>
-      <a class="btn ghost" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej" target="_blank" rel="noopener" style="padding:9px 14px;font-size:14px">Add to Chrome</a>
+      <a class="btn ghost pc-only" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej" target="_blank" rel="noopener" style="padding:9px 14px;font-size:14px">Add to Chrome</a>
+      <a class="btn ghost phone-only" href="check/?r=site" style="padding:9px 14px;font-size:14px">Free check</a>
     </div>
   </nav>
 
@@ -177,9 +180,11 @@
       <p class="lead">Pump HQ Scanner labels every coin on Axiom's Pulse and Terminal's Trenches by its dev's record: serial ruggers, farmers,
          copycats and OGs, seconds after it shows up.</p>
       <div class="cta">
-        <a class="btn primary" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej" target="_blank" rel="noopener">Add to Chrome</a>
+        <a class="btn primary pc-only" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej" target="_blank" rel="noopener">Add to Chrome</a>
+        <a class="btn primary phone-only" href="check/?r=site">Check a coin free, right here</a>
         <a class="btn ghost" href="https://whop.com/checkout/plan_qbBLfRcK1e0cu">Try it free for 1 day</a>
       </div>
+      <p class="fine pc-only">Just one coin? <a href="check/?r=site">Check it free</a>, no install, no sign-up.</p>
       <p class="fine">v2.2.6 · On the Chrome Web Store, works in Brave and Edge too · Not for phones · Read-only: it never touches your wallet</p>
       <p class="fine">🆕 <a href="pro/" style="color:var(--amber)">Scanner Pro</a>: see who bought the launch, with an alert seconds after they sell.</p>
     </div>

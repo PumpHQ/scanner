@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana Rug Checker: check any pump.fun coin free | Pump HQ</title>
+<link rel="canonical" href="https://pumphq.github.io/scanner/check/">
+<meta name="description" content="Paste a pump.fun coin and see its warning signs in about 3 seconds: the dev's record, snipers, bundles, big holders, copycats. Free, works on your phone.">
+<meta property="og:title" content="Is this coin a trap? Check it free">
+<meta property="og:description" content="Paste a pump.fun coin. See who launched it, who grabbed it first and what's wrong with it. No wallet, no sign-up.">
+<meta property="og:image" content="https://pumphq.github.io/scanner/assets/og_check.png">
+<meta property="og:url" content="https://pumphq.github.io/scanner/check/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0718">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://scanner.pumphq.workers.dev; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../assets/favicon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Pump HQ coin check","url":"https://pumphq.github.io/scanner/check/","applicationCategory":"FinanceApplication","operatingSystem":"Any","description":"Reads a pump.fun coin from the Solana blockchain and lists its warning signs.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is it really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. You get 3 coins a day, with no sign-up and no card. Looking at a coin that was checked in the last few minutes doesn't count."}},
+{"@type":"Question","name":"Do you need my wallet?","acceptedAnswer":{"@type":"Answer","text":"No. This page never asks for a wallet, a seed phrase or a signature. If a page that looks like this one does, it isn't ours."}},
+{"@type":"Question","name":"Which coins does it work on?","acceptedAnswer":{"@type":"Answer","text":"Coins that launched on pump.fun, including the ones that already moved to PumpSwap. Paste the coin's address, its pump.fun link or its DexScreener link."}},
+{"@type":"Question","name":"Does GREEN mean a coin is safe?","acceptedAnswer":{"@type":"Answer","text":"No. GREEN means no obvious trap was found. In our own numbers, about half of the GREEN coins were dead or down big within a day too."}}]}]}
+</script>
+<style>
+  :root {
+    --bg: #0b0714; --bg2: #140b24; --card: rgba(24, 15, 42, .78); --line: rgba(160, 120, 255, .18);
+    --text: #f1eefb; --muted: #b3abcb; --neon: #7cff4f; --red: #ff5d6c; --orange: #ff9a4d; --green: #2fd18b; --amber: #ffcf5a;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; color: var(--text); font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+         background: radial-gradient(900px 480px at 80% -8%, rgba(123, 63, 214, .38), transparent 60%),
+                     linear-gradient(180deg, var(--bg2) 0%, var(--bg) 45%, #07050d 100%); min-height: 100vh; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 0 18px 48px; }
+  a { color: #8fd8ff; }
+  :focus-visible { outline: 3px solid #8fd8ff; outline-offset: 2px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 0 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; color: var(--text); text-decoration: none; }
+  .brand img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 0 0 1px var(--line); }
+  .where { font-size: 12.5px; font-weight: 700; color: #0b1a05; background: var(--neon); border-radius: 999px; padding: 5px 11px; white-space: nowrap; }
+  h1 { font-size: clamp(33px, 9.4vw, 48px); line-height: 1.05; letter-spacing: -1.2px; margin: 10px 0 10px; font-weight: 800; }
+  .lead { font-size: 17px; color: #d8d1ec; margin: 0 0 16px; }
+  .box { display: flex; gap: 8px; align-items: stretch; background: #0b0c10; border: 1px solid rgba(160, 120, 255, .38); border-radius: 13px; padding: 6px; }
+  .box:focus-within { border-color: var(--neon); }
+  .box input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: #fff; font: 600 16px/1.3 ui-monospace, Consolas, monospace; padding: 12px 8px 12px 10px; }
+  .box input::placeholder { color: #8d84a8; font-family: Inter, system-ui, sans-serif; font-weight: 500; }
+  .mini { border: 1px solid var(--line); background: rgba(255, 255, 255, .07); color: var(--text); border-radius: 9px; font: 700 15px/1 inherit; font-family: inherit; padding: 0 15px; min-height: 46px; cursor: pointer; }
+  .btn { display: flex; align-items: center; justify-content: center; text-align: center; width: 100%; min-height: 54px; padding: 12px 18px;
+         border-radius: 13px; font-family: inherit; font-weight: 800; font-size: 18px; line-height: 1.2; text-decoration: none; border: 0; cursor: pointer; }
+  .btn.go { background: var(--neon); color: #0b1a05; box-shadow: 0 8px 26px rgba(124, 255, 79, .25); margin-top: 10px; }
+  .btn.go[disabled] { opacity: .65; cursor: default; box-shadow: none; }
+  .btn.alt { background: rgba(255, 255, 255, .06); color: var(--text); border: 1px solid var(--line); font-size: 16px; min-height: 48px; }
+  .fine { color: var(--muted); font-size: 14px; margin: 9px 0 0; text-align: center; }
+  .msg { margin: 10px 0 0; padding: 11px 14px; border-radius: 12px; border: 1px solid rgba(255, 207, 90, .45); background: rgba(255, 207, 90, .09); font-size: 15px; }
+  .try { margin: 20px 0 0; }
+  .try p { margin: 0 0 8px; color: var(--muted); font-size: 14.5px; }
+  .chips { display: grid; gap: 8px; }
+  .chip { display: flex; align-items: center; gap: 11px; width: 100%; text-align: left; border: 1px solid var(--line); background: var(--card); color: var(--text);
+          border-radius: 12px; padding: 11px 13px; min-height: 50px; font: inherit; font-weight: 700; font-size: 15.5px; line-height: 1.3; cursor: pointer; }
+  .chip i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--red); }
+  .chip.y i { background: var(--amber); }
+  .chip small { display: block; font-weight: 500; color: var(--muted); font-size: 13.5px; }
+  .wait { margin: 16px 0 0; padding: 18px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+  .wait b { display: block; font-size: 17px; }
+  .bar { height: 6px; border-radius: 6px; background: rgba(255, 255, 255, .09); overflow: hidden; margin-top: 12px; }
+  .bar span { display: block; height: 100%; width: 100%; background: var(--neon); transform: scaleX(.04); transform-origin: left; transition: transform .7s ease-out; }
+  .res { margin: 18px 0 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #0d0a17; }
+  .top { padding: 15px 16px 13px; }
+  .RED .top { background: linear-gradient(180deg, rgba(255, 93, 108, .30), rgba(255, 93, 108, .10)); } .RED { border-color: rgba(255, 93, 108, .55); }
+  .YELLOW .top { background: linear-gradient(180deg, rgba(255, 207, 90, .26), rgba(255, 207, 90, .08)); } .YELLOW { border-color: rgba(255, 207, 90, .5); }
+  .GREEN .top { background: linear-gradient(180deg, rgba(47, 209, 139, .26), rgba(47, 209, 139, .08)); } .GREEN { border-color: rgba(47, 209, 139, .5); }
+  .coin { font-size: 14.5px; color: #e4def3; overflow-wrap: anywhere; } .coin b { color: #fff; font-size: 16px; }
+  .top h2 { margin: 5px 0 3px; font-size: 25px; line-height: 1.15; letter-spacing: -.5px; }
+  .RED h2 { color: #ff8390; } .YELLOW h2 { color: var(--amber); } .GREEN h2 { color: #58e2a6; }
+  .top p { margin: 0; font-size: 15px; color: #e4def3; }
+  .facts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+  .facts span { font-size: 13.5px; font-weight: 600; border-radius: 8px; padding: 4px 9px; background: rgba(0, 0, 0, .34); }
+  .grp { padding: 13px 16px 4px; border-top: 1px solid var(--line); }
+  .grp h3 { margin: 0 0 9px; font-size: 14px; letter-spacing: .2px; } .grp.red h3 { color: #ff8390; } .grp.warn h3 { color: var(--amber); } .grp.clean h3 { color: #58e2a6; } .grp.unknown h3 { color: var(--muted); }
+  .f { margin: 0 0 12px; padding-left: 13px; border-left: 3px solid var(--line); } .red .f { border-color: var(--red); } .warn .f { border-color: var(--amber); } .clean .f { border-color: var(--green); }
+  .f b { display: block; font-size: 15.5px; line-height: 1.35; font-weight: 700; overflow-wrap: anywhere; } .f span { display: block; color: var(--muted); font-size: 14.5px; line-height: 1.45; margin-top: 2px; }
+  .after { margin: 0; padding: 12px 16px; border-top: 1px solid var(--line); font-size: 15px; background: rgba(255, 93, 108, .08); } .after.old { background: rgba(143, 216, 255, .08); }
+  .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 13px 16px 8px; border-top: 1px solid var(--line); }
+  .when { margin: 0; padding: 0 16px 14px; color: var(--muted); font-size: 13px; text-align: center; }
+  .cta { margin: 14px 0 0; padding: 17px 16px; border-radius: 16px; border: 1px solid rgba(124, 255, 79, .45); background: rgba(124, 255, 79, .07); }
+  .cta h2 { margin: 0 0 5px; font-size: 21px; line-height: 1.2; letter-spacing: -.3px; } .cta p { margin: 0; font-size: 15.5px; color: #ddd6f0; }
+  h2.sec { font-size: 24px; letter-spacing: -.4px; margin: 40px 0 12px; line-height: 1.2; }
+  .looks { display: grid; gap: 9px; }
+  .looks div { background: var(--card); border: 1px solid var(--line); border-radius: 13px; padding: 12px 14px; }
+  .looks b { display: block; } .looks span { color: var(--muted); font-size: 15px; }
+  .honest { border-radius: 14px; border: 1px solid var(--line); background: rgba(0, 0, 0, .28); padding: 15px 16px; }
+  .honest p { margin: 0 0 9px; font-size: 15px; color: #d8d1ec; } .honest p:last-child { margin: 0; }
+  details { border-top: 1px solid var(--line); padding: 0 2px; } details:last-of-type { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 700; padding: 12px 0; } details p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+  footer { color: var(--muted); font-size: 13px; margin-top: 26px; text-align: center; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { .bar span { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="../"><img src="../assets/mascot.png" alt="" width="34" height="34">Pump HQ</a>
+    <span class="where">Free, works on your phone</span>
+  </header>
+
+  <main>
+  <h1>Is this coin a trap?</h1>
+  <p class="lead">Paste a pump.fun coin. In about 3 seconds you see who launched it, who grabbed it first and what's wrong with it.</p>
+
+  <form id="form" novalidate>
+    <label class="sr" for="q">Coin address or link</label>
+    <div class="box">
+      <input id="q" type="text" inputmode="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="400" placeholder="Coin address or link" aria-describedby="left">
+      <button class="mini" id="paste" type="button">Paste</button>
+    </div>
+    <button class="btn go" id="go" type="submit">Check this coin</button>
+  </form>
+  <p class="fine" id="left">3 free checks a day. No wallet, no sign-up.</p>
+  <div class="msg" id="msg" role="alert" hidden></div>
+
+  <div class="wait" id="wait" role="status" hidden><b id="step">Finding the coin</b><div class="bar"><span id="fill"></span></div></div>
+  <section id="out" aria-live="polite" aria-label="Result"></section>
+
+  <div class="cta" id="cta" hidden>
+    <h2 id="ctah">On a computer, you don't have to ask.</h2>
+    <p id="ctap">The Scanner puts this on every new coin on Axiom by itself, before you click it. Your first day is free.</p>
+    <a class="btn go" id="ctab" href="../start/?from=check">See how it works</a>
+  </div>
+
+  <div class="try" id="try">
+    <p>No coin in mind? Look at a real one:</p>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <h2 class="sec">What it looks at</h2>
+  <div class="looks">
+    <div><b>The dev's record</b><span>How many coins this wallet launched before, and how many of them died.</span></div>
+    <div><b>The first 30 seconds</b><span>How much of the coin snipers grabbed before anyone else could.</span></div>
+    <div><b>Bundles</b><span>Wallets that bought in the same instant. That's usually one person.</span></div>
+    <div><b>The big holders</b><span>How much the largest wallets could dump on you.</span></div>
+    <div><b>The liquidity</b><span>Whether someone can pull out the money behind the coin.</span></div>
+    <div><b>Copies</b><span>Whether an older coin already has that name, or its links were used before.</span></div>
+  </div>
+
+  <h2 class="sec">What it can't tell you</h2>
+  <div class="honest">
+    <p><b>It won't tell you what to buy.</b> It only shows what's wrong with a coin. The choice stays yours.</p>
+    <p><b>GREEN isn't a promise.</b> Within a day, 71% of RED coins were dead or dumped, and so were 51% of GREEN ones (3,642 RED and 143 GREEN coins, October to mid-November 2026).</p>
+  </div>
+
+  <h2 class="sec">Good to know</h2>
+  <details><summary>Where do I find a coin's address?</summary><p>On pump.fun, Axiom or DexScreener, tap the short code next to the coin's name. That copies the whole address, which often ends in "pump". The coin's link works too.</p></details>
+  <details><summary>Which coins does it work on?</summary><p>Coins that launched on pump.fun, including the ones that already moved to PumpSwap. For other coins it says so instead of guessing.</p></details>
+  <details><summary>Do you need my wallet?</summary><p>No. This page never asks for a wallet, a seed phrase or a signature. If a page that looks like this one does, it isn't ours.</p></details>
+  <details><summary>Is it really free?</summary><p>Yes, 3 coins a day, with no sign-up and no card. A coin somebody checked in the last few minutes doesn't count.</p></details>
+  <details><summary>How is the Scanner different?</summary><p>Here you check one coin at a time. <a href="../start/?from=check">The Scanner</a> runs on your computer and marks every coin on Axiom, pump.fun and Terminal while you scroll. It gives you 50 of these checks a day.</p></details>
+  <details><summary>What do you save?</summary><p>The coin you checked and how many checks were made each day. A random number in your browser counts your free checks. No name, no wallet. More in the <a href="../privacy.html">privacy policy</a>.</p></details>
+  </main>
+
+  <footer>Not made by or connected to Axiom, Terminal, DexScreener or pump.fun. A check shows warning signs, it isn't financial advice.<br>
+    <a href="../privacy.html">Privacy</a> · © 2026 Pump HQ</footer>
+</div>
+<script>
+(function () {
+  "use strict";
+  var API = "https://scanner.pumphq.workers.dev/v1/free/", HOME = "https://pumphq.github.io/scanner/check/";
+  var EXAMPLES = [
+    {"mint":"FBd45nfNeVd5nS2FAns6jrZRcKuCj1dgrCcTQx6Cpump","t":1797953174,"verdict":"RED","name":"Cheesemas","symbol":"Cheesemas","mcap":1467.0073069903362,"holders":323.0,"real_holders":6.0,"age_s":71770.78439259529,"red":["dev created 31 coins, 30 dead/abandoned"],"warn":["dev sniped own launch: bought 80% in first 30s \u2014 already sold or moved it (holds 0%)","bundle: 3 wallets bought in the same block \u2014 likely ONE actor holding ~14% combined","already round-tripped: ATH $889.4k, now 100% below"],"clean":["top 10 hold 3% (ex-curve)","14% sniped in first 30s by 22 wallets","LP burned (checked on-chain)","bonding curve graduated (LP on DEX)"],"unknown":[],"title":"This dev grabbed 80% of its own coin","sub":"It peaked at $889K. Then it lost 97% in 3 minutes.","after":"it peaked at $889K. On December 22 it lost 97% in 3 minutes. The dev's 80% was there to see from the first minute.","when":"December 22, 2026"},
+    {"mint":"5brMMZ46BWUyFWmkvLowTfvfUG7m6vZ9ZP1PaKkdpump","t":1797953177,"verdict":"RED","name":"Epep","symbol":"EPEP","mcap":1411.0,"holders":442.0,"real_holders":5.0,"age_s":1749067.370093584,"red":["68% sniped in first 30s by 66 wallets","serial launcher: dev created 543 coins"],"warn":["dev sniped own launch: bought 22% in first 30s \u2014 already sold or moved it (holds 0%)","bundle: 8 wallets bought in the same block \u2014 likely ONE actor holding ~41% combined"],"clean":["top 10 hold 5% (ex-curve)","LP burned (checked on-chain)","bonding curve graduated (LP on DEX)"],"unknown":[],"title":"This dev launched 543 coins","sub":"68% was gone in the first 30 seconds.","after":"it peaked at $58K and is now 98% below that.","when":"December 22, 2026"},
+    {"mint":"C7RWvWEmMNHt6t95M7nVnRF4y6kaBqNZULMcBsEQpump","t":1797953180,"verdict":"YELLOW","name":"FARTCOIN","symbol":"FARTCOIN","mcap":1658.3958783269368,"holders":10.0,"real_holders":0.0,"age_s":41392.891652822495,"red":[],"warn":["32% sniped in first 30s by 18 wallets","dev bought 5% at launch \u2014 already sold or moved it (holds 0%)","dev wallet is under a day old with no history \u2014 fresh wallets are how serial ruggers reset","possible copycat: FARTCOIN already exists at $64.29M mcap (older) \u2014 make sure it's the right coin"],"clean":["top 10 hold 0% (ex-curve)"],"unknown":[],"title":"This one pretends to be FARTCOIN","sub":"Same name, 11 hours old, 10 holders.","after":"it never got off the ground. The real one is years older.","when":"December 22, 2026"}];
+  var $ = function (id) { return document.getElementById(id); };
+  var params = new URLSearchParams(location.search), busy = false, timer = null;
+  var ref = (params.get("r") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 20);
+
+  // A random number that counts this browser's free checks. No storage (private mode): a new one for this visit.
+  var me = "";
+  try { me = localStorage.getItem("phq_v") || ""; } catch (e) {}
+  if (!/^[a-f0-9]{32}$/.test(me)) {
+    me = Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(16)), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+    try { localStorage.setItem("phq_v", me); } catch (e) {}
+  }
+  function api(path, q) {
+    q.d = me;
+    var u = API + path + "?" + new URLSearchParams(q).toString(), c = new AbortController();
+    var t = setTimeout(function () { c.abort(); }, 60000);
+    return fetch(u, { signal: c.signal, credentials: "omit", referrerPolicy: "no-referrer" })
+      .then(function (r) { return r.json(); }).finally(function () { clearTimeout(t); });
+  }
+  function hit(e) { api("hit", { e: e, r: ref }).catch(function () {}); }
+
+  // Every text goes in as text, never as HTML: a coin's name is whatever its maker typed.
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+
+  var HEAD = {
+    RED: ["RED: trap signs found", "Most coins that look like this die."],
+    YELLOW: ["YELLOW: warning signs", "Go through each one before you do anything."],
+    GREEN: ["GREEN: no obvious trap", "That's not a promise. About half of these die too."]
+  };
+  var MEANS = [
+    [/sniped own launch|dev bought .*at launch/i, "The dev bought its own coin right at launch. If those coins were moved, they can sit in other wallets and still be dumped."],
+    [/sniped in first/i, "These wallets bought in the first seconds, mostly bots. They paid the least and can sell on you any time."],
+    [/serial launcher|dev created \d+ coins?, \d+ dead/i, "The same wallet launches coin after coin, and they die."],
+    [/^dev created/i, "This wallet has launched coins before. Look at how they ended."],
+    [/^bundle/i, "Several wallets bought in the same instant. That's usually one person."],
+    [/fast-flipper/i, "Wallets that usually sell within minutes hold a big part of it."],
+    [/top 10 hold/i, "How much the ten biggest holders own, not counting the pool."],
+    [/one wallet holds|biggest wallet/i, "One wallet this big can crash the price alone."],
+    [/insiders? (network )?holds?|insider web/i, "These wallets are tied together by transfers, so they may belong to one group."],
+    [/dev (still )?holds/i, "How much the dev's own wallet could sell right now."],
+    [/liquidity can be pulled|the rest can be pulled/i, "Whoever controls the liquidity can take the money out. Then nobody can sell."],
+    [/locked\/burned/i, "Only this part of the liquidity is locked. The rest can be taken out."],
+    [/mint authority/i, "Someone can print more coins and water yours down."],
+    [/freeze authority/i, "Someone can freeze your coins, so you couldn't sell."],
+    [/sell tax/i, "Every sale costs you this much. High ones keep people from getting out."],
+    [/already exists|copycat/i, "An older coin already has this name. Make sure it's the one you meant."],
+    [/look-alike letters/i, "Some letters only look normal. It's a trick to pass as another coin."],
+    [/used by another coin|recycled/i, "The same link was on another coin before. Rug makers reuse them."],
+    [/under a day old|no history|fresh wallets/i, "The dev's wallet is brand new, so there's no past to check."],
+    [/funded by/i, "The dev's money came from a wallet we've seen behind other coins."],
+    [/history of rugged|marked RUGGED|BANNED|blocklist/i, "It's already known for a rug or was banned."],
+    [/round-tripped/i, "It already went up and came all the way back down."],
+    [/volume looks manufactured/i, "Lots of trades but few holders. Often bots trading with each other."],
+    [/dev holds/i, "How much the dev's own wallet could sell right now."]
+  ];
+  // Under "Looks fine" only what still needs saying: a low number isn't proof (one dev can sit in thousands of wallets).
+  var FINE = [
+    [/top 10 hold/i, "The biggest wallets own little. One person can still hide in many small ones."],
+    [/dev holds/i, "The dev's own wallet has little or nothing left. Its coins can sit in other wallets."],
+    [/sniped in first/i, "That's low for a new coin."],
+    [/LP burned|locked\/burned/i, "The money behind the coin can't be pulled out."],
+    [/no prior coins/i, "It's the first coin from this wallet, as far as we can see."]
+  ];
+  function meaning(t, list) { for (var i = 0; i < list.length; i++) if (list[i][0].test(t)) return list[i][1]; return ""; }
+  function tidy(t) {
+    t = t.replace(/\s*\(ex-curve\)/, "").replace(/\s*\(checked on-chain\)/, "").replace(/\s*— read on-chain/, "").replace(/ — /g, ", ")
+         .replace(/first 30s/, "first 30 seconds").replace(/^LP burned$/, "Liquidity is locked for good (burned)").replace(/ATH/, "peak").replace(/mcap/g, "market cap")
+         .replace(/bonding curve graduated \(LP on DEX\)/, "finished its pump.fun phase").replace(/likely ONE actor/, "likely one person")
+         .replace(/ dead\/abandoned/, " are dead").replace(/^already round-tripped/, "already pumped and crashed").replace(/(\$[\d.]+)k\b/g, "$1K");
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  }
+  function money(x) { return x >= 1e9 ? "$" + (x / 1e9).toFixed(2) + "B" : x >= 1e6 ? "$" + (x / 1e6).toFixed(2) + "M" : x >= 1e3 ? "$" + (x / 1e3).toFixed(1) + "K" : "$" + Math.round(x); }
+  function span(s) { return s < 90 ? Math.round(s) + " seconds" : s < 5400 ? Math.round(s / 60) + " minutes" : s < 172800 ? Math.round(s / 3600) + " hours" : Math.round(s / 86400) + " days"; }
+
+  function draw(d, note) {
+    var v = HEAD[d.verdict] ? d.verdict : "YELLOW", box = el("div", "res " + v), top = el("div", "top"), coin = el("div", "coin");
+    coin.appendChild(el("b", "", d.symbol ? "$" + d.symbol : d.mint.slice(0, 4) + "…" + d.mint.slice(-4)));
+    if (d.name && d.name !== d.symbol) coin.appendChild(document.createTextNode("  " + d.name));
+    top.appendChild(coin); top.appendChild(el("h2", "", HEAD[v][0])); top.appendChild(el("p", "", HEAD[v][1]));
+    var facts = el("div", "facts");
+    if (d.mcap != null) facts.appendChild(el("span", "", "Market cap " + money(d.mcap)));
+    if (d.holders) facts.appendChild(el("span", "", d.holders.toLocaleString("en-US") + " holders" + (d.real_holders != null ? ", only " + d.real_holders + " with more than $2" : "")));
+    if (d.age_s != null) facts.appendChild(el("span", "", span(d.age_s) + " old"));
+    if (facts.childNodes.length) top.appendChild(facts);
+    box.appendChild(top);
+    [["red", "Red flags"], ["warn", "Warnings"], ["clean", "Looks fine"], ["unknown", "Couldn't check right now"]].forEach(function (g) {
+      var list = d[g[0]] || []; if (!list.length) return;
+      var s = el("div", "grp " + g[0]); s.appendChild(el("h3", "", g[1]));
+      list.forEach(function (t) { var f = el("div", "f"), m = g[0] === "unknown" ? "" : meaning(t, g[0] === "clean" ? FINE : MEANS); f.appendChild(el("b", "", tidy(t))); if (m) f.appendChild(el("span", "", m)); s.appendChild(f); });
+      box.appendChild(s);
+    });
+    if (d.age_s > 2592000 && d.mcap > 1e6) box.appendChild(el("p", "after old", "This coin is " + span(d.age_s) + " old. The launch checks (snipers, bundles, the dev's other coins) tell you how it started, not how it's doing now."));
+    if (d.after) { var a = el("p", "after"); a.appendChild(el("b", "", "What happened: ")); a.appendChild(document.createTextNode(d.after)); box.appendChild(a); }
+    var acts = el("div", "acts"), sh = el("button", "btn alt", "Share this check"), again = el("button", "btn alt", d.after ? "Check your own coin" : "Check another coin");
+    sh.type = again.type = "button";
+    sh.onclick = function () { share(d, v, sh); };
+    again.onclick = function () { $("q").value = ""; $("q").focus(); scrollTo({ top: 0, behavior: "smooth" }); };
+    acts.appendChild(sh); acts.appendChild(again); box.appendChild(acts);
+    var age = Math.max(0, (d.now || d.t) - d.t);
+    box.appendChild(el("p", "when", (d.after ? "Checked on " + d.when : age < 60 ? "Checked just now" : "Checked " + span(age) + " ago") + ", read from the blockchain."));
+    $("out").replaceChildren(box);
+    if (note) say(note);
+    $("cta").hidden = false;
+    if (d.left != null) left(d.left);
+    setTimeout(function () { box.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }, 60);
+  }
+  function left(n) { $("left").textContent = n > 0 ? n + (n === 1 ? " free check" : " free checks") + " left today. No wallet, no sign-up." : "No free checks left today. They come back tomorrow."; }
+  function say(t) { $("msg").textContent = t || ""; $("msg").hidden = !t; }
+
+  var STEPS = ["Finding the coin", "Reading who bought in the first 30 seconds", "Looking up the dev's other coins", "Counting the big holders", "Looking for older coins with this name", "Almost there"];
+  function wait(on) {
+    clearInterval(timer); busy = on; $("go").disabled = on; $("go").textContent = on ? "Checking" : "Check this coin"; $("wait").hidden = !on;
+    if (!on) return;
+    var i = 0, show = function () { $("step").textContent = STEPS[Math.min(i, STEPS.length - 1)]; $("fill").style.transform = "scaleX(" + Math.min(.95, .1 + i * .2) + ")"; i++; };
+    show(); timer = setInterval(show, 800);
+  }
+  function check(text) {
+    if (busy) return;
+    text = (text || "").trim();
+    if (!text) { say("Paste a coin's address or its link first."); $("q").focus(); return; }
+    say(""); $("out").replaceChildren(); $("cta").hidden = true; $("q").blur(); wait(true);
+    api("check", { q: text }).then(function (d) {
+      wait(false);
+      if (d.verdict) { draw(d, d.limit); try { history.replaceState(null, "", "?c=" + d.mint); } catch (e) {} return; }
+      say(d.error || "The check didn't finish. Try again in a minute.");
+      if (d.left != null) left(d.left);
+      if (/_limit$/.test(d.code || "")) { $("ctah").textContent = "Want more than 3 a day?"; $("ctap").textContent = "The Scanner gives you 50 checks a day and marks every new coin on Axiom by itself. It runs on your computer. Your first day is free."; $("cta").hidden = false; }
+    }).catch(function () { wait(false); say("No connection to the checker. Check your internet and try again."); });
+  }
+  function share(d, v, b) {
+    var why = (d.red.concat(d.warn))[0], url = HOME + (d.after ? "" : "?c=" + d.mint);
+    var text = (d.symbol ? "$" + d.symbol + ": " : "") + HEAD[v][0].toLowerCase().replace(/^\w+/, function (m) { return m.toUpperCase(); }) + (why ? ". " + tidy(why) : "") + ".";
+    var done = function (t) { b.textContent = t; setTimeout(function () { b.textContent = "Share this check"; }, 3000); };
+    var copy = function () { navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(text + " " + url).then(function () { done("Copied"); }, function () { done("Couldn't copy"); }) : done("Couldn't copy"); };
+    hit("share");
+    if (navigator.share) navigator.share({ title: "Pump HQ coin check", text: text, url: url }).catch(function (e) { if (!e || e.name !== "AbortError") copy(); }); else copy();
+  }
+
+  $("form").addEventListener("submit", function (e) { e.preventDefault(); check($("q").value); });
+  $("paste").addEventListener("click", function () {
+    if (!navigator.clipboard || !navigator.clipboard.readText) { $("q").focus(); say("Hold your finger on the box and tap Paste."); return; }
+    navigator.clipboard.readText().then(function (t) { $("q").value = (t || "").trim().slice(0, 400); if (/[1-9A-HJ-NP-Za-km-z]{32,44}/.test(t || "")) check(t); else say("That isn't a coin address. Copy the coin's address first, then tap Paste."); },
+      function () { $("q").focus(); say("Hold your finger on the box and tap Paste."); });
+  });
+  $("ctab").addEventListener("click", function () { hit("cta"); });
+  EXAMPLES.forEach(function (x) {
+    var b = el("button", "chip" + (x.verdict === "YELLOW" ? " y" : "")), s = el("span", "", x.title); b.type = "button";
+    b.appendChild(el("i")); s.appendChild(el("small", "", x.sub)); b.appendChild(s);
+    b.onclick = function () { if (busy) return; say(""); hit("example"); draw(x); };
+    $("chips").appendChild(b);
+  });
+  if (!EXAMPLES.length) $("try").hidden = true;
+
+  hit("open");
+  var c = params.get("c") || "";
+  if (/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(c)) {
+    $("q").value = c;
+    api("result", { mint: c }).then(function (d) { if (d.verdict && !busy) draw(d); else if (!busy) say("Tap the button to check this coin."); }).catch(function () {});
+  }
+})();
+</script>
+</body>
+</html>
