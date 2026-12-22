@@ -1,15 +1,44 @@
-# Pump HQ Scanner
+# Pump HQ Scanner: a rug checker for pump.fun coins
 
-The website for Pump HQ Scanner, a browser extension for Axiom's Pulse and Terminal's Trenches
-that labels every coin by its dev's record. It runs on a Scanner key from Pump HQ on Whop.
+**Check a coin for free, on a phone or a computer: https://pumphq.github.io/scanner/check/**
 
-Install it from the Chrome Web Store (works in Chrome, Brave and Edge):
-https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej
+Paste a pump.fun coin's address or link. In about 3 seconds you see:
 
-Install guide and FAQ: https://pumphq.github.io/scanner/
-Privacy policy: https://pumphq.github.io/scanner/privacy.html
+- how many coins the dev launched before, and how many of them died
+- how much of it snipers grabbed in the first 30 seconds, and whether wallets bought together (a bundle)
+- fake holder crowds: thousands of wallets that look like one person
+- copycats of older coins, and whether the liquidity can be pulled
 
-Read-only: it never touches your wallet, never signs anything and never trades. Not made by or
+3 checks a day. No wallet, no sign-up.
+
+## The Scanner
+
+The full version runs in Chrome, Brave or Edge on a computer. It puts the dev's record on every new coin on Axiom's Pulse and
+Terminal's Trenches by itself, before you click, and runs the whole check on any coin you open.
+
+- See it and try it free for a day: https://whop.com/t-1fcf/pump-hq-scanner
+- Install it from the Chrome Web Store: https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej
+- Install guide and FAQ: https://pumphq.github.io/scanner/
+
+## Which numbers are really bad?
+
+We followed 777 pump.fun coins after they reached a $20K market cap (November 25 to December 1, 2026). How many lost half
+within 15 minutes:
+
+| At $20K | Lost half |
+|---|---|
+| The dev had sold everything | 73% |
+| The dev hadn't sold anything | 45% |
+| Under 5 minutes old | 66% |
+| 1 to 4 hours old | 29% (only 49 coins) |
+
+All numbers, and what each one means: https://pumphq.github.io/scanner/numbers/
+
+## Good to know
+
+Read-only: it never touches your wallet, never signs anything and never trades. A clean check isn't a promise. Not made by or
 connected to Axiom, Terminal or pump.fun. Nothing here is financial advice.
 
-All rights reserved. See [LICENSE](LICENSE).
+Privacy policy: https://pumphq.github.io/scanner/privacy.html
+
+This repository holds the website. All rights reserved. See [LICENSE](LICENSE).
