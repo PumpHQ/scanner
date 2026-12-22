@@ -86,6 +86,8 @@
   .when { margin: 0; padding: 0 16px 14px; color: var(--muted); font-size: 13px; text-align: center; }
   .cta { margin: 14px 0 0; padding: 17px 16px; border-radius: 16px; border: 1px solid rgba(124, 255, 79, .45); background: rgba(124, 255, 79, .07); }
   .cta h2 { margin: 0 0 5px; font-size: 21px; line-height: 1.2; letter-spacing: -.3px; } .cta p { margin: 0; font-size: 15.5px; color: #ddd6f0; }
+  .cta .rows { display: block; width: 100%; height: auto; margin: 13px 0 12px; border-radius: 12px; border: 1px solid var(--line); }
+  .try + #ctahome + .cta { margin-top: 24px; }
   .cta .price { margin-top: 9px; } .cta .price b { color: var(--neon); } #onphone .btn { margin-top: 10px; } #onphone .fine { margin-top: 9px; font-size: 13.5px; }
   h2.sec { font-size: 24px; letter-spacing: -.4px; margin: 40px 0 12px; line-height: 1.2; }
   .looks { display: grid; gap: 9px; }
@@ -125,18 +127,20 @@
   <div class="wait" id="wait" role="status" hidden><b id="step">Finding the coin</b><div class="bar"><span id="fill"></span></div></div>
   <section id="out" aria-live="polite" aria-label="Result"></section>
 
-  <div class="cta" id="cta" hidden>
-    <h2 id="ctah">On a computer, you don't have to ask.</h2>
-    <p id="ctap">The Scanner puts this on every new coin on Axiom by itself, before you click it.</p>
+  <div class="try" id="try">
+    <p>No coin in mind? Look at a real one:</p>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div id="ctahome"></div>
+  <div class="cta" id="cta">
+    <h2 id="ctah">On a computer, it does this by itself.</h2>
+    <p id="ctap">The Scanner puts these labels on every new coin on Axiom, before you click it.</p>
+    <img class="rows" src="../assets/scanner_rows.webp" width="652" height="494" loading="lazy" alt="Three real coins on Axiom with the Scanner's labels: dev, 47 of 47 dead. Copy of $DEGEN. OG $TNTCOIN, 5 copies.">
     <p class="price"><b>Your first day is free.</b> Then $14.99 a week or $29.99 a month. Cancel any time.</p>
     <a class="btn go" id="ctab" href="https://whop.com/t-1fcf/pump-hq-scanner?utm_source=check_page">Start my free day</a>
     <div id="onphone" hidden><button class="btn alt" id="send" type="button">Send it to my computer</button>
     <p class="fine">It runs on a computer, not on phones. The free day is 24 hours, so start it when you're there.</p></div>
-  </div>
-
-  <div class="try" id="try">
-    <p>No coin in mind? Look at a real one:</p>
-    <div class="chips" id="chips"></div>
   </div>
 
   <h2 class="sec">What it looks at</h2>
@@ -302,8 +306,16 @@
     if (!d) { h = "Want more than 3 a day?"; p = "The Scanner gives you 50 checks a day. It also checks the dev behind every new coin on Axiom by itself."; }
     else if (dead >= 5 && dead / n >= .8) { h = "See a dev's dead coins before you click."; p = "This dev has " + m[2] + ". On a computer, the Scanner writes a record like that right on the coin on Axiom, by itself."; }
     else h = d.verdict === "RED" ? "Want to see this before you click?" : "That was one coin. The Scanner watches all of them.";
-    $("ctah").textContent = h; $("ctap").textContent = p; $("cta").hidden = false;
+    $("ctah").textContent = h; $("ctap").textContent = p; $("out").after($("cta")); $("cta").hidden = false; checked = true; watch();
   }
+  // Before a check (or when one fails) the box stands under the examples with its own words. After a check it moves right under the result.
+  // How many people get to see the box, before (box0) or after a check (box). Once per visit each, nothing about the visitor. Watched anew after every move: a box that stays on screen counts too.
+  var saw = {}, eye = window.IntersectionObserver && new IntersectionObserver(function (es) {
+    es.forEach(function (x) { var k = checked ? "box" : "box0"; if (x.isIntersecting && !saw[k]) { saw[k] = 1; hit(k); } });
+  }, { threshold: .6 });
+  function watch() { if (eye) { eye.unobserve($("ctab")); eye.observe($("ctab")); } }
+  var CTA0 = [$("ctah").textContent, $("ctap").textContent], checked = false;
+  function home() { $("ctah").textContent = CTA0[0]; $("ctap").textContent = CTA0[1]; $("ctahome").after($("cta")); $("cta").hidden = false; checked = false; watch(); }
   function left(n) { $("left").textContent = n > 0 ? n + (n === 1 ? " free check" : " free checks") + " left today. No wallet, no sign-up." : "No free checks left today. They come back tomorrow."; }
   function say(t) { $("msg").textContent = t || ""; $("msg").hidden = !t; }
 
@@ -324,8 +336,8 @@
       if (d.verdict) { draw(d, d.limit); try { history.replaceState(null, "", withAff("?c=" + d.mint)); } catch (e) {} return; }
       say(d.error || "The check didn't finish. Try again in a minute.");
       if (d.left != null) left(d.left);
-      if (/_limit$/.test(d.code || "")) pitch(null);
-    }).catch(function () { wait(false); say("No connection to the checker. Check your internet and try again."); });
+      if (/_limit$/.test(d.code || "")) pitch(null); else home();
+    }).catch(function () { wait(false); home(); say("No connection to the checker. Check your internet and try again."); });
   }
   function share(d, v, b) {
     var why = (d.red.concat(d.warn))[0], url = withAff(HOME + (d.after ? "" : "?c=" + d.mint));
@@ -342,7 +354,8 @@
     navigator.clipboard.readText().then(function (t) { $("q").value = (t || "").trim().slice(0, 400); if (/[1-9A-HJ-NP-Za-km-z]{32,44}/.test(t || "")) check(t); else say("That isn't a coin address. Copy the coin's address first, then tap Paste."); },
       function () { $("q").focus(); say("Hold your finger on the box and tap Paste."); });
   });
-  $("ctab").addEventListener("click", function () { hit("cta"); });
+  $("ctab").addEventListener("click", function () { hit(checked ? "cta" : "cta0"); });
+  watch();
   $("onphone").hidden = !matchMedia("(hover: none) and (pointer: coarse)").matches;
   $("send").addEventListener("click", function () {
     var b = $("send"), url = withAff("https://pumphq.github.io/scanner/start/"), said = function (t) { b.textContent = t; setTimeout(function () { b.textContent = "Send it to my computer"; }, 5000); };
@@ -350,7 +363,7 @@
       var no = function () { said("On your computer: pumphq.github.io/scanner/start"); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { said("Link copied. Paste it to yourself."); }, no); else no();
     };
-    hit("send");
+    hit(checked ? "send" : "send0");
     if (navigator.share) navigator.share({ title: "Pump HQ Scanner", text: "Open this on my computer:", url: url }).catch(function (e) { if (!e || e.name !== "AbortError") copy(); }); else copy();
   });
   EXAMPLES.forEach(function (x) {
