@@ -127,7 +127,7 @@
   <div class="cta" id="cta" hidden>
     <h2 id="ctah">On a computer, you don't have to ask.</h2>
     <p id="ctap">The Scanner puts this on every new coin on Axiom by itself, before you click it. Your first day is free.</p>
-    <a class="btn go" id="ctab" href="../start/?from=check">See how it works</a>
+    <a class="btn go" id="ctab" href="https://whop.com/t-1fcf/pump-hq-scanner?utm_source=check_page">See everything it shows</a>
   </div>
 
   <div class="try" id="try">
@@ -156,7 +156,7 @@
   <details><summary>Which coins does it work on?</summary><p>Coins that launched on pump.fun, including the ones that already moved to PumpSwap. For other coins it says so instead of guessing.</p></details>
   <details><summary>Do you need my wallet?</summary><p>No. This page never asks for a wallet, a seed phrase or a signature. If a page that looks like this one does, it isn't ours.</p></details>
   <details><summary>Is it really free?</summary><p>Yes, 3 coins a day, with no sign-up and no card. A coin somebody checked in the last few minutes doesn't count.</p></details>
-  <details><summary>How is the Scanner different?</summary><p>Here you check one coin at a time. <a href="../start/?from=check">The Scanner</a> runs on your computer and marks every coin on Axiom, pump.fun and Terminal while you scroll. It gives you 50 of these checks a day.</p></details>
+  <details><summary>How is the Scanner different?</summary><p>Here you check one coin at a time. <a href="https://whop.com/t-1fcf/pump-hq-scanner?utm_source=check_page">The Scanner</a> runs on your computer and marks every coin on Axiom, pump.fun and Terminal while you scroll. It gives you 50 of these checks a day.</p></details>
   <details><summary>What do you save?</summary><p>The coin you checked and how many checks were made each day. A random number in your browser counts your free checks. No name, no wallet. More in the <a href="../privacy.html">privacy policy</a>.</p></details>
   </main>
 
@@ -178,7 +178,7 @@
   // An affiliate's Whop name (?a=name) stays on every link from here to the checkout, so they get paid for people they sent.
   var aff = params.get("a") || ""; if (!/^[A-Za-z0-9_.-]{2,40}$/.test(aff)) aff = "";
   function withAff(u) { return aff ? u + (u.indexOf("?") < 0 ? "?" : "&") + "a=" + aff : u; }
-  if (aff) { ref = ref || "aff"; document.querySelectorAll('a[href^="../"]').forEach(function (x) { x.setAttribute("href", withAff(x.getAttribute("href"))); }); }
+  if (aff) { ref = ref || "aff"; document.querySelectorAll('a[href^="../"], a[href^="https://whop.com/t-1fcf/"]').forEach(function (x) { x.setAttribute("href", withAff(x.getAttribute("href"))); }); }
 
   // A random number that counts this browser's free checks. No storage (private mode): a new one for this visit.
   var me = "";
