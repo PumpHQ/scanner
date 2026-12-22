@@ -233,12 +233,13 @@
     [/history of rugged|marked RUGGED|BANNED|blocklist/i, "It's already known for a rug or was banned."],
     [/round-tripped/i, "It already went up and came all the way back down."],
     [/volume looks manufactured/i, "Lots of trades but few holders. Often bots trading with each other."],
+    [/^dev already sold/i, "It already took its money. We counted: new coins where the dev was out fell faster than the others."],
     [/dev holds/i, "How much the dev's own wallet could sell right now."]
   ];
-  // Under "Looks fine" only what still needs saying: a low number isn't proof (one dev can sit in thousands of wallets).
+  // Under "Checked, nothing found" only what still needs saying: a low number isn't proof (one dev can sit in thousands of wallets).
   var FINE = [
     [/top 10 hold/i, "The biggest wallets own little. One person can still hide in many small ones."],
-    [/dev holds/i, "The dev's own wallet has little or nothing left. Its coins can sit in other wallets."],
+    [/dev holds/i, "The dev already sold, never bought, or keeps its coins in other wallets. On a new coin that's no good sign."],
     [/sniped in first/i, "That's low for a new coin."],
     [/LP burned|locked\/burned/i, "The money behind the coin can't be pulled out."],
     [/no prior coins/i, "It's the first coin from this wallet, as far as we can see."]
@@ -265,7 +266,7 @@
     if (d.age_s != null) facts.appendChild(el("span", "", span(d.age_s) + " old"));
     if (facts.childNodes.length) top.appendChild(facts);
     box.appendChild(top);
-    [["red", "Red flags"], ["warn", "Warnings"], ["clean", "Looks fine"], ["unknown", "Couldn't check right now"]].forEach(function (g) {
+    [["red", "Red flags"], ["warn", "Warnings"], ["clean", "Checked, nothing found"], ["unknown", "Couldn't check right now"]].forEach(function (g) {
       var list = d[g[0]] || []; if (!list.length) return;
       var s = el("div", "grp " + g[0]); s.appendChild(el("h3", "", g[1]));
       list.forEach(function (t) { var f = el("div", "f"), m = g[0] === "unknown" ? "" : meaning(t, g[0] === "clean" ? FINE : MEANS); f.appendChild(el("b", "", tidy(t))); if (m) f.appendChild(el("span", "", m)); s.appendChild(f); });
