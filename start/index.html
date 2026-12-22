@@ -142,13 +142,14 @@
   <footer>Not made by or connected to Axiom, Terminal or pump.fun. Nothing here is financial advice.<br>
     "Dead" means the coin never graduated and sits near its launch price. <a href="../privacy.html">Privacy</a> · © 2026 Pump HQ</footer>
 </div>
+<script src="../assets/aff.js"></script>
 <script>
   // Who came from the free check page: its own name on the checkout links, so we can see if that page brings members.
   if (/[?&]from=check\b/.test(location.search)) document.querySelectorAll('a[href*="utm_source=start_page"]').forEach(function (a) {
     a.href = a.href.replace("utm_source=start_page", "utm_source=check_page");
   });
   // "Send it to my computer": the phone's own share sheet (messages, mail, notes); where there isn't one, copy the address.
-  var b = document.getElementById("send"), url = "https://pumphq.github.io/scanner/start/";
+  var b = document.getElementById("send"), url = "https://pumphq.github.io/scanner/start/" + (window.PHQ_AFF ? "?a=" + window.PHQ_AFF : "");
   function said(t) { b.textContent = t; setTimeout(function () { b.textContent = "Send it to my computer"; }, 4000); }
   function copy() {
     if (navigator.clipboard && navigator.clipboard.writeText) {

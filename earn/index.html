@@ -65,6 +65,8 @@
     margin-top: 10px; padding: 12px 14px; border-radius: 10px; border: 1px dashed var(--line); background: rgba(124, 255, 79, .05);
     font: 600 14px/1.45 ui-monospace, Consolas, monospace; word-break: break-all; color: var(--neon);
   }
+  h3 { font-size: 15px; margin: 18px 0 6px; }
+  .lk { align-items: stretch; } .lk .link { flex: 1; min-width: 0; margin: 0; } .lk button { flex: none; }
   .link.empty { color: var(--muted); font-family: Inter, system-ui, sans-serif; font-weight: 500; }
   .note { color: var(--muted); font-size: 14px; }
   .ok { color: var(--neon); font-size: 14px; min-height: 20px; margin-top: 6px; }
@@ -91,12 +93,18 @@
       <li>
         <b>Type your Whop username</b> (the @name on your Whop profile):
         <label for="u">Whop username</label>
-        <div class="row">
-          <input id="u" placeholder="yourname" autocomplete="off" autocapitalize="off" spellcheck="false">
-          <button id="copy" disabled>Copy link</button>
+        <div class="row"><input id="u" placeholder="yourname" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+        <div id="ok" class="ok">Your two links show up here.</div>
+        <div id="links" hidden>
+          <h3>For phone viewers: TikTok, Instagram, YouTube</h3>
+          <div class="row lk"><div id="l1" class="link"></div><button data-for="l1">Copy link</button></div>
+          <p class="note">Opens a free coin check that works on a phone, no sign-up. It leads to the Scanner with your name on it, so
+            you still get paid. The Scanner itself only runs on a computer, so give phone viewers this one.
+            <a id="try" href="../check/" target="_blank" rel="noopener">See what they see</a></p>
+          <h3>For people on a computer: Discord, X, Telegram</h3>
+          <div class="row lk"><div id="l2" class="link"></div><button data-for="l2">Copy link</button></div>
+          <p class="note">Goes straight to the Scanner's page on Whop.</p>
         </div>
-        <div id="link" class="link empty">Your link shows up here.</div>
-        <div id="ok" class="ok"></div>
       </li>
       <li><b>Share it</b>: your TikTok or X bio, your Discord or Telegram, your video captions.</li>
     </ol>
@@ -136,29 +144,28 @@
   <footer>Pump HQ Scanner · <a href="../privacy.html">Privacy</a> · Not financial advice.</footer>
 </div>
 <script>
-  const STORE = "https://whop.com/t-1fcf/pump-hq-scanner";
-  const u = document.getElementById("u"), out = document.getElementById("link"), btn = document.getElementById("copy"),
-        ok = document.getElementById("ok");
+  const STORE = "https://whop.com/t-1fcf/pump-hq-scanner", CHECK = "https://pumphq.github.io/scanner/check/";
+  const $ = id => document.getElementById(id), u = $("u"), ok = $("ok");
   const clean = s => String(s || "").trim().replace(/^@+/, "").replace(/^https?:\/\/(www\.)?whop\.com\/(@)?/i, "").replace(/\/.*$/, "");
   function show() {
-    const name = clean(u.value);
-    const valid = /^[A-Za-z0-9_.-]{2,40}$/.test(name);
-    ok.textContent = "";
-    if (!name) { out.textContent = "Your link shows up here."; out.className = "link empty"; btn.disabled = true; return; }
-    if (!valid) { out.textContent = "Usernames are letters, numbers, dots, dashes and underscores."; out.className = "link empty"; btn.disabled = true; return; }
-    out.textContent = STORE + "?a=" + encodeURIComponent(name);
-    out.className = "link";
-    btn.disabled = false;
+    const name = clean(u.value), valid = /^[A-Za-z0-9_.-]{2,40}$/.test(name);
+    $("links").hidden = !valid;
+    ok.textContent = valid ? "" : name ? "Usernames are letters, numbers, dots, dashes and underscores." : "Your two links show up here.";
+    if (!valid) return;
+    $("l1").textContent = CHECK + "?a=" + encodeURIComponent(name);
+    $("l2").textContent = STORE + "?a=" + encodeURIComponent(name);
+    $("try").href = "../check/?a=" + encodeURIComponent(name);
   }
   u.addEventListener("input", show);
-  btn.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(out.textContent); ok.textContent = "Copied. Put it in your bio."; }
+  document.querySelectorAll("button[data-for]").forEach(b => b.addEventListener("click", async () => {
+    const out = $(b.dataset.for), said = t => { b.textContent = t; setTimeout(() => { b.textContent = "Copy link"; }, 2500); };
+    try { await navigator.clipboard.writeText(out.textContent); said("Copied"); }
     catch (e) {
       const r = document.createRange(); r.selectNodeContents(out);
       const s = getSelection(); s.removeAllRanges(); s.addRange(r);
       ok.textContent = "Selected: press Ctrl+C (or long-press and copy).";
     }
-  });
+  }));
   show();
 </script>
 </body>

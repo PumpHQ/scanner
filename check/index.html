@@ -175,6 +175,11 @@
   var params = new URLSearchParams(location.search), busy = false, timer = null;
   var ref = (params.get("r") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 20);
 
+  // An affiliate's Whop name (?a=name) stays on every link from here to the checkout, so they get paid for people they sent.
+  var aff = params.get("a") || ""; if (!/^[A-Za-z0-9_.-]{2,40}$/.test(aff)) aff = "";
+  function withAff(u) { return aff ? u + (u.indexOf("?") < 0 ? "?" : "&") + "a=" + aff : u; }
+  if (aff) { ref = ref || "aff"; document.querySelectorAll('a[href^="../"]').forEach(function (x) { x.setAttribute("href", withAff(x.getAttribute("href"))); }); }
+
   // A random number that counts this browser's free checks. No storage (private mode): a new one for this visit.
   var me = "";
   try { me = localStorage.getItem("phq_v") || ""; } catch (e) {}
@@ -293,14 +298,14 @@
     say(""); $("out").replaceChildren(); $("cta").hidden = true; $("q").blur(); wait(true);
     api("check", { q: text }).then(function (d) {
       wait(false);
-      if (d.verdict) { draw(d, d.limit); try { history.replaceState(null, "", "?c=" + d.mint); } catch (e) {} return; }
+      if (d.verdict) { draw(d, d.limit); try { history.replaceState(null, "", withAff("?c=" + d.mint)); } catch (e) {} return; }
       say(d.error || "The check didn't finish. Try again in a minute.");
       if (d.left != null) left(d.left);
       if (/_limit$/.test(d.code || "")) { $("ctah").textContent = "Want more than 3 a day?"; $("ctap").textContent = "The Scanner gives you 50 checks a day and marks every new coin on Axiom by itself. It runs on your computer. Your first day is free."; $("cta").hidden = false; }
     }).catch(function () { wait(false); say("No connection to the checker. Check your internet and try again."); });
   }
   function share(d, v, b) {
-    var why = (d.red.concat(d.warn))[0], url = HOME + (d.after ? "" : "?c=" + d.mint);
+    var why = (d.red.concat(d.warn))[0], url = withAff(HOME + (d.after ? "" : "?c=" + d.mint));
     var text = (d.symbol ? "$" + d.symbol + ": " : "") + HEAD[v][0].toLowerCase().replace(/^\w+/, function (m) { return m.toUpperCase(); }) + (why ? ". " + tidy(why) : "") + ".";
     var done = function (t) { b.textContent = t; setTimeout(function () { b.textContent = "Share this check"; }, 3000); };
     var copy = function () { navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(text + " " + url).then(function () { done("Copied"); }, function () { done("Couldn't copy"); }) : done("Couldn't copy"); };
