@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dev sold, snipers, bundles, top 10: what a memecoin's numbers mean (777 coins tested)</title>
+<link rel="canonical" href="https://pumphq.github.io/scanner/numbers/">
+<meta name="description" content="What dev sold, snipers, bundles, top 10 holders and LP burned mean on Axiom and pump.fun, and which numbers really come before a crash. We counted 777 coins.">
+<meta property="og:title" content="Which memecoin numbers are really bad? We counted 777 coins">
+<meta property="og:description" content="Dev sold isn't safe. Many holders isn't either. What each number on Axiom means, and what happened to the coins that had it.">
+<meta property="og:image" content="https://pumphq.github.io/scanner/assets/og_numbers.png">
+<meta property="og:url" content="https://pumphq.github.io/scanner/numbers/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0718">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../assets/favicon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Article","headline":"What a memecoin's numbers mean, and which ones come before a crash","description":"Dev sold, snipers, bundles, top 10 holders, holder count and LP burned explained, with what happened to 777 pump.fun coins after they reached $20K.","datePublished":"2026-12-22","author":{"@type":"Organization","name":"Pump HQ"},"publisher":{"@type":"Organization","name":"Pump HQ"},"mainEntityOfPage":"https://pumphq.github.io/scanner/numbers/"},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What does \"dev sold\" mean, and is it good?","acceptedAnswer":{"@type":"Answer","text":"The wallet that launched the coin has sold its tokens. On a new coin that isn't a good sign: of 365 coins whose dev had sold everything by the time they reached $20K, 73% lost half their value within 15 minutes. When the dev was still in, it was 45%."}},
+{"@type":"Question","name":"What is a bundled coin?","acceptedAnswer":{"@type":"Answer","text":"Three or more wallets bought in the same second at launch, usually controlled by one person. On 77% of the pump.fun coins that reached $20K, wallets like that bought 20% of the supply or more."}},
+{"@type":"Question","name":"What are snipers on Axiom?","acceptedAnswer":{"@type":"Answer","text":"Wallets, mostly bots, that buy in the first seconds after a launch. When they and the other early buyers took more than half of all tokens in the first 30 seconds, 65% of the coins lost half within 15 minutes. When it was less than half, 46% did."}},
+{"@type":"Question","name":"What is a good top 10 holders percentage?","acceptedAnswer":{"@type":"Answer","text":"There is no safe number. On coins that had just reached $20K the top 10 typically held about 35%, and coins under 25% didn't hold up better. A low number can also mean one person spread the coins over many small wallets."}},
+{"@type":"Question","name":"Is LP burned a good sign?","acceptedAnswer":{"@type":"Answer","text":"On pump.fun it's normal: when a coin graduates, the liquidity is locked by itself. It means nobody can pull the liquidity out. It doesn't stop the big holders from selling."}}]}]}
+</script>
+<style>
+  :root {
+    --bg: #0b0714; --bg2: #140b24; --card: rgba(24, 15, 42, .78); --line: rgba(160, 120, 255, .18);
+    --text: #f1eefb; --muted: #b3abcb; --neon: #7cff4f; --red: #ff5d6c; --green: #2fd18b; --amber: #ffcf5a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--text); font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+         background: radial-gradient(900px 480px at 80% -8%, rgba(123, 63, 214, .38), transparent 60%),
+                     linear-gradient(180deg, var(--bg2) 0%, var(--bg) 45%, #07050d 100%); min-height: 100vh; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 18px 48px; }
+  a { color: #8fd8ff; }
+  :focus-visible { outline: 3px solid #8fd8ff; outline-offset: 2px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 0 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; color: var(--text); text-decoration: none; }
+  .brand img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 0 0 1px var(--line); }
+  .where { font-size: 12.5px; font-weight: 700; color: #0b1a05; background: var(--neon); border-radius: 999px; padding: 6px 12px; white-space: nowrap; text-decoration: none; }
+  h1 { font-size: clamp(30px, 8.4vw, 44px); line-height: 1.07; letter-spacing: -1.1px; margin: 10px 0 12px; font-weight: 800; }
+  .lead { font-size: 17px; color: #d8d1ec; margin: 0 0 16px; }
+  .big { border: 1px solid rgba(255, 93, 108, .45); background: linear-gradient(180deg, rgba(255, 93, 108, .20), rgba(255, 93, 108, .07)); border-radius: 16px; padding: 16px 18px; }
+  .big b { display: block; font-size: 44px; line-height: 1; letter-spacing: -1.5px; color: #ff8390; }
+  .big span { display: block; margin-top: 8px; font-size: 16.5px; }
+  h2.sec { font-size: 23px; line-height: 1.2; letter-spacing: -.4px; margin: 34px 0 12px; }
+  .n { border: 1px solid var(--line); background: var(--card); border-radius: 16px; padding: 16px 17px; margin: 0 0 12px; }
+  .n h3 { margin: 0 0 6px; font-size: 19px; line-height: 1.25; letter-spacing: -.2px; }
+  .n p { margin: 0 0 11px; color: #ded8ef; }
+  .n p:last-child { margin-bottom: 0; }
+  .cmp { display: grid; gap: 7px; margin: 0 0 11px; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: baseline; font-size: 15px; }
+  .row b { font-size: 17px; font-variant-numeric: tabular-nums; }
+  .row i { grid-column: 1 / -1; display: block; height: 9px; border-radius: 6px; background: rgba(255, 255, 255, .09); overflow: hidden; }
+  .row i::before { content: ""; display: block; height: 100%; width: var(--w); border-radius: 6px; background: var(--c, #8f7bd6); }
+  .cap { margin: 0 0 9px; font-size: 13.5px; font-weight: 700; color: var(--muted); }
+  .take { border-left: 3px solid var(--amber); padding-left: 12px; }
+  .cta { margin: 26px 0 0; border: 1px solid rgba(124, 255, 79, .38); background: rgba(124, 255, 79, .07); border-radius: 16px; padding: 18px; }
+  .cta h2 { margin: 0 0 6px; font-size: 21px; letter-spacing: -.3px; }
+  .cta p { margin: 0 0 13px; color: #ded8ef; }
+  .btn { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 54px; padding: 12px 18px; border-radius: 13px; font-weight: 800; font-size: 18px; line-height: 1.2; text-decoration: none; background: var(--neon); color: #0b1a05; }
+  .alt { display: block; margin-top: 12px; text-align: center; font-size: 15.5px; }
+  .how { color: var(--muted); font-size: 14.5px; }
+  .how p { margin: 0 0 10px; }
+  footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="../"><img src="../assets/mascot.png" alt="" width="34" height="34">Pump HQ</a>
+    <a class="where" href="../check/?r=numbers">Check a coin free</a>
+  </header>
+
+  <main>
+  <h1>Which memecoin numbers are really bad?</h1>
+  <p class="lead">Everybody has a rule: "dev sold is good", "top 10 under 20% is safe". We recorded pump.fun and counted what happened to 777 coins after they reached a $20K market cap.</p>
+
+  <div class="big"><b>82%</b><span>of the coins that reached $20K had lost at least half within one hour.</span></div>
+
+  <h2 class="sec">The numbers that fool people</h2>
+
+  <section class="n">
+    <h3>Dev sold (the dev holds 0%)</h3>
+    <p>The wallet that launched the coin has sold its tokens. Many traders read that as good news: nobody left to dump. We counted the opposite.</p>
+    <p class="cap">Lost half within 15 minutes</p>
+    <div class="cmp">
+      <div class="row"><span>Dev sold everything (365 coins)</span><b>73%</b><i style="--w:73%;--c:#ff5d6c"></i></div>
+      <div class="row"><span>Dev hasn't sold anything (322 coins)</span><b>45%</b><i style="--w:45%"></i></div>
+    </div>
+    <p>The devs who sold were fast: half of them had made their first sale within 4 seconds of the launch.</p>
+    <p class="take">A dev who already got paid has no reason to care what happens next. But a dev who still holds isn't safe either: 78% of those coins had lost half within the hour.</p>
+  </section>
+
+  <section class="n">
+    <h3>A lot of holders</h3>
+    <p>How many wallets own the coin. It looks like proof that people want it, but one person can fill hundreds of wallets in a minute.</p>
+    <p class="cap">Lost half within 15 minutes</p>
+    <div class="cmp">
+      <div class="row"><span>250 holders or more (68 coins)</span><b>78%</b><i style="--w:78%;--c:#ff5d6c"></i></div>
+      <div class="row"><span>Under 250 (709 coins)</span><b>56%</b><i style="--w:56%"></i></div>
+    </div>
+    <p class="take">On December 22 we watched a coin go from 3,729 holders to 49 in two minutes. Jupiter, a big Solana exchange, had counted 4 real buyers that day.</p>
+  </section>
+
+  <section class="n">
+    <h3>Top 10 holders</h3>
+    <p>How much of the coin the ten biggest wallets own together. On a coin that has just reached $20K, about 35% is normal.</p>
+    <p>A low number didn't help: coins where the top 10 held under 25% crashed at least as often as the rest.</p>
+    <p class="take">A high number tells you who can crash the coin. A low one doesn't prove it's spread out: one person can sit in a hundred small wallets.</p>
+  </section>
+
+  <section class="n">
+    <h3>LP burned</h3>
+    <p>Nobody can pull out the money that pays you when you sell. On pump.fun this happens by itself when a coin graduates, so almost every graduated coin has it.</p>
+    <p class="take">It's normal, not a plus. The big holders can still sell everything they have.</p>
+  </section>
+
+  <h2 class="sec">The numbers worth looking at</h2>
+
+  <section class="n">
+    <h3>How old it is</h3>
+    <p>The clearest pattern we found: the longer a coin took to reach $20K, the better it held.</p>
+    <p class="cap">Lost half within 15 minutes, by age when it reached $20K</p>
+    <div class="cmp">
+      <div class="row"><span>Under 5 minutes old (426 coins)</span><b>66%</b><i style="--w:66%;--c:#ff5d6c"></i></div>
+      <div class="row"><span>5 to 15 minutes (175 coins)</span><b>59%</b><i style="--w:59%"></i></div>
+      <div class="row"><span>15 to 60 minutes (120 coins)</span><b>43%</b><i style="--w:43%"></i></div>
+      <div class="row"><span>1 to 4 hours (49 coins)</span><b>29%</b><i style="--w:29%;--c:#2fd18b"></i></div>
+    </div>
+    <p class="take">Missing the first five minutes isn't missing out: that's where most of the damage happens. Older isn't safe either, 61% of the 1 to 4 hour old coins had lost half within an hour too.</p>
+  </section>
+
+  <section class="n">
+    <h3>The dev's other coins</h3>
+    <p>Whether this wallet has launched before, and what became of those coins.</p>
+    <p class="cap">Lost half within 15 minutes</p>
+    <div class="cmp">
+      <div class="row"><span>3 or more others in our recording (85 coins)</span><b>71%</b><i style="--w:71%;--c:#ff5d6c"></i></div>
+      <div class="row"><span>1 or 2 others (49 coins)</span><b>47%</b><i style="--w:47%"></i></div>
+      <div class="row"><span>None (643 coins)</span><b>57%</b><i style="--w:57%"></i></div>
+    </div>
+    <p class="take">Someone who launches coins all day isn't building any of them.</p>
+  </section>
+
+  <section class="n">
+    <h3>Snipers</h3>
+    <p>Wallets that buy in the first seconds, mostly bots. They pay the least and can sell to everyone who comes later.</p>
+    <p class="cap">Lost half within 15 minutes</p>
+    <div class="cmp">
+      <div class="row"><span>More than half of all tokens bought in the first 30 seconds (499 coins)</span><b>65%</b><i style="--w:65%;--c:#ff5d6c"></i></div>
+      <div class="row"><span>Less than half (278 coins)</span><b>46%</b><i style="--w:46%"></i></div>
+    </div>
+    <p class="take">You are almost never early. On two out of three coins that reached $20K, the first 30 seconds took more than half.</p>
+  </section>
+
+  <section class="n">
+    <h3>Bundles</h3>
+    <p>Three or more wallets buying in the same second at launch, usually one person with several wallets. On 77% of the coins that reached $20K, a bundle bought 20% or more.</p>
+    <p class="take">A bundle shows who can dump on you, but not when. Coins with a big bundle didn't crash clearly faster than the others.</p>
+  </section>
+
+  <section class="n">
+    <h3>Is there an older coin with that name?</h3>
+    <p>When a coin takes off, copies follow within minutes, with the same name and the same picture. Search the name and compare the ages before you buy. The oldest one with real trades is usually the original.</p>
+  </section>
+
+  <div class="cta">
+    <h2>See these for any coin</h2>
+    <p>Paste a pump.fun coin and get its dev, snipers, bundles, holders and copies in about 3 seconds. Free, on your phone, no wallet.</p>
+    <a class="btn" href="../check/?r=numbers">Check a coin</a>
+    <a class="alt" href="https://whop.com/t-1fcf/pump-hq-scanner?utm_source=numbers">On a computer? The Scanner does it on every coin on Axiom.</a>
+  </div>
+
+  <h2 class="sec">How we counted</h2>
+  <div class="how">
+    <p>We recorded pump.fun and PumpSwap trades straight from the Solana blockchain and followed 777 coins from the moment they first reached about $20K, between November 25 and December 1, 2026. Coins with a hole in the recording at that moment were left out. "Lost half" means the market cap was at half or less at some point within that time.</p>
+    <p>"Dev sold" counts every trade of the wallet that launched the coin. Coins where the dev sold only a part, or never bought, aren't in that comparison: there were too few of them.</p>
+    <p>We checked every comparison on this page in two separate halves of the recording, and each one pointed the same way in both. That was one week in one market. It shows how these coins behaved, not what the next one will do.</p>
+  </div>
+  </main>
+
+  <footer>Not made by or connected to Axiom or pump.fun. This page explains risks, it isn't financial advice.<br>
+    <a href="../privacy.html">Privacy</a> · © 2026 Pump HQ</footer>
+</div>
+</body>
+</html>
