@@ -317,6 +317,9 @@
     }
     if (navigator.share) navigator.share({ text: text, url: url }).catch(function (e) { if (!e || e.name !== "AbortError") copy(); }); else copy();
   });
+  // where somebody came from (x, yt ...) goes along to the free check, so we know which link brought people. Nothing else does.
+  var from = /[?&]r=([a-z0-9]{1,10})(&|$)/.exec(location.search);
+  if (from) Array.prototype.forEach.call(document.querySelectorAll('a[href="../check/?r=rugtest"]'), function (l) { l.href = "../check/?r=rugtest-" + from[1]; });
   fresh();
   if (/[?&]test=1/.test(location.search)) window.__t = { data: DATA, get round() { return round; }, get game() { return game; }, block: block, load: load, run: run };
 })();
