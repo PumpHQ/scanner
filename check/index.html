@@ -223,6 +223,15 @@
     GREEN: ["GREEN: no obvious trap", "That's not a promise. About half of these die too."]
   };
   var MEANS = [
+    // what couldn't be looked up comes first: these lines name the same things as the findings below, but found nothing
+    [/^couldn't look up the dev's other coins/i, "We couldn't see what else this person launched. That says nothing about the coin, try again shortly."],
+    [/^couldn't read how much the dev holds/i, "We couldn't see how much the maker still has."],
+    [/^couldn't check who funded the dev's wallet/i, "We couldn't see how old the maker's wallet is or who paid into it."],
+    [/^couldn't check for insider wallets/i, "We couldn't see yet whether insiders hold some of it. On very new coins that takes a few minutes."],
+    [/^couldn't check if the trading volume/i, "We couldn't count the trades."],
+    [/^couldn't run the dev checks/i, "None of the checks on the maker worked this time."],
+    [/^couldn't read this coin's X/i, "We couldn't see whether its links were used by another coin before."],
+    [/^couldn't/i, ""],
     [/^fake crowd/i, "A big holder count should mean lots of people. This one looks like one person with many wallets, who can sell them all at once."],
     [/who bought still holds/i, "In a real crowd, a lot of people sell within minutes. When almost nobody does, it can be one person with many wallets."],
     [/real buyers? in 24 hours/i, "Jupiter counts the buyers that don't look like bots. Here there are almost none."],
@@ -270,7 +279,7 @@
     t = t.replace(/\s*\(ex-curve\)/, "").replace(/\s*\(checked on-chain\)/, "").replace(/\s*— read on-chain/, "").replace(/ — /g, ", ")
          .replace(/first 30s/, "first 30 seconds").replace(/^LP burned$/, "Liquidity is locked for good (burned)").replace(/ATH/, "peak").replace(/mcap/g, "market cap")
          .replace(/bonding curve graduated \(LP on DEX\)/, "finished its pump.fun phase").replace(/likely ONE actor/, "likely one person")
-         .replace(/ dead\/abandoned/, " are dead").replace(/^already round-tripped/, "already pumped and crashed").replace(/(\$[\d.]+)k\b/g, "$1K");
+         .replace(/ dead\/abandoned/, " are dead").replace(/^already round-tripped/, "already pumped and crashed").replace(/Rescan in a /, "Check it again in a ").replace(/(\$[\d.]+)k\b/g, "$1K");
     return t.charAt(0).toUpperCase() + t.slice(1);
   }
   function money(x) { return x >= 1e9 ? "$" + (x / 1e9).toFixed(2) + "B" : x >= 1e6 ? "$" + (x / 1e6).toFixed(2) + "M" : x >= 1e3 ? "$" + (x / 1e3).toFixed(1) + "K" : "$" + Math.round(x); }
