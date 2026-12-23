@@ -87,7 +87,7 @@
   .cta { margin: 14px 0 0; padding: 17px 16px; border-radius: 16px; border: 1px solid rgba(124, 255, 79, .45); background: rgba(124, 255, 79, .07); }
   .cta h2 { margin: 0 0 5px; font-size: 21px; line-height: 1.2; letter-spacing: -.3px; } .cta p { margin: 0; font-size: 15.5px; color: #ddd6f0; }
   .cta .rows { display: block; width: 100%; height: auto; margin: 13px 0 12px; border-radius: 12px; border: 1px solid var(--line); }
-  .try + #ctahome + .cta { margin-top: 24px; }
+  .try + #ctahome + .cta { margin-top: 24px; } .grp { border-color: var(--line); background: rgba(255, 255, 255, .03); } .grp .btn { margin-top: 12px; } .grp[hidden] { display: none; }
   .cta .price { margin-top: 9px; } .cta .price b { color: var(--neon); } #onphone .btn { margin-top: 10px; } #onphone .fine { margin-top: 9px; font-size: 13.5px; }
   h2.sec { font-size: 24px; letter-spacing: -.4px; margin: 40px 0 12px; line-height: 1.2; }
   .looks { display: grid; gap: 9px; }
@@ -142,6 +142,12 @@
     <div id="onphone" hidden><button class="btn alt" id="send" type="button">Send it to my computer</button>
     <p class="fine">It runs on a computer, not on phones. The free day is 24 hours, so start it when you're there.</p></div>
   </div>
+  <div class="cta grp" id="grp" hidden>
+    <h2>Only have a phone?</h2>
+    <p>The Pump HQ group has this same check in its private Discord. Type /rug, paste any coin, and the answer comes in seconds. Up to 10 coins a day, on your phone.</p>
+    <p class="price"><b>$85 once, no subscription.</b> The group chat with 300+ traders comes with it.</p>
+    <a class="btn alt" id="grpb" href="https://whop.com/t-1fcf/pump-hq/?utm_source=check_page">See the group</a>
+  </div>
 
   <h2 class="sec">What it looks at</h2>
   <div class="looks">
@@ -166,6 +172,7 @@
   <details><summary>Which coins does it work on?</summary><p>Coins that launched on pump.fun, including the ones that already moved to PumpSwap. For other coins it says so instead of guessing.</p></details>
   <details><summary>Do you need my wallet?</summary><p>No. This page never asks for a wallet, a seed phrase or a signature. If a page that looks like this one does, it isn't ours.</p></details>
   <details><summary>Is it really free?</summary><p>Yes, 3 coins a day, with no sign-up and no card. A coin somebody checked in the last few minutes doesn't count.</p></details>
+  <details><summary>I only have a phone. What works for me?</summary><p>This page, 3 coins a day. And <a href="https://whop.com/t-1fcf/pump-hq/?utm_source=check_page">the Pump HQ group</a>: its private Discord has the same check as a bot, /rug and any coin, up to 10 a day. $85 once, no subscription.</p></details>
   <details><summary>How is the Scanner different?</summary><p>Here you check one coin at a time. <a href="https://whop.com/t-1fcf/pump-hq-scanner?utm_source=check_page">The Scanner</a> runs on your computer and marks every coin on Axiom, pump.fun and Terminal while you scroll. It gives you 50 of these checks a day.</p></details>
   <details><summary>What do you save?</summary><p>The coin you checked and how many checks were made each day. A random number in your browser counts your free checks. No name, no wallet. More in the <a href="../privacy.html">privacy policy</a>.</p></details>
   </main>
@@ -319,7 +326,9 @@
   function watch() { if (eye) { eye.unobserve($("ctab")); eye.observe($("ctab")); } }
   var CTA0 = [$("ctah").textContent, $("ctap").textContent], checked = false;
   function home() { $("ctah").textContent = CTA0[0]; $("ctap").textContent = CTA0[1]; $("ctahome").after($("cta")); $("cta").hidden = false; checked = false; watch(); }
-  function left(n) { $("left").textContent = n > 0 ? n + (n === 1 ? " free check" : " free checks") + " left today. No wallet, no sign-up." : "No free checks left today. They come back tomorrow."; }
+  // On a phone with no free checks left, the group's /rug is the one thing of ours that works there.
+  function group(on) { $("grp").hidden = !(on && !$("onphone").hidden); if (on) $("cta").after($("grp")); }
+  function left(n) { group(n <= 0); $("left").textContent = n > 0 ? n + (n === 1 ? " free check" : " free checks") + " left today. No wallet, no sign-up." : "No free checks left today. They come back tomorrow."; }
   function say(t) { $("msg").textContent = t || ""; $("msg").hidden = !t; }
 
   var STEPS = ["Finding the coin", "Reading who bought in the first 30 seconds", "Looking up the dev's other coins", "Counting the big holders", "Looking for older coins with this name", "Almost there"];
@@ -358,6 +367,7 @@
       function () { $("q").focus(); say("Hold your finger on the box and tap Paste."); });
   });
   $("ctab").addEventListener("click", function () { hit(checked ? "cta" : "cta0"); });
+  $("grpb").addEventListener("click", function () { hit(checked ? "group" : "group0"); });
   watch();
   $("onphone").hidden = !matchMedia("(hover: none) and (pointer: coarse)").matches;
   $("send").addEventListener("click", function () {
