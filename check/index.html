@@ -234,6 +234,13 @@
     [/^couldn't run the dev checks/i, "None of the checks on the maker worked this time."],
     [/^couldn't read this coin's X/i, "We couldn't see whether its links were used by another coin before."],
     [/^couldn't/i, ""],
+    // pump.fun's Mayhem mode (since Dec 25)
+    [/^Mayhem coin: the price comes/i, "That bot's trades move the price much further than yours do. Whoever sells can only get what's really in the coin."],
+    [/^Mayhem coin: .*(can|may) still sell/i, "On its first day, that bot trades the coin. It can sell its extra tokens at any moment, and that pushes the price down."],
+    [/^Mayhem coin: /i, "The bot is done with it. What counts now is the real money: that's all that sellers can get."],
+    [/^nobody holds it except pump\.fun/i, "Everybody who ever bought it is out again."],
+    [/^only \d+ wallets? holds? it besides pump\.fun/i, "That's everybody who has a real amount of it right now."],
+    [/^pump\.fun's own bot bought/i, "So most of the buying wasn't people."],
     // tokens in a lock (since Dec 25)
     [/unlocks (in|within) .*can be sold then/i, "Nobody can sell that part before then. After that, all of it can be sold at once."],
     [/in a lock .*cancel/i, "A lock only helps when nobody can open it early."],
@@ -310,6 +317,10 @@
       list.forEach(function (t) { var f = el("div", "f"), m = g[0] === "unknown" ? "" : meaning(t, g[0] === "clean" ? FINE : MEANS); f.appendChild(el("b", "", tidy(t))); if (m) f.appendChild(el("span", "", m)); s.appendChild(f); });
       box.appendChild(s);
     });
+    if ((d.red || []).concat(d.warn || []).some(function (t) { return /^Mayhem coin/i.test(t); })) {
+      var mh = el("p", "after"), ml = el("a", "", "What is Mayhem mode?");
+      ml.href = "../mayhem/"; mh.appendChild(ml); box.appendChild(mh);
+    }
     if (d.age_s > 2592000 && d.mcap > 1e6) box.appendChild(el("p", "after old", "This coin is " + span(d.age_s) + " old. The launch checks (snipers, bundles, the dev's other coins) tell you how it started, not how it's doing now."));
     if (d.after) { var a = el("p", "after"); a.appendChild(el("b", "", "What happened: ")); a.appendChild(document.createTextNode(d.after)); box.appendChild(a); }
     var acts = el("div", "acts"), sh = el("button", "btn alt", "Share this check"), again = el("button", "btn alt", d.after ? "Check your own coin" : "Check another coin");
