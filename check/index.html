@@ -323,7 +323,7 @@
       var mh = el("p", "after"), ml = el("a", "", "What is Mayhem mode?");
       ml.href = "../mayhem/"; mh.appendChild(ml); box.appendChild(mh);
     }
-    if (d.mcap >= 1e6 && (d.red || []).some(function (t) { return /^the dev bought [\d.]+% of this coin at launch/i.test(t); })) {
+    if (d.mcap >= 1e6 && (d.red || []).some(function (t) { return /^the dev bought [\d.]+% of this coin at launch|^dev sniped own launch: bought /i.test(t); })) {
       var bh = el("p", "after"), bl = el("a", "", "How a coin shows " + (d.mcap >= 1e9 ? "billions" : "millions") + " with nobody buying");
       bl.href = "../fakes/"; bh.appendChild(bl); box.appendChild(bh);
     }
