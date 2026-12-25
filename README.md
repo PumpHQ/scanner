@@ -40,6 +40,8 @@ What Mayhem mode on pump.fun is, and why a $93.8K coin can be empty: https://pum
 
 What BOOST on pump.fun is (the rocket on Axiom), and what happens when it ends: https://pumphq.github.io/scanner/boost/
 
+What Axiom's error messages mean, and what a failed trade costs: https://pumphq.github.io/scanner/errors/
+
 ## Good to know
 
 Read-only: it never touches your wallet, never signs anything and never trades. A clean check isn't a promise. Not made by or

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Axiom "transaction failed": what the errors mean</title>
+<link rel="canonical" href="https://pumphq.github.io/scanner/errors/">
+<meta name="description" content="&quot;Slippage exceeded. Blockchain fees were still charged.&quot; What Axiom&#x27;s messages mean, what a failed trade really costs, and what to do.">
+<meta property="og:title" content="Axiom says &quot;Transaction failed&quot;. What did it cost you?">
+<meta property="og:description" content="What every message means, and what a failed trade really costs. We counted 830,503 trades.">
+<meta property="og:image" content="https://pumphq.github.io/scanner/assets/og_errors.png">
+<meta property="og:url" content="https://pumphq.github.io/scanner/errors/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0718">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../assets/favicon.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Axiom \"Transaction failed\": what the errors mean", "description": "\"Slippage exceeded. Blockchain fees were still charged.\" What Axiom's messages mean, what a failed trade really costs, and what to do.", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "image": "https://pumphq.github.io/scanner/assets/og_errors.png", "author": {"@type": "Organization", "name": "Pump HQ", "url": "https://pumphq.github.io/scanner/"}, "publisher": {"@type": "Organization", "name": "Pump HQ"}, "mainEntityOfPage": "https://pumphq.github.io/scanner/errors/"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does \"Transaction failed and priority fees were consumed\" mean on Axiom?", "acceptedAnswer": {"@type": "Answer", "text": "The trade didn't happen: nothing was bought or sold. Only the network fee is gone. In all 600 failed trades we opened, the wallet lost that fee and nothing else, and 9 in 10 paid less than 1 cent. The bribe isn't taken when a trade fails."}}, {"@type": "Question", "name": "How often do trades fail on Axiom?", "acceptedAnswer": {"@type": "Answer", "text": "About 1 in 40. We counted every trade through Axiom's own program in 24 hours: 20,736 of 830,503 failed."}}, {"@type": "Question", "name": "What is Katana Mode on Axiom?", "acceptedAnswer": {"@type": "Answer", "text": "The small sword next to your presets. With flames around it, it's on, and that's the default. Axiom then moves most of your priority fee into the bribe, which you only pay when the trade works. A failed trade costs almost nothing. With Katana Mode off, it costs your whole priority fee."}}, {"@type": "Question", "name": "What does \"Slippage exceeded\" mean on Axiom?", "acceptedAnswer": {"@type": "Answer", "text": "Between your click and the trade, the price moved further than your slippage allows. Axiom's standard is 20% for buying and 40% for selling. Buying: the price jumped away from you, so let it go or accept a worse price. Selling: the price is falling fast. Every new try can fail the same way until you raise the slippage, and that means accepting a worse price."}}, {"@type": "Question", "name": "What does \"Insufficient input tokens\" mean on Axiom?", "acceptedAnswer": {"@type": "Answer", "text": "Mostly good news: your first sale went through, and this was the second click. In 54 of the 60 cases we opened, the same wallet had sold everything less than two seconds before. Look at your balance. If the coin is gone, you're done. This also comes when an order fires after you've sold."}}, {"@type": "Question", "name": "What does \"Insufficient SOL balance: needs …, has …\" mean on Axiom?", "acceptedAnswer": {"@type": "Answer", "text": "The trade needs more SOL than you have. On top of the amount come the fees, the bribe and a small deposit for a new coin's account (about 0.0008 SOL). Buy a little less, and always keep about 0.02 SOL back. Selling needs fees, too."}}, {"@type": "Question", "name": "What does \"Mayhem coin has insufficient liquidity to sell into. Wait for agent to buy back in\" mean on Axiom?", "acceptedAnswer": {"@type": "Answer", "text": "There's almost no real money in this coin. On its first day, a bot of pump.fun trades it and can move the price almost for free. You can only sell once somebody buys. What to do when a sale fails on a Mayhem coin."}}, {"@type": "Question", "name": "What does \"Token creator froze your tokens\" mean on Axiom?", "acceptedAnswer": {"@type": "Answer", "text": "The creator has locked this coin inside your wallet. You can't sell it or send it until they unlock it. No setting on Axiom changes that. It's a trap. Don't pay anybody to \"unlock\" it. For the next coin, look before you buy whether its creator can freeze wallets."}}, {"@type": "Question", "name": "What does \"The token's creator is blocking sells right now\" mean on Axiom?", "acceptedAnswer": {"@type": "Answer", "text": "The coin has a lock built in, and somebody else decides who may trade it and when. Nothing on Axiom opens it. Don't buy more of it."}}, {"@type": "Question", "name": "What does \"This pool has no liquidity left\" mean on Axiom?", "acceptedAnswer": {"@type": "Answer", "text": "There's no money left in the pool, or too little for your amount, so there's nothing to sell into. Often somebody has taken it out. Try a much smaller amount. If that fails too, the money is gone."}}, {"@type": "Question", "name": "What does \"Bonding curve is already complete\" mean on Axiom?", "acceptedAnswer": {"@type": "Answer", "text": "The coin graduated while you clicked. It trades in a new pool now, and for the next five minutes pump.fun itself is buying it. Refresh the page and try again. Before you do: what happens to coins right after they graduate."}}, {"@type": "Question", "name": "What does \"This coin is still in the block it was created in; press again\" mean on Axiom?", "acceptedAnswer": {"@type": "Answer", "text": "You were faster than the coin. In the very block it's created in, this kind of trade isn't possible. Press again."}}, {"@type": "Question", "name": "What does \"Token account closed, refresh and retry\" mean on Axiom?", "acceptedAnswer": {"@type": "Answer", "text": "What Axiom shows you isn't up to date any more. Refresh the page, look at your balance, then try again."}}, {"@type": "Question", "name": "What does \"Transaction timed out\" mean on Axiom?", "acceptedAnswer": {"@type": "Answer", "text": "It didn't make it into a block in time, so there's no answer yet. Look at your balance first, it may have gone through after all. Then press again."}}, {"@type": "Question", "name": "What does \"Failed to send transaction\" mean on Axiom?", "acceptedAnswer": {"@type": "Answer", "text": "It never reached the blockchain, so it cost nothing. Look at your internet connection, refresh the page and press again."}}, {"@type": "Question", "name": "What does \"Transaction ran out of compute\" mean on Axiom?", "acceptedAnswer": {"@type": "Answer", "text": "The trade needed more computing than was set aside for it. Press again. Axiom sets aside more for the next try."}}, {"@type": "Question", "name": "What does \"PumpFun contract overflow\" mean on Axiom?", "acceptedAnswer": {"@type": "Answer", "text": "In pump.fun's own list, this code means \"Not enough tokens to sell\" while a coin hasn't graduated yet. The amount doesn't fit any more. Refresh the page, look at your balance and sell again."}}, {"@type": "Question", "name": "What does \"Place a buy of any size in order to sell\" mean on Axiom?", "acceptedAnswer": {"@type": "Answer", "text": "It comes after \"Account not extended\", which means the coin's account on the blockchain is out of date, or after \"The Pump program has a bug\". A buy repairs it, says Axiom. Buy the smallest amount you can, then sell. It's very rare: we didn't see it once in 830,503 trades."}}, {"@type": "Question", "name": "What does \"Failed Google OAuth: Weird Error! (500)\" mean on Axiom?", "acceptedAnswer": {"@type": "Answer", "text": "That's the login, not a trade. The error comes from Axiom's server: we got it in three different browsers. Try again later, or use another way to log in if your account has one."}}]}]}
+</script>
+<style>
+  :root {
+    --bg: #0b0714; --bg2: #140b24; --card: rgba(24, 15, 42, .78); --line: rgba(160, 120, 255, .18);
+    --text: #f1eefb; --muted: #b3abcb; --neon: #7cff4f; --red: #ff5d6c; --green: #2fd18b; --amber: #ffcf5a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--text); font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+         background: radial-gradient(900px 480px at 80% -8%, rgba(123, 63, 214, .38), transparent 60%),
+                     linear-gradient(180deg, var(--bg2) 0%, var(--bg) 45%, #07050d 100%); min-height: 100vh; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 18px 48px; }
+  a { color: #8fd8ff; }
+  :focus-visible { outline: 3px solid #8fd8ff; outline-offset: 2px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 0 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; color: var(--text); text-decoration: none; }
+  .brand img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 0 0 1px var(--line); }
+  .where { font-size: 12.5px; font-weight: 700; color: #0b1a05; background: var(--neon); border-radius: 999px; padding: 6px 12px; white-space: nowrap; text-decoration: none; }
+  h1 { font-size: clamp(30px, 8.4vw, 44px); line-height: 1.07; letter-spacing: -1.1px; margin: 10px 0 12px; font-weight: 800; }
+  .lead { font-size: 17px; color: #d8d1ec; margin: 0 0 16px; }
+  .big { border: 1px solid rgba(255, 93, 108, .45); background: linear-gradient(180deg, rgba(255, 93, 108, .20), rgba(255, 93, 108, .07)); border-radius: 16px; padding: 16px 18px; }
+  .big b { display: block; font-size: 44px; line-height: 1; letter-spacing: -1.5px; color: #ff8390; }
+  .big span { display: block; margin-top: 8px; font-size: 16.5px; }
+  h2.sec { font-size: 23px; line-height: 1.2; letter-spacing: -.4px; margin: 34px 0 12px; }
+  .n { border: 1px solid var(--line); background: var(--card); border-radius: 16px; padding: 16px 17px; margin: 0 0 12px; }
+  .n h3 { margin: 0 0 6px; font-size: 19px; line-height: 1.25; letter-spacing: -.2px; }
+  .n p { margin: 0 0 11px; color: #ded8ef; }
+  .n p:last-child { margin-bottom: 0; }
+  .cmp { display: grid; gap: 7px; margin: 0 0 11px; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: baseline; font-size: 15px; }
+  .row b { font-size: 17px; font-variant-numeric: tabular-nums; }
+  .row i { grid-column: 1 / -1; display: block; height: 9px; border-radius: 6px; background: rgba(255, 255, 255, .09); overflow: hidden; }
+  .row i::before { content: ""; display: block; height: 100%; width: var(--w); border-radius: 6px; background: var(--c, #8f7bd6); }
+  .cap { margin: 0 0 9px; font-size: 13.5px; font-weight: 700; color: var(--muted); }
+  .take { border-left: 3px solid var(--amber); padding-left: 12px; }
+  .cta { margin: 26px 0 0; border: 1px solid rgba(124, 255, 79, .38); background: rgba(124, 255, 79, .07); border-radius: 16px; padding: 18px; }
+  .cta h2 { margin: 0 0 6px; font-size: 21px; letter-spacing: -.3px; }
+  .cta p { margin: 0 0 13px; color: #ded8ef; }
+  .btn { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 54px; padding: 12px 18px; border-radius: 13px; font-weight: 800; font-size: 18px; line-height: 1.2; text-decoration: none; background: var(--neon); color: #0b1a05; }
+  .alt { display: block; margin-top: 12px; text-align: center; font-size: 15.5px; }
+  .how { color: var(--muted); font-size: 14.5px; }
+  .how p { margin: 0 0 10px; }
+  footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; }
+  .n ol { margin: 0; padding-left: 21px; color: #ded8ef; } .n li { margin: 0 0 9px; } .n li:last-child { margin-bottom: 0; }
+  .row i.bare { background: none; }
+  .big.ok { border-color: rgba(47, 209, 139, .45); background: linear-gradient(180deg, rgba(47, 209, 139, .18), rgba(47, 209, 139, .06)); } .big.ok b { color: #5fe3aa; font-size: 40px; }
+  .e { border: 1px solid var(--line); background: var(--card); border-radius: 14px; margin: 0 0 9px; font-size: 16px; color: var(--text); }
+  .e summary { list-style: none; position: relative; padding: 13px 44px 13px 15px; min-height: 48px; font-weight: 700; line-height: 1.35; color: var(--text); overflow-wrap: anywhere; } .e summary::-webkit-details-marker { display: none; }
+  .e summary::after { content: ""; position: absolute; right: 19px; top: 20px; width: 9px; height: 9px; border-right: 2px solid #8fd8ff; border-bottom: 2px solid #8fd8ff; transform: rotate(45deg); } .e[open] summary::after { transform: rotate(-135deg); top: 24px; }
+  .e p { margin: 0 15px 11px; color: #ded8ef; } .e p:last-child { margin-bottom: 15px; } .e b { color: var(--text); } .e .note { font-size: 14px; color: var(--muted); }
+  .quick p { margin: 0 0 8px; font-size: 15px; } .quick b { color: var(--text); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="../"><img src="../assets/mascot.png" alt="" width="34" height="34">Pump HQ</a>
+    <a class="where" href="../check/?r=errors">Check a coin free</a>
+  </header>
+
+  <main>
+  <h1>Axiom says "Transaction failed". What now?</h1>
+  <p class="lead">Nothing was bought or sold. Tap your message to see what happened and what to do.</p>
+
+  <div class="big ok"><b>Under 1 cent</b><span>That's what most failed trades cost, even if Axiom says "Blockchain fees were still charged" or "priority fees were consumed". You don't pay the bribe when a trade fails.</span></div>
+
+  <h2 class="sec">The price moved</h2>
+  <details class="e" id="slippage-exceeded"><summary>&ldquo;Slippage exceeded&rdquo;</summary>
+    <p>Between your click and the trade, the price moved further than your slippage allows. Axiom's standard is 20% for buying and 40% for selling.</p>
+    <p><b>What to do:</b> Buying: the price jumped away from you, so let it go or accept a worse price. Selling: the price is falling fast. Every new try can fail the same way until you raise the slippage, and that means accepting a worse price.</p>
+    <p class="note">The most common one: 55 of 100 failed trades.</p>
+  </details>
+  <h2 class="sec">You don't have enough</h2>
+  <details class="e" id="insufficient-input-tokens"><summary>&ldquo;Insufficient input tokens&rdquo;<br>&ldquo;Insufficient tokens&rdquo;</summary>
+    <p>Mostly good news: your first sale went through, and this was the second click. In 54 of the 60 cases we opened, the same wallet had sold everything less than two seconds before.</p>
+    <p><b>What to do:</b> Look at your balance. If the coin is gone, you're done. This also comes when an order fires after you've sold.</p>
+    <p class="note">34 of 100 failed trades.</p>
+  </details>
+  <details class="e" id="insufficient-sol-balance-needs-has"><summary>&ldquo;Insufficient SOL balance: needs …, has …&rdquo;<br>&ldquo;Not enough SOL for this trade (amount, fees or account rent)&rdquo;</summary>
+    <p>The trade needs more SOL than you have. On top of the amount come the fees, the bribe and a small deposit for a new coin's account (about 0.0008 SOL).</p>
+    <p><b>What to do:</b> Buy a little less, and always keep about 0.02 SOL back. Selling needs fees, too.</p>
+  </details>
+  <h2 class="sec">You can't sell</h2>
+  <details class="e" id="mayhem-coin-has-insufficient-liquidity-to-sell"><summary>&ldquo;Mayhem coin has insufficient liquidity to sell into. Wait for agent to buy back in&rdquo;</summary>
+    <p>There's almost no real money in this coin. On its first day, a bot of pump.fun trades it and can move the price almost for free.</p>
+    <p><b>What to do:</b> You can only sell once somebody buys. <a href="../mayhem/#cant-sell">What to do when a sale fails on a Mayhem coin</a>.</p>
+  </details>
+  <details class="e" id="token-creator-froze-your-tokens"><summary>&ldquo;Token creator froze your tokens&rdquo;</summary>
+    <p>The creator has locked this coin inside your wallet. You can't sell it or send it until they unlock it. No setting on Axiom changes that.</p>
+    <p><b>What to do:</b> It's a trap. Don't pay anybody to "unlock" it. For the next coin, look before you buy whether its creator can freeze wallets.</p>
+  </details>
+  <details class="e" id="the-token-s-creator-is-blocking-sells-right-no"><summary>&ldquo;The token's creator is blocking sells right now&rdquo;<br>&ldquo;Hook program closed: this coin can no longer move&rdquo;</summary>
+    <p>The coin has a lock built in, and somebody else decides who may trade it and when.</p>
+    <p><b>What to do:</b> Nothing on Axiom opens it. Don't buy more of it.</p>
+  </details>
+  <details class="e" id="this-pool-has-no-liquidity-left"><summary>&ldquo;This pool has no liquidity left&rdquo;<br>&ldquo;Not enough liquidity in the pool for this size&rdquo;</summary>
+    <p>There's no money left in the pool, or too little for your amount, so there's nothing to sell into. Often somebody has taken it out.</p>
+    <p><b>What to do:</b> Try a much smaller amount. If that fails too, the money is gone.</p>
+  </details>
+  <h2 class="sec">The coin has moved on</h2>
+  <details class="e" id="bonding-curve-is-already-complete"><summary>&ldquo;Bonding curve is already complete&rdquo;<br>&ldquo;Slippage exceeded or bonding curve complete&rdquo;<br>&ldquo;This coin has migrated&rdquo;</summary>
+    <p>The coin graduated while you clicked. It trades in a new pool now, and for the next five minutes pump.fun itself is buying it.</p>
+    <p><b>What to do:</b> Refresh the page and try again. Before you do: <a href="../boost/">what happens to coins right after they graduate</a>.</p>
+  </details>
+  <details class="e" id="this-coin-is-still-in-the-block-it-was-created"><summary>&ldquo;This coin is still in the block it was created in; press again&rdquo;</summary>
+    <p>You were faster than the coin. In the very block it's created in, this kind of trade isn't possible.</p>
+    <p><b>What to do:</b> Press again.</p>
+  </details>
+  <details class="e" id="token-account-closed-refresh-and-retry"><summary>&ldquo;Token account closed, refresh and retry&rdquo;<br>&ldquo;Cannot find your token account, refreshing&rdquo;</summary>
+    <p>What Axiom shows you isn't up to date any more.</p>
+    <p><b>What to do:</b> Refresh the page, look at your balance, then try again.</p>
+  </details>
+  <h2 class="sec">Other messages</h2>
+  <details class="e" id="transaction-timed-out"><summary>&ldquo;Transaction timed out&rdquo;<br>&ldquo;Transaction expired before confirmation&rdquo;</summary>
+    <p>It didn't make it into a block in time, so there's no answer yet.</p>
+    <p><b>What to do:</b> Look at your balance first, it may have gone through after all. Then press again.</p>
+  </details>
+  <details class="e" id="failed-to-send-transaction"><summary>&ldquo;Failed to send transaction&rdquo;</summary>
+    <p>It never reached the blockchain, so it cost nothing.</p>
+    <p><b>What to do:</b> Look at your internet connection, refresh the page and press again.</p>
+  </details>
+  <details class="e" id="transaction-ran-out-of-compute"><summary>&ldquo;Transaction ran out of compute&rdquo;</summary>
+    <p>The trade needed more computing than was set aside for it.</p>
+    <p><b>What to do:</b> Press again. Axiom sets aside more for the next try.</p>
+  </details>
+  <details class="e" id="pumpfun-contract-overflow"><summary>&ldquo;PumpFun contract overflow&rdquo;</summary>
+    <p>In pump.fun's own list, this code means "Not enough tokens to sell" while a coin hasn't graduated yet. The amount doesn't fit any more.</p>
+    <p><b>What to do:</b> Refresh the page, look at your balance and sell again.</p>
+  </details>
+  <details class="e" id="place-a-buy-of-any-size-in-order-to-sell"><summary>&ldquo;Place a buy of any size in order to sell&rdquo;</summary>
+    <p>It comes after "Account not extended", which means the coin's account on the blockchain is out of date, or after "The Pump program has a bug". A buy repairs it, says Axiom.</p>
+    <p><b>What to do:</b> Buy the smallest amount you can, then sell. It's very rare: we didn't see it once in 830,503 trades.</p>
+  </details>
+  <details class="e" id="failed-google-oauth-weird-error-500"><summary>&ldquo;Failed Google OAuth: Weird Error! (500)&rdquo;</summary>
+    <p>That's the login, not a trade. The error comes from Axiom's server: we got it in three different browsers.</p>
+    <p><b>What to do:</b> Try again later, or use another way to log in if your account has one.</p>
+  </details>
+  <section class="n quick"><p><b>&ldquo;Swap amount too small&rdquo;</b> Trade a little more.</p><p><b>&ldquo;The pool can't fill at its current price&rdquo;</b> Try a smaller amount.</p><p><b>&ldquo;Pool not open yet&rdquo;</b> Trading there hasn't started. Wait.</p><p><b>&ldquo;The pool's fee accounts changed&rdquo;</b> Try again in a moment.</p><p><b>&ldquo;Solana network is temporarily unavailable&rdquo;</b> It isn't you. Wait a minute.</p></section>
+
+  <h2 class="sec">How often it happens, and why</h2>
+  <section class="n">
+    <p>About 1 in 40 trades on Axiom fails. We counted every trade of 24 hours: 830,503 of them.</p>
+    <p class="cap">Why, of 100 failed trades</p>
+    <div class="cmp"><div class="row"><span>The price moved too far</span><b>55</b><i class="bare" style="--w:100.0%;--c:#8f7bd6"></i></div><div class="row"><span>Sold already (second click)</span><b>34</b><i class="bare" style="--w:61.3%;--c:#8f7bd6"></i></div><div class="row"><span>Not enough SOL</span><b>5</b><i class="bare" style="--w:9.0%;--c:#8f7bd6"></i></div><div class="row"><span>The coin graduated</span><b>4</b><i class="bare" style="--w:7.9%;--c:#8f7bd6"></i></div><div class="row"><span>Anything else</span><b>2</b><i class="bare" style="--w:3.7%;--c:#8f7bd6"></i></div></div>
+  </section>
+
+  <section class="n">
+    <h3>What a failed trade costs</h3>
+    <p>We opened 600 failed trades on the blockchain. In every single one, the wallet lost the network fee and nothing else. Half of them paid less than a tenth of a cent, and 9 in 10 less than 1 cent.</p>
+    <p>About 1 in 20 paid 6 cents or more. That's what it costs with Katana Mode off, or with a high priority fee. The most expensive one lost $1.22.</p>
+    <p>The bribe is part of the trade itself, so you only pay it when the trade works.</p>
+  </section>
+
+  <section class="n" id="katana">
+    <h3>What is Katana Mode?</h3>
+    <p>It's the small sword next to your presets 1, 2 and 3 on Axiom. With flames around it, it's on, and that's the default. Axiom then moves most of your priority fee into the bribe. When a trade works, you pay the same as without it. When it fails, you pay almost nothing.</p>
+    <p>With Katana Mode off, a failed trade costs your whole priority fee: about 6 cents at Axiom's standard 0.001 SOL.</p>
+  </section>
+
+  <div class="cta">
+    <h2>Check it before you buy</h2>
+    <p>Can the creator freeze your coins? Is there real money in it? Who can sell it? Paste a coin and see it in about 3 seconds. Free, on your phone, no wallet.</p>
+    <a class="btn" href="../check/?r=errors">Check a coin</a>
+  </div>
+
+  <p style="margin:22px 2px 0">Next: <a href="../rugtest/">could you sell in time?</a> Three real crashes at real speed.</p>
+
+  <h2 class="sec">How we counted</h2>
+  <div class="how">
+    <p>The messages are Axiom's own words, from the code of its website of December 23, 2026. Older versions start with "Transaction failed and priority fees were consumed", newer ones end with "Blockchain fees were still charged".</p>
+    <p>We counted every transaction through Axiom's own program from December 24, 18:43 to December 25, 18:43 UTC: 833,676, of which 23,909 failed. We took out 3,173 of the failed ones, because they can't be people: always the same two technical errors, from wallets that didn't hold the coin and paid close to the smallest fee possible. That leaves 20,736, or 1 in 40. With the bots it's 1 in 35.</p>
+    <p>Trades that never reached the blockchain aren't in there, and they cost nothing.</p>
+    <p>Dollar amounts at $61 per SOL. Axiom can change its messages and standard settings at any time.</p>
+  </div>
+  </main>
+
+  <footer>Not made by or connected to Axiom or pump.fun. This page explains messages, it isn't financial advice.<br>
+    <a href="../icons/">What every icon on Axiom means</a> · <a href="../boost/">What is BOOST?</a> · <a href="../numbers/">Which numbers are really bad?</a> · <a href="../privacy.html">Privacy</a> · © 2026 Pump HQ</footer>
+</div>
+</body>
+</html>
