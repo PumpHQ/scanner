@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is BOOST on pump.fun? The rocket on Axiom explained</title>
+<link rel="canonical" href="https://pumphq.github.io/scanner/boost/">
+<meta name="description" content="pump.fun itself buys every coin that graduates for 5 minutes. Then it stops, and 1 in 3 lost half within 5 minutes. What the rocket on Axiom means.">
+<meta property="og:title" content="pump.fun buys your coin for 5 minutes. Then it stops.">
+<meta property="og:description" content="What the rocket on Axiom means, and what 1,582 coins did in the minutes after it.">
+<meta property="og:image" content="https://pumphq.github.io/scanner/assets/og_boost.png">
+<meta property="og:url" content="https://pumphq.github.io/scanner/boost/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0718">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../assets/favicon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"What is BOOST on pump.fun? The rocket on Axiom, and what happens when it ends","description":"pump.fun itself buys every coin that graduates for about five and a half minutes. What the rocket on Axiom means, and what 1,582 coins did after it stopped.","datePublished":"2026-12-25","author":{"@type":"Organization","name":"Pump HQ"},"publisher":{"@type":"Organization","name":"Pump HQ"},"mainEntityOfPage":"https://pumphq.github.io/scanner/boost/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is BOOST on pump.fun?","acceptedAnswer":{"@type":"Answer","text":"When a coin graduates, pump.fun itself buys it for about five and a half minutes: around 29 small purchases, one every 11 seconds. The tokens it buys are burned. Every normal pump.fun coin that graduated since July 21, 2026 has it."}},{"@type":"Question","name":"What does the rocket on Axiom mean (\"Boosts Enabled\")?","acceptedAnswer":{"@type":"Answer","text":"The coin has just graduated and pump.fun is buying it. The rocket counts down from 5:00. pump.fun's last purchase comes 15 to 35 seconds after the countdown hits 0:00."}},{"@type":"Question","name":"What happens when BOOST ends?","acceptedAnswer":{"@type":"Answer","text":"In our count of 1,582 coins, 1 in 3 lost half or more within 5 minutes after pump.fun's last purchase. The first minute after it was the riskiest: 12 of 100 coins lost half in it, against 4 of 100 in each of the three minutes before."}},{"@type":"Question","name":"Who pays for BOOST?","acceptedAnswer":{"@type":"Answer","text":"The people who bought the coin at its launch. When a coin graduates, there are 85 SOL in it. 17.6 of them are set aside and used for these purchases."}},{"@type":"Question","name":"Can the dev switch BOOST off?","acceptedAnswer":{"@type":"Answer","text":"No. Every normal pump.fun coin gets it when it graduates. Coins in Mayhem mode don't have it."}},{"@type":"Question","name":"Which wallet buys a coin every 11 seconds after it graduated?","acceptedAnswer":{"@type":"Answer","text":"That's pump.fun's BOOST. Every coin has its own address for it, so it can look like one more wallet that keeps buying."}}]}]}
+</script>
+<style>
+  :root {
+    --bg: #0b0714; --bg2: #140b24; --card: rgba(24, 15, 42, .78); --line: rgba(160, 120, 255, .18);
+    --text: #f1eefb; --muted: #b3abcb; --neon: #7cff4f; --red: #ff5d6c; --green: #2fd18b; --amber: #ffcf5a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--text); font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+         background: radial-gradient(900px 480px at 80% -8%, rgba(123, 63, 214, .38), transparent 60%),
+                     linear-gradient(180deg, var(--bg2) 0%, var(--bg) 45%, #07050d 100%); min-height: 100vh; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 18px 48px; }
+  a { color: #8fd8ff; }
+  :focus-visible { outline: 3px solid #8fd8ff; outline-offset: 2px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 0 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; color: var(--text); text-decoration: none; }
+  .brand img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 0 0 1px var(--line); }
+  .where { font-size: 12.5px; font-weight: 700; color: #0b1a05; background: var(--neon); border-radius: 999px; padding: 6px 12px; white-space: nowrap; text-decoration: none; }
+  h1 { font-size: clamp(30px, 8.4vw, 44px); line-height: 1.07; letter-spacing: -1.1px; margin: 10px 0 12px; font-weight: 800; }
+  .lead { font-size: 17px; color: #d8d1ec; margin: 0 0 16px; }
+  .big { border: 1px solid rgba(255, 93, 108, .45); background: linear-gradient(180deg, rgba(255, 93, 108, .20), rgba(255, 93, 108, .07)); border-radius: 16px; padding: 16px 18px; }
+  .big b { display: block; font-size: 44px; line-height: 1; letter-spacing: -1.5px; color: #ff8390; }
+  .big span { display: block; margin-top: 8px; font-size: 16.5px; }
+  h2.sec { font-size: 23px; line-height: 1.2; letter-spacing: -.4px; margin: 34px 0 12px; }
+  .n { border: 1px solid var(--line); background: var(--card); border-radius: 16px; padding: 16px 17px; margin: 0 0 12px; }
+  .n h3 { margin: 0 0 6px; font-size: 19px; line-height: 1.25; letter-spacing: -.2px; }
+  .n p { margin: 0 0 11px; color: #ded8ef; }
+  .n p:last-child { margin-bottom: 0; }
+  .cmp { display: grid; gap: 7px; margin: 0 0 11px; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: baseline; font-size: 15px; }
+  .row b { font-size: 17px; font-variant-numeric: tabular-nums; }
+  .row i { grid-column: 1 / -1; display: block; height: 9px; border-radius: 6px; background: rgba(255, 255, 255, .09); overflow: hidden; }
+  .row i::before { content: ""; display: block; height: 100%; width: var(--w); border-radius: 6px; background: var(--c, #8f7bd6); }
+  .cap { margin: 0 0 9px; font-size: 13.5px; font-weight: 700; color: var(--muted); }
+  .take { border-left: 3px solid var(--amber); padding-left: 12px; }
+  .cta { margin: 26px 0 0; border: 1px solid rgba(124, 255, 79, .38); background: rgba(124, 255, 79, .07); border-radius: 16px; padding: 18px; }
+  .cta h2 { margin: 0 0 6px; font-size: 21px; letter-spacing: -.3px; }
+  .cta p { margin: 0 0 13px; color: #ded8ef; }
+  .btn { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 54px; padding: 12px 18px; border-radius: 13px; font-weight: 800; font-size: 18px; line-height: 1.2; text-decoration: none; background: var(--neon); color: #0b1a05; }
+  .alt { display: block; margin-top: 12px; text-align: center; font-size: 15.5px; }
+  .how { color: var(--muted); font-size: 14.5px; }
+  .how p { margin: 0 0 10px; }
+  footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; }
+  .n ol { margin: 0; padding-left: 21px; color: #ded8ef; } .n li { margin: 0 0 9px; } .n li:last-child { margin-bottom: 0; }
+  .row i.bare { background: none; }
+  .key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 12px; font-size: 13.5px; color: #d8d1ec; }
+  .key span::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; background: #7c6cf0; } .key span + span::before { background: #ff5d6c; }
+  .plot { position: relative; height: 176px; margin: 0 0 0 24px; }
+  .plot hr { position: absolute; left: 0; right: 0; margin: 0; border: 0; border-top: 1px solid rgba(255, 255, 255, .11); } .plot hr.zero { border-color: rgba(255, 255, 255, .3); }
+  .plot em { position: absolute; left: -24px; width: 18px; text-align: right; font-style: normal; font-size: 12px; line-height: 12px; margin-bottom: -6px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .bars { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(15, 1fr); align-items: end; }
+  .bars div { height: 100%; display: flex; align-items: flex-end; justify-content: center; }
+  .bars i { position: relative; display: block; width: calc(100% - 4px); max-width: 24px; border-radius: 4px 4px 0 0; background: #7c6cf0; } .bars .off i { background: #ff5d6c; }
+  .bars b { position: absolute; left: -12px; right: -12px; bottom: 100%; text-align: center; font-style: normal; font-size: 16px; line-height: 20px; }
+  .stop { position: absolute; left: 33.333%; top: 0; bottom: 0; border-left: 1.5px dashed #b3abcb; }
+  .axis { position: relative; height: 20px; margin: 5px 0 13px 24px; font-size: 12.5px; color: var(--muted); } .axis span { position: absolute; white-space: nowrap; transform: translateX(-50%); } .axis span:first-child { transform: none; } .axis span:last-child { transform: translateX(-100%); } .axis .now { color: var(--text); font-weight: 700; }
+  details { margin: 0 0 12px; font-size: 14px; color: #d8d1ec; } summary { cursor: pointer; padding: 6px 0; color: #8fd8ff; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } th, td { text-align: left; padding: 5px 8px 5px 0; border-bottom: 1px solid rgba(255, 255, 255, .09); font-weight: 400; } th { color: var(--muted); font-size: 12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="../"><img src="../assets/mascot.png" alt="" width="34" height="34">Pump HQ</a>
+    <a class="where" href="../check/?r=boost">Check a coin free</a>
+  </header>
+
+  <main>
+  <h1>What is BOOST on pump.fun?</h1>
+  <p class="lead">It's the rocket with the countdown on Axiom. When a coin graduates, pump.fun itself starts buying it: about 29 small purchases, one every 11 seconds, for five and a half minutes. Then it stops.</p>
+
+  <div class="big"><b>1 in 3</b><span>coins lost half or more within 5 minutes after pump.fun stopped buying.</span></div>
+
+  <section class="n" style="margin-top:12px">
+    <h3>The riskiest minute is the one after it stops</h3>
+    <p>In each of the last three minutes that pump.fun buys, 4 of 100 coins lose half. In the first minute without it, 12 do.</p>
+    <p class="cap">Coins that lost half within that minute, of 100</p>
+    <div class="key"><span>pump.fun is buying</span><span>it has stopped</span></div>
+    <div class="plot"><hr style="bottom:76.9%"><hr style="bottom:38.5%"><hr class="zero" style="bottom:0"><em style="bottom:76.9%">10</em><em style="bottom:38.5%">5</em><em style="bottom:0">0</em><div class="bars"><div class="on" title="5th minute before it stops: 6 of 100 (94 of 1,625 coins)"><i style="height:44.5%"></i></div><div class="on" title="4th minute before it stops: 7 of 100 (104 of 1,540 coins)"><i style="height:51.9%"></i></div><div class="on" title="3rd minute before it stops: 4 of 100 (53 of 1,434 coins)"><i style="height:28.4%"></i></div><div class="on" title="2nd minute before it stops: 4 of 100 (50 of 1,409 coins)"><i style="height:27.3%"></i></div><div class="on" title="Last minute before it stops: 4 of 100 (51 of 1,400 coins)"><i style="height:28.0%"><b>4</b></i></div><div class="off" title="1st minute after: 12 of 100 (163 of 1,371 coins)"><i style="height:91.5%"><b>12</b></i></div><div class="off" title="2nd minute after: 7 of 100 (83 of 1,202 coins)"><i style="height:53.1%"></i></div><div class="off" title="3rd minute after: 6 of 100 (72 of 1,126 coins)"><i style="height:49.2%"></i></div><div class="off" title="4th minute after: 6 of 100 (57 of 1,035 coins)"><i style="height:42.4%"></i></div><div class="off" title="5th minute after: 5 of 100 (53 of 991 coins)"><i style="height:41.1%"></i></div><div class="off" title="6th minute after: 5 of 100 (50 of 956 coins)"><i style="height:40.2%"></i></div><div class="off" title="7th minute after: 4 of 100 (40 of 896 coins)"><i style="height:34.3%"></i></div><div class="off" title="8th minute after: 5 of 100 (40 of 860 coins)"><i style="height:35.8%"></i></div><div class="off" title="9th minute after: 4 of 100 (34 of 828 coins)"><i style="height:31.6%"></i></div><div class="off" title="10th minute after: 3 of 100 (24 of 808 coins)"><i style="height:22.8%"></i></div></div><div class="stop"></div></div>
+    <div class="axis"><span style="left:0">−5 min</span><span class="now" style="left:33.333%">it stops</span><span style="left:66.667%">+5</span><span style="left:100%">+10 min</span></div>
+    <details><summary>All numbers</summary><table><tr><th>Minute</th><th>Lost half, of 100</th><th>Coins</th></tr><tr><td>5th minute before it stops</td><td>5.8</td><td>94 of 1,625</td></tr><tr><td>4th minute before it stops</td><td>6.8</td><td>104 of 1,540</td></tr><tr><td>3rd minute before it stops</td><td>3.7</td><td>53 of 1,434</td></tr><tr><td>2nd minute before it stops</td><td>3.5</td><td>50 of 1,409</td></tr><tr><td>Last minute before it stops</td><td>3.6</td><td>51 of 1,400</td></tr><tr><td>1st minute after</td><td>11.9</td><td>163 of 1,371</td></tr><tr><td>2nd minute after</td><td>6.9</td><td>83 of 1,202</td></tr><tr><td>3rd minute after</td><td>6.4</td><td>72 of 1,126</td></tr><tr><td>4th minute after</td><td>5.5</td><td>57 of 1,035</td></tr><tr><td>5th minute after</td><td>5.3</td><td>53 of 991</td></tr><tr><td>6th minute after</td><td>5.2</td><td>50 of 956</td></tr><tr><td>7th minute after</td><td>4.5</td><td>40 of 896</td></tr><tr><td>8th minute after</td><td>4.7</td><td>40 of 860</td></tr><tr><td>9th minute after</td><td>4.1</td><td>34 of 828</td></tr><tr><td>10th minute after</td><td>3.0</td><td>24 of 808</td></tr></table></details>
+    <p class="take">It's no shield either: while pump.fun was still buying, 1 in 4 coins lost half anyway.</p>
+  </section>
+
+  <section class="n">
+    <h3>What the rocket on Axiom tells you</h3>
+    <p>It counts down from 5:00. If you point at it, it says "Boosts Enabled", and that's all.</p>
+    <p>pump.fun really stops a little later: its last purchase comes 15 to 35 seconds after the countdown hits 0:00.</p>
+  </section>
+
+  <section class="n">
+    <h3>Whose money is it?</h3>
+    <p>The coin's own, so the money of everybody who bought it at the launch. A coin that graduates has 85 SOL in it. 17.6 of them, about $1,070, are set aside for these purchases. What pump.fun buys, it burns.</p>
+    <p>That alone lifts the price by about 45% if nobody else buys or sells. So a green chart in the first five minutes can be nothing but pump.fun.</p>
+  </section>
+
+  <section class="n">
+    <h3>Who sells when it stops?</h3>
+    <p>Mostly the wallets that got in at the launch. In the crashes of that first minute, 6 of 10 SOL went to wallets that hadn't bought anything since the coin graduated. In calm minutes it's 2 of 10.</p>
+    <p>And the faster the launch sold out, the riskier the end of BOOST:</p>
+    <p class="cap">Coins that lost half in the minute after it stopped, of 100, by how long the launch took</p>
+    <div class="cmp"><div class="row"><span>Under a minute</span><b>19</b><i class="bare" style="--w:97%;--c:#ff5d6c"></i></div><div class="row"><span>1 to 5 minutes</span><b>15</b><i class="bare" style="--w:74%;--c:#ff5d6c"></i></div><div class="row"><span>5 to 30 minutes</span><b>9</b><i class="bare" style="--w:46%;--c:#ff5d6c"></i></div><div class="row"><span>Over 30 minutes</span><b>5</b><i class="bare" style="--w:27%;--c:#ff5d6c"></i></div></div>
+  </section>
+
+  <section class="n">
+    <h3>What you can do with that</h3>
+    <ol>
+      <li><b>Look who else is buying.</b> One address that buys every 11 seconds is pump.fun, not a whale. Every coin has its own address for it.</li>
+      <li><b>Decide before it ends.</b> If you're in the coin while the rocket counts, know what you'll do when it hits 0:00. A minute later can be too late.</li>
+      <li><b>Look at how it got here.</b> Did it graduate minutes after the launch? How much do the dev and the wallets from the first seconds still hold? They're the ones who can sell. <a href="../check/?r=boost">Our free check</a> shows you that in about 3 seconds.</li>
+    </ol>
+  </section>
+
+  <section class="n">
+    <h3>Which coins have it?</h3>
+    <p>Every normal pump.fun coin that graduated since July 21, 2026. The dev can't switch it off. Coins in <a href="../mayhem/">Mayhem mode</a> don't have it.</p>
+    <p>Bigger coins held up better. Of the 72 that stood at $75K or more when pump.fun stopped, only 7 lost half in the five minutes after.</p>
+  </section>
+
+  <div class="cta">
+    <h2>Who can sell your coin?</h2>
+    <p>Paste a pump.fun coin and see what the dev did, who holds it and how much, in about 3 seconds. Free, on your phone, no wallet.</p>
+    <a class="btn" href="../check/?r=boost">Check a coin</a>
+  </div>
+
+  <p style="margin:22px 2px 0">Next: <a href="../rugtest/">could you sell in time?</a> Three real crashes at real speed.</p>
+
+  <h2 class="sec">How we counted</h2>
+  <div class="how">
+    <p>We recorded every trade on pump.fun and its exchange from November 25 to December 4, 2026, and read the prices of coins that graduated from December 22 to 25, minute by minute. 2,183 coins in all, priced in SOL. The chart is from the recording, to the second (1,748 coins).</p>
+    <p>"Lost half" means that the price fell to half of what it was when the minute, or the five minutes, began. For the time after pump.fun's last purchase we only counted coins that were still worth at least half of their price at graduation: 1,582 coins, and 544 of them lost half within five minutes.</p>
+    <p>Left out: 364 coins whose price one giant purchase pushed to four times or more right after they graduated. With them it's 32 of 100 instead of 34.</p>
+    <p>The minute after the last purchase was riskier than the three minutes before it on all 10 days we recorded. When BOOST ended later, the crashes came later too.</p>
+    <p>"How long the launch took" is known for 1,284 coins that also launched during our recording. "Wallets that hadn't bought since" got their tokens before the graduation, at the launch or from somebody who did: the middle one of 163 crashes, against 353 minutes without a crash.</p>
+    <p>That the 17.6 SOL come out of the coin's own 85, we read on the blockchain (9 of 9 coins). The rules are pump.fun's and can change.</p>
+  </div>
+  </main>
+
+  <footer>Not made by or connected to Axiom or pump.fun. This page explains risks, it isn't financial advice.<br>
+    <a href="../icons/">What every icon on Axiom means</a> · <a href="../numbers/">Which numbers are really bad?</a> · <a href="../privacy.html">Privacy</a> · © 2026 Pump HQ</footer>
+</div>
+</body>
+</html>

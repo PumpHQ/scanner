@@ -38,6 +38,8 @@ All numbers, and what each one means: https://pumphq.github.io/scanner/numbers/
 
 What Mayhem mode on pump.fun is, and why a $93.8K coin can be empty: https://pumphq.github.io/scanner/mayhem/
 
+What BOOST on pump.fun is (the rocket on Axiom), and what happens when it ends: https://pumphq.github.io/scanner/boost/
+
 ## Good to know
 
 Read-only: it never touches your wallet, never signs anything and never trades. A clean check isn't a promise. Not made by or
