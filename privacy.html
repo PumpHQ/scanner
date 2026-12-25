@@ -21,52 +21,99 @@
 <body>
 <main>
   <h1>Pump HQ Scanner privacy policy</h1>
-  <p class="muted">Last updated: December 22, 2026</p>
+  <p class="muted">Last updated: December 25, 2026</p>
   <p>Pump HQ Scanner is a browser extension that adds labels, a coin panel and launch alerts to
-     axiom.trade, pump.fun and Terminal (terminal.pump.fun, trade.padre.gg). This policy explains what it stores and what it sends.</p>
+     axiom.trade, pump.fun and Terminal (terminal.pump.fun, trade.padre.gg). This policy explains what it stores and what it sends.
+     Some things only happen from version 2.3.0 on. Those say so.</p>
 
   <div class="card">
+    <h2>Before you agree (from version 2.3.0)</h2>
+    <p>After you add the extension, its own page opens and says what it sends. Until you click the button that agrees, or paste
+       a Scanner key, a copy from the Chrome Web Store sends nothing at all. If we ever want to send more than that page says,
+       the extension asks again first.</p>
+
     <h2>What stays on your computer</h2>
     <p>Your settings, keywords, the dev wallets you track, your Scanner key, your recent alerts and the last coin row
        you clicked (used for 20 seconds, so a coin you open in a new tab shows up right) are saved in your
        browser's extension storage, and so is the list of coins you trap-checked in the last 8 days with their
-       verdicts (for the "Your week" summary). They are not uploaded anywhere, except the Scanner key and those
-       coin addresses, as described below.</p>
+       verdicts (for the "Your week" summary). From version 2.3.0 it also keeps that you agreed, when your free hour ends, and
+       how many coins it checked for you. None of it is uploaded, except your Scanner key, the pass of the free hour, the
+       addresses of coins and the wallets of devs you track, as described below.</p>
 
     <h2>What the extension sends</h2>
     <ul>
-      <li><b>Coin addresses</b> of the coins on your screen go to public market-data services (DexScreener,
-          GeckoTerminal, pump.fun) to look up prices and candles for the coin panel.</li>
-      <li><b>Which version is current:</b> a few times a day the extension asks the Pump HQ server for the latest
-          version number, so its icon can show NEW when an update is out. Nothing about you is sent with it. A copy
-          installed from the Chrome Web Store skips this, because the store updates it.</li>
-      <li><b>A live feed of new pump.fun coins</b> comes from PumpPortal's public feed. Nothing about you is sent
-          to it.</li>
-      <li><b>If you add a Scanner key:</b> your key, the addresses of the coins on your Pulse or Trenches screen, and the
-          address of a coin you check go to the Pump HQ scanner server. The server works out the row colours
-          and badges for those coins (the dev's launch record, copycats, LARPs, reused X links, hot
-          narratives) from public market data, confirms your subscription, runs trap checks and serves the
-          "really good devs" and hot-narratives lists. It keeps a count of trap checks per key per day so it
-          can enforce the daily limit, checks the key with Whop (where you bought it), remembers each coin's
-          result for a few minutes so repeat requests are fast, and counts the install IDs (below) that use
-          a key each day so one key can't be shared by many people. Your IP address is only used to rate-limit requests and, scrambled and kept only in memory, to let an update or reinstall on the same network take over your key within a minute. It is never saved.</li>
+      <li><b>For prices and candles in the coin panel,</b> the address of the coin you open goes to DexScreener and
+          GeckoTerminal. These are public market-data services.</li>
+      <li><b>For the labels and checks,</b> the addresses of the coins on your Pulse or Trenches screen, and the address of a
+          coin you check, go to the Pump HQ scanner server, together with your Scanner key or the pass of your free hour. The
+          server works out the row colours and badges for those coins (the dev's launch record, copycats, LARPs, reused X links,
+          hot narratives) from public market data and runs the trap checks. It remembers each coin's result for a few
+          minutes so repeat requests are fast. For our track record it keeps which coins were checked and what came out, never
+          who asked.</li>
+      <li><b>A random number for this browser</b> (the install ID). It's made at random on your computer and isn't made from
+          anything about you or your wallet. It goes to our server with the labels, so one key can't be shared by many people.
+          Once a day the extension also sends it with its version number and whether a Scanner key is active, so we can
+          count how many people use the extension. From version 2.3.0 that only happens after you agreed or pasted a key. The
+          server only keeps a scrambled version of the number.</li>
+      <li><b>The free hour (from version 2.3.0).</b> When it starts, the extension sends the random number to our server and gets
+          a pass that works for 60 minutes in this browser. Our server keeps a scrambled version of the number for 45 days,
+          because there's one free hour per browser, and a scrambled version of your IP address for 7 days, because there's a
+          limit per internet connection.</li>
+      <li><b>If you click "Start my free day" or "Get Pro" in the extension (from version 2.3.0),</b> it sends our server the
+          random number and the plan you picked. Our server makes a checkout link at Whop with a random code on it. While you're
+          there, the extension asks our server whether it's done, and our server asks Whop, so the Scanner can turn itself on.
+          Whop takes the payment: we never see your card. Our server forgets the checkout after a day. It counts, as totals per
+          day, whether a free hour was running, over or never started when a checkout was opened. Those totals don't say who.</li>
+      <li><b>If you add a Scanner key,</b> our server checks it with Whop, where you bought it. It counts trap checks per key per
+          day for the daily limit, and which install IDs use a key each day, so one key can't be shared by many people.</li>
+      <li><b>If you track devs,</b> their public wallet addresses go to pump.fun now and then, to find launches the feed below
+          missed, and so does the address of a coin they just launched, to see where it stands a minute later. This needs a
+          Scanner key.</li>
+      <li><b>A live feed of new pump.fun coins</b> comes from PumpPortal's public feed, if you use launch or keyword alerts.
+          Nothing about you is sent to it.</li>
       <li><b>"Your week":</b> about once a week the extension shows a short summary of the coins you trap-checked.
           To say what those coins did a day later, it sends the Pump HQ scanner server their addresses with your
           Scanner key. The server answers from the same public market data it uses for its track record and keeps
           nothing about the list.</li>
       <li><b>If your Scanner key is on Pro or Pro+:</b> when you open the Insiders tab on a coin (or stay on a coin for 3 seconds
           with the tab open), the extension sends the Pump HQ scanner server that coin's address, your Scanner key and the
-          install ID described below. While that coin's page stays open it keeps asking about the same coin (every few
+          random number described above. While that coin's page stays open it keeps asking about the same coin (every few
           seconds at first, less often later, for up to 2 hours, never while the tab is hidden) so it can alert you when an
           insider sells. The server reads the coin's launch wallets from public Solana data and shares one result per coin
           with everyone looking at it. It counts which coins each key opens per day, in memory, to enforce the daily
-          limit, and uses the install ID the same way as for the Pulse colours, so one key can't run on several computers
+          limit, and uses the random number the same way as for the Pulse colours, so one key can't run on several computers
           at once. Nothing about your own wallet is sent or read.</li>
-      <li><b>An anonymous install count:</b> once a day, the extension sends the Pump HQ scanner server a random
-          ID made at random on your computer (it isn't made from anything about you or your wallet), its version
-          number, and whether a Scanner key is active. That's all it sends. The server only keeps a short
-          scrambled version of the ID for each day, so Pump HQ can count how many people use the extension.</li>
+      <li><b>Which version is current:</b> only a copy installed from a file asks our server for the latest version
+          number, a few times a day, so its icon can show NEW when an update is out. Nothing about you is sent with it. A copy from
+          the Chrome Web Store skips this, because the store updates it.</li>
     </ul>
+
+    <h2>Your IP address</h2>
+    <p>Like every website, our server sees the IP address a request comes from. It's used to stop too many requests at once and,
+       scrambled and kept only in memory, to let an update or reinstall on the same network take over your key within a minute.
+       It's only saved, scrambled, for two things: the free hour (7 days, from version 2.3.0) and the free coin check on our
+       site (until the day is over).</p>
+
+    <h2>Who else is involved</h2>
+    <ul>
+      <li><b>Cloudflare</b> passes the extension's requests on to our server.</li>
+      <li><b>Whop</b> runs the checkout and keeps your membership.</li>
+      <li><b>DexScreener, GeckoTerminal, pump.fun and PumpPortal</b> get what's listed above, and nothing else from us.</li>
+    </ul>
+    <p>Our server runs at a hosting company. Nobody else gets anything the extension sends.</p>
+
+    <h2>How we use it</h2>
+    <p>The use of information received from Google APIs will adhere to the
+       <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Chrome Web Store User Data Policy</a>, including
+       the Limited Use requirements. In plain words: what the extension sends is only used to show you labels, checks, prices and
+       alerts, to count free hours and daily limits, to count how many people use it, and to keep one key from being shared. We
+       don't sell it and we don't use it for ads. Nobody at Pump HQ looks at what a single person sends, except if they ask us
+       for help, to stop abuse, or if a law requires it.</p>
+
+    <h2>This website</h2>
+    <p>If you came here through a partner's link (an address with <b>?a=</b> and a name in it), your browser remembers that name for
+       60 days and puts it on the links to Whop, so the partner gets paid if you buy there. The name isn't sent to our server.
+       The site is hosted by GitHub, and some pages load their fonts from Google. Both see your IP address, like every website does.</p>
 
     <h2>The free coin check on this site</h2>
     <p>When you check a coin on <a href="check/">pumphq.github.io/scanner/check</a>, the page sends the Pump HQ server the coin's
@@ -81,7 +128,8 @@
        collect your browsing history, and no data is sold or shared for advertising.</p>
 
     <h2>Contact</h2>
-    <p>Questions: message us through the <a href="https://whop.com/t-1fcf/products/pump-hq/">Pump HQ page on Whop</a>.</p>
+    <p>Questions: message us through the <a href="https://whop.com/t-1fcf/products/pump-hq/">Pump HQ page on Whop</a> or write to
+       <a href="mailto:pumphqsupport@gmail.com">pumphqsupport@gmail.com</a>.</p>
   </div>
 </main>
 </body>
