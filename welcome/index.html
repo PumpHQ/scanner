@@ -24,7 +24,9 @@
   .phone h2 { margin: 0 0 6px; font-size: 20px; color: var(--amber); }
   .phone p { margin: 0 0 10px; font-size: 15.5px; }
   .addr { display: block; font: 700 17px/1.4 ui-monospace, Consolas, monospace; color: #fff; word-break: break-all; margin: 0 0 12px; }
-  html:not(.is-phone) .phone-only { display: none; }
+  html:not(.is-phone) .phone-only, .is-phone .pc-only { display: none; }
+  html:not(.on) .on-only, .on .off-only, html:not(.no) .no-only, .no .on-ok { display: none !important; }
+  .shot { display: block; width: 100%; max-width: 520px; height: auto; border-radius: 12px; border: 1px solid var(--line); margin: 2px 0 12px; }
   .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 11px 18px; border-radius: 12px;
          font-family: inherit; font-weight: 800; font-size: 16px; line-height: 1.2; text-decoration: none; border: 0; cursor: pointer; background: var(--neon); color: #0b1a05; }
   .btn.alt { background: rgba(255, 255, 255, .07); color: var(--text); border: 1px solid var(--line); }
@@ -48,12 +50,28 @@
   code { background: rgba(255, 255, 255, .08); border-radius: 5px; padding: 1px 6px; font-family: ui-monospace, Consolas, monospace; font-size: 14.5px; }
 </style>
 <script>
-  if (/iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent)) document.documentElement.className = "is-phone";
+  if (/iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent)) document.documentElement.classList.add("is-phone");
+  // ?on=1: they come from the checkout that the Scanner opened. Whop adds how it went (checkout_status=... on Dec 25; its docs say status=...).
+  if (/[?&]on=1(&|$)/.test(location.search)) {
+    document.documentElement.classList.add("on");
+    if (/[?&](?:checkout_)?status=(failed|failure|error|declined|expired|cancell?ed)(&|$)/.test(location.search)) document.documentElement.classList.add("no");
+  }
 </script>
 </head>
 <body>
 <div class="wrap">
   <header><img src="../assets/mascot.png" alt="">Pump HQ Scanner</header>
+  <div class="on-only">
+    <h1 class="on-ok">Done! Go back to <span class="pc-only">your Axiom tab</span><span class="phone-only">Axiom on your computer</span>.</h1>
+    <p class="lead on-ok">The Scanner turns on by itself in a few seconds. There's no key to copy.</p>
+    <h1 class="no-only">The checkout wasn't finished.</h1>
+    <p class="lead no-only">Whop says the payment didn't go through, so nothing was started. Go back to <span class="pc-only">your Axiom tab</span><span class="phone-only">Axiom on your computer</span> and click <b>Open Whop again</b> in the Scanner.</p>
+    <div class="phone on-ok" style="border-color:var(--line);background:var(--card)">
+      <p><b style="color:#fff">Not on after a minute?</b> Copy your key from Whop: Pump HQ Scanner, then Software, and paste it in the Scanner.</p>
+      <a class="btn alt" href="https://whop.com/t-1fcf/exp_ANriOuTFNEp5Ua/app/" target="_blank" rel="noopener">Open my key on Whop</a>
+    </div>
+  </div>
+  <div class="off-only">
   <h1>Three steps to your first colors</h1>
   <p class="lead">Most people are done within 10 minutes.</p>
 
@@ -85,6 +103,8 @@
     <p>Click the puzzle piece at the top right of your browser, then <b>Pump HQ Scanner</b>. Paste the key, press <b>Activate</b>, and open Axiom Pulse.</p>
     <a class="btn" href="https://axiom.trade/pulse" target="_blank" rel="noopener">Open Axiom Pulse</a>
     <small>Pulse was already open? Refresh that tab once. New coins get their colors a few seconds after they show up.</small>
+  </div>
+
   </div>
 
   <h2 class="sec">What the colors mean</h2>
