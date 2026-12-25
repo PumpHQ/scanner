@@ -180,7 +180,7 @@
   </main>
 
   <footer>Not made by or connected to Axiom, Terminal, DexScreener or pump.fun. A check shows warning signs, it isn't financial advice.<br>
-    <a href="../icons/">What every icon on Axiom means</a> · <a href="../numbers/">Which numbers are really bad?</a> · <a href="../privacy.html">Privacy</a> · © 2026 Pump HQ</footer>
+    <a href="../#guides">Free guides</a> · <a href="../privacy.html">Privacy</a> · © 2026 Pump HQ</footer>
 </div>
 <script>
 (function () {
@@ -268,6 +268,7 @@
     [/mint authority/i, "Someone can print more coins and water yours down."],
     [/freeze authority/i, "Someone can freeze your coins, so you couldn't sell."],
     [/sell tax/i, "Every sale costs you this much. High ones keep people from getting out."],
+    [/graduated in the last \d+ days/i, "Many coins use this name. Compare the address, not the name."],
     [/already exists|copycat/i, "An older coin already has this name. Make sure it's the one you meant."],
     [/look-alike letters/i, "Some letters only look normal. It's a trick to pass as another coin."],
     [/used by another coin|recycled/i, "The same link was on another coin before. Rug makers reuse them."],
@@ -286,7 +287,7 @@
     [/top 10 hold/i, "The biggest wallets own little. One person can still hide in many small ones."],
     [/dev holds/i, "The dev already sold, never bought, or keeps its coins in other wallets. On a new coin that's no good sign."],
     [/sniped in first/i, "That's low for a new coin."],
-    [/LP burned|locked\/burned/i, "The money behind the coin can't be pulled out."],
+    [/LP burned|locked\/burned/i, "Nobody can pull the pool itself. But big holders can still sell and empty it that way."],
     [/no prior coins/i, "It's the first coin from this wallet, as far as we can see."]
   ];
   function meaning(t, list) { for (var i = 0; i < list.length; i++) if (list[i][0].test(t)) return list[i][1]; return ""; }
@@ -307,6 +308,7 @@
     top.appendChild(coin); top.appendChild(el("h2", "", HEAD[v][0])); top.appendChild(el("p", "", HEAD[v][1]));
     var facts = el("div", "facts");
     if (d.mcap != null) facts.appendChild(el("span", "", "Market cap " + money(d.mcap)));
+    if (typeof d.money === "number" && isFinite(d.money) && d.money >= 0) facts.appendChild(el("span", "", (d.money < 1 ? "Under $1" : money(d.money)) + " real money in it"));   // the market cap is only the last price times all coins
     if (d.holders) facts.appendChild(el("span", "", d.holders.toLocaleString("en-US") + " holders" + (d.real_holders != null ? ", only " + d.real_holders + " with more than $2" : "")));
     if (d.age_s != null) facts.appendChild(el("span", "", span(d.age_s) + " old"));
     if (facts.childNodes.length) top.appendChild(facts);
@@ -320,6 +322,10 @@
     if ((d.red || []).concat(d.warn || []).some(function (t) { return /^Mayhem coin/i.test(t); })) {
       var mh = el("p", "after"), ml = el("a", "", "What is Mayhem mode?");
       ml.href = "../mayhem/"; mh.appendChild(ml); box.appendChild(mh);
+    }
+    if (d.mcap >= 1e6 && (d.red || []).some(function (t) { return /^the dev bought [\d.]+% of this coin at launch/i.test(t); })) {
+      var bh = el("p", "after"), bl = el("a", "", "How a coin shows " + (d.mcap >= 1e9 ? "billions" : "millions") + " with nobody buying");
+      bl.href = "../fakes/"; bh.appendChild(bl); box.appendChild(bh);
     }
     if (d.age_s > 2592000 && d.mcap > 1e6) box.appendChild(el("p", "after old", "This coin is " + span(d.age_s) + " old. The launch checks (snipers, bundles, the dev's other coins) tell you how it started, not how it's doing now."));
     if (d.after) { var a = el("p", "after"); a.appendChild(el("b", "", "What happened: ")); a.appendChild(document.createTextNode(d.after)); box.appendChild(a); }
@@ -370,6 +376,7 @@
     if (busy) return;
     text = (text || "").trim();
     if (!text) { say("Paste a coin's address or its link first."); $("q").focus(); return; }
+    if (/^\$?[A-Za-z0-9 ]{1,20}$/.test(text)) { say("That's a name, and anyone can give a coin any name. Paste the coin's address, the long code that often ends in \"pump\"."); $("q").focus(); return; }
     say(""); $("out").replaceChildren(); $("cta").hidden = true; $("q").blur(); wait(true);
     api("check", { q: text }).then(function (d) {
       wait(false);
@@ -420,11 +427,12 @@
   if (!EXAMPLES.length) $("try").hidden = true;
 
   hit("open");
-  var c = params.get("c") || "";
+  var c = (params.get("c") || "").trim().slice(0, 400), ours = params.get("go") === "1" && document.referrer.indexOf(new URL("../", location.href).href) === 0;
+  // ours: pasted into the box on one of our own pages, where they tapped "Check it". No second tap here.
   if (/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(c)) {
     $("q").value = c;
-    api("result", { mint: c }).then(function (d) { if (d.verdict && !busy) draw(d); else if (!busy) say("Tap the button to check this coin."); }).catch(function () {});
-  }
+    api("result", { mint: c }).then(function (d) { if (busy) return; if (d.verdict) draw(d); else if (ours) check(c); else say("Tap the button to check this coin."); }).catch(function () {});
+  } else if (c && ours) { $("q").value = c; check(c); }
 })();
 </script>
 </body>

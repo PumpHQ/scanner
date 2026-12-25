@@ -42,6 +42,8 @@ What BOOST on pump.fun is (the rocket on Axiom), and what happens when it ends: 
 
 What Axiom's error messages mean, and what a failed trade costs: https://pumphq.github.io/scanner/errors/
 
+Federal Crypto Reserve, USOV, USFF: how a coin fakes a billion dollars: https://pumphq.github.io/scanner/fakes/
+
 ## Good to know
 
 Read-only: it never touches your wallet, never signs anything and never trades. A clean check isn't a promise. Not made by or

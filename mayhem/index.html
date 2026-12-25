@@ -64,6 +64,14 @@
   .n ol { margin: 0; padding-left: 21px; color: #ded8ef; } .n li { margin: 0 0 9px; } .n li:last-child { margin-bottom: 0; }
   .adr { font: 13.5px/1.5 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; color: #d8d1ec; }
   @media (min-width: 620px) { .pic { display: grid; grid-template-columns: 420px 1fr; gap: 16px; align-items: end; } .pic figcaption { margin: 0; } }
+  /* guides */
+  #guides h2 { text-wrap: balance; }
+  .guides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 10px; margin: 14px 0 0; }
+  .guides a { display: block; padding: 14px 16px; border: 1px solid rgba(160, 120, 255, .24); border-radius: 14px; background: rgba(255, 255, 255, .035); color: var(--text); text-decoration: none; }
+  .guides a:hover, .guides a:focus-visible { border-color: rgba(124, 255, 79, .6); }
+  .guides b { display: block; font-size: 16.5px; line-height: 1.3; }
+  .guides span { display: block; margin-top: 3px; color: var(--muted); font-size: 14.5px; line-height: 1.45; }
+  /* /guides */
 </style>
 </head>
 <body>
@@ -151,6 +159,7 @@
     <h2>Is there real money in your coin?</h2>
     <p>Paste a pump.fun coin and see what's in it, who made it and who holds it, in about 3 seconds. Free, on your phone, no wallet.</p>
     <a class="btn" href="../check/?r=mayhem">Check a coin</a>
+    <a class="alt" href="https://whop.com/t-1fcf/pump-hq-scanner?utm_source=mayhem">On a computer? The Scanner checks coins right on Axiom.</a>
   </div>
 
   <p style="margin:22px 2px 0">Next: <a href="../numbers/">which numbers on a memecoin are really bad</a>. We counted 777 coins.</p>
@@ -166,8 +175,18 @@
   </div>
   </main>
 
+  <!-- guides -->
+  <h2 class="sec">More free guides</h2>
+  <nav class="guides" aria-label="More free guides">
+      <a href="../fakes/"><b>Fake billion-dollar coins</b><span>One showed $1.88 billion. Four seconds later: under $2,000.</span></a>
+      <a href="../boost/"><b>BOOST, the rocket on Axiom</b><span>pump.fun buys the coin for five minutes. In the next five, 1 in 3 lost half.</span></a>
+      <a href="../numbers/"><b>Which numbers are really bad?</b><span>We counted 777 coins. Dev sold everything? 73% lost half in 15 minutes.</span></a>
+      <a href="../rugtest/"><b>Could you sell in time?</b><span>Three real crashes at real speed. You have $100 in each.</span></a>
+  </nav>
+  <!-- /guides -->
+
   <footer>Not made by or connected to Axiom or pump.fun. This page explains risks, it isn't financial advice.<br>
-    <a href="../rugtest/">Could you sell in time?</a> · <a href="../icons/">What every icon on Axiom means</a> · <a href="../privacy.html">Privacy</a> · © 2026 Pump HQ</footer>
+    <a href="../#guides">All free guides</a> · <a href="../privacy.html">Privacy</a> · © 2026 Pump HQ</footer>
 </div>
 </body>
 </html>

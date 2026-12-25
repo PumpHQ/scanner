@@ -154,6 +154,14 @@
            color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); margin-top: 40px; }
   footer a { color: var(--muted); }
   footer .brand img { width: 28px; height: 28px; border-radius: 8px; }
+  /* guides */
+  #guides h2 { text-wrap: balance; }
+  .guides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 10px; margin: 14px 0 0; }
+  .guides a { display: block; padding: 14px 16px; border: 1px solid rgba(160, 120, 255, .24); border-radius: 14px; background: rgba(255, 255, 255, .035); color: var(--text); text-decoration: none; }
+  .guides a:hover, .guides a:focus-visible { border-color: rgba(124, 255, 79, .6); }
+  .guides b { display: block; font-size: 16.5px; line-height: 1.3; }
+  .guides span { display: block; margin-top: 3px; color: var(--muted); font-size: 14.5px; line-height: 1.45; }
+  /* /guides */
 </style>
 <script>if (/iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent)) document.documentElement.classList.add("is-phone");</script>
 </head>
@@ -167,6 +175,7 @@
       <a href="pro/" style="color:var(--amber);font-weight:700">Plans</a>
       <a class="hide-sm" href="#features">Features</a>
       <a class="hide-sm" href="#install">Install</a>
+      <a class="hide-sm" href="#guides">Guides</a>
       <a class="hide-sm" href="#faq">FAQ</a>
       <a class="btn ghost pc-only" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej" target="_blank" rel="noopener" style="padding:9px 14px;font-size:14px">Add the extension</a>
       <a class="btn ghost phone-only" href="check/?r=site" style="padding:9px 14px;font-size:14px">Free check</a>
@@ -264,10 +273,26 @@
     <div class="cta"><a class="btn primary" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej" target="_blank" rel="noopener">Add the extension to Chrome</a><a class="btn ghost" href="https://whop.com/checkout/plan_qbBLfRcK1e0cu">Try it free for 1 day</a></div>
   </div>
 
+  <!-- guides -->
+  <section id="guides">
+    <div class="kicker">FREE GUIDES</div>
+    <h2>What the chart doesn't tell you</h2>
+    <div class="guides">
+      <a href="fakes/"><b>Fake billion-dollar coins</b><span>One showed $1.88 billion. Four seconds later: under $2,000.</span></a>
+      <a href="mayhem/"><b>Mayhem mode</b><span>$93,800 on the chart, under $1 in the coin.</span></a>
+      <a href="boost/"><b>BOOST, the rocket on Axiom</b><span>pump.fun buys the coin for five minutes. In the next five, 1 in 3 lost half.</span></a>
+      <a href="numbers/"><b>Which numbers are really bad?</b><span>We counted 777 coins. Dev sold everything? 73% lost half in 15 minutes.</span></a>
+      <a href="rugtest/"><b>Could you sell in time?</b><span>Three real crashes at real speed. You have $100 in each.</span></a>
+      <a href="errors/"><b>Axiom says &quot;Transaction failed&quot;</b><span>What the message means, and what it cost you.</span></a>
+      <a href="icons/"><b>What every icon on Axiom means</b><span>The blue DS, the rocket, the small sword, &quot;Paid&quot;: what they really tell you.</span></a>
+    </div>
+  </section>
+  <!-- /guides -->
+
   <footer>
     <a class="brand" href="#top"><img src="assets/mascot.png" alt=""><span>PUMP <b>HQ</b></span></a>
     <div>Not made by or connected to Axiom, Terminal or pump.fun. Nothing here is financial advice.</div>
-    <div><a href="icons/">What every icon on Axiom means</a> · <a href="numbers/">Which numbers are really bad?</a> · <a href="mayhem/">What is Mayhem mode?</a> · <a href="boost/">What is BOOST?</a> · <a href="errors/">Axiom says "Transaction failed"</a> · <a href="rugtest/">Could you sell in time?</a> · <a href="check/">Free coin check</a> · <a href="privacy.html">Privacy</a> · © 2026 Pump HQ</div>
+    <div><a href="#guides">Free guides</a> · <a href="check/">Free coin check</a> · <a href="privacy.html">Privacy</a> · © 2026 Pump HQ</div>
   </footer>
 </div>
 <script src="assets/aff.js"></script>
