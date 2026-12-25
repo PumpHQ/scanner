@@ -88,7 +88,7 @@
   .cta h2 { margin: 0 0 5px; font-size: 21px; line-height: 1.2; letter-spacing: -.3px; } .cta p { margin: 0; font-size: 15.5px; color: #ddd6f0; }
   .cta .rows { display: block; width: 100%; height: auto; margin: 13px 0 12px; border-radius: 12px; border: 1px solid var(--line); }
   .try + #ctahome + .cta { margin-top: 24px; } .grp { border-color: var(--line); background: rgba(255, 255, 255, .03); } .grp .btn { margin-top: 12px; } .grp[hidden] { display: none; }
-  .cta .price { margin-top: 9px; } .cta .price b { color: var(--neon); } #onphone .btn { margin-top: 10px; } #onphone .fine { margin-top: 9px; font-size: 13.5px; }
+  .cta .what { margin-top: 0; } .cta .price { margin-top: 9px; } #store { margin-top: 10px; } .txt { display: block; margin: 2px auto 0; background: none; border: 0; padding: 11px 14px; min-height: 44px; font: inherit; color: var(--neon); text-decoration: underline; cursor: pointer; } .cta .price b { color: var(--neon); } #onphone .btn { margin-top: 10px; } #onphone .fine { margin-top: 9px; font-size: 13.5px; }
   h2.sec { font-size: 24px; letter-spacing: -.4px; margin: 40px 0 12px; line-height: 1.2; }
   .looks { display: grid; gap: 9px; }
   .looks div { background: var(--card); border: 1px solid var(--line); border-radius: 13px; padding: 12px 14px; }
@@ -137,10 +137,12 @@
     <h2 id="ctah">On a computer, it does this by itself.</h2>
     <p id="ctap">The Scanner puts these labels on every new coin on Axiom, before you click it.</p>
     <img class="rows" src="../assets/scanner_rows.webp" width="652" height="494" loading="lazy" alt="Three real coins on Axiom with the Scanner's labels: dev, 47 of 47 dead. Copy of $DEGEN. OG $TNTCOIN, 5 copies.">
+    <p class="what">It's a Chrome extension. You find it in the Chrome Web Store.</p>
     <p class="price"><b>Your first day is free.</b> Then $14.99 a week or $29.99 a month. Cancel any time.</p>
     <a class="btn go" id="ctab" href="https://whop.com/t-1fcf/pump-hq-scanner?utm_source=check_page">Start my free day</a>
-    <div id="onphone" hidden><button class="btn alt" id="send" type="button">Send it to my computer</button>
-    <p class="fine">It runs on a computer, not on phones. The free day is 24 hours, so start it when you're there.</p></div>
+    <a class="btn alt" id="store" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej?utm_source=check_page" target="_blank" rel="noopener">See it in the Chrome Web Store</a>
+    <div id="onphone" hidden><p class="fine" id="storehow">Signed in to Google, tap "Add to Desktop" there. The next time you open Chrome on your computer, click "Enable extension".</p>
+    <p class="fine">It runs on a computer, not on phones. The free day is 24 hours, so start it when you're there. <button class="txt" id="send" type="button">Send me the link</button></p></div>
   </div>
   <div class="cta grp" id="grp" hidden>
     <h2>Only have a phone?</h2>
@@ -173,7 +175,7 @@
   <details><summary>Do you need my wallet?</summary><p>No. This page never asks for a wallet, a seed phrase or a signature. If a page that looks like this one does, it isn't ours.</p></details>
   <details><summary>Is it really free?</summary><p>Yes, 3 coins a day, with no sign-up and no card. A coin somebody checked in the last few minutes doesn't count.</p></details>
   <details><summary>I only have a phone. What works for me?</summary><p>This page, 3 coins a day. And <a href="https://whop.com/t-1fcf/pump-hq/?utm_source=check_page">the Pump HQ group</a>: its private Discord has the same check as a bot, /rug and any coin, up to 10 a day. $85 once, no subscription.</p></details>
-  <details><summary>How is the Scanner different?</summary><p>Here you check one coin at a time. <a href="https://whop.com/t-1fcf/pump-hq-scanner?utm_source=check_page">The Scanner</a> runs on your computer and marks every coin on Axiom, pump.fun and Terminal while you scroll. It gives you 50 of these checks a day.</p></details>
+  <details><summary>How is the Scanner different?</summary><p>Here you check one coin at a time. <a href="https://whop.com/t-1fcf/pump-hq-scanner?utm_source=check_page">The Scanner</a> is an extension for Chrome, Brave or Edge on your computer. It marks every coin on Axiom, pump.fun and Terminal while you scroll. It gives you 50 of these checks a day. <a id="store2" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej?utm_source=check_page" target="_blank" rel="noopener">See it in the Chrome Web Store</a>.</p></details>
   <details><summary>What do you save?</summary><p>The coin you checked and how many checks were made each day. A random number in your browser counts your free checks. No name, no wallet. More in the <a href="../privacy.html">privacy policy</a>.</p></details>
   </main>
 
@@ -379,8 +381,12 @@
   $("grpb").addEventListener("click", function () { hit(checked ? "group" : "group0"); });
   watch();
   $("onphone").hidden = !matchMedia("(hover: none) and (pointer: coarse)").matches;
+  // The store's page on a phone has a button of its own, "Add to Desktop". Whoever comes through a partner's link gets only the Whop button: a purchase after an install couldn't be credited to them.
+  if (!$("onphone").hidden) $("store").textContent = "Add it to Chrome on my computer";
+  if (aff) $("store").hidden = $("storehow").hidden = $("store2").hidden = true;
+  $("store").addEventListener("click", function () { hit(checked ? "store" : "store0"); });
   $("send").addEventListener("click", function () {
-    var b = $("send"), url = withAff("https://pumphq.github.io/scanner/start/"), said = function (t) { b.textContent = t; setTimeout(function () { b.textContent = "Send it to my computer"; }, 5000); };
+    var b = $("send"), url = withAff("https://pumphq.github.io/scanner/start/"), said = function (t) { b.textContent = t; setTimeout(function () { b.textContent = "Send me the link"; }, 5000); };
     var copy = function () {
       var no = function () { said("On your computer: pumphq.github.io/scanner/start"); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { said("Link copied. Paste it to yourself."); }, no); else no();
