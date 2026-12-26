@@ -113,6 +113,8 @@
   .card:hover { transform: translateY(-3px); border-color: rgba(177, 140, 255, .35); }
   .card h3 { margin: 12px 0 6px; font-size: 18px; }
   .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .card.wide { grid-column: 1 / -1; border-color: rgba(255, 93, 108, .45); }
+  .card.wide a { color: var(--text); }
   .tag { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; padding: 5px 10px;
          border-radius: 8px; border: 1px solid currentColor; background: rgba(0, 0, 0, .25); }
   .tag i { width: 9px; height: 9px; border-radius: 3px; background: currentColor; }
@@ -239,6 +241,7 @@
       <h3 class="head">The deep stuff</h3>
       <p class="sub">All of it comes with every plan. Pump HQ members pay the member price.</p>
       <div class="grid">
+        <div class="card wide"><div class="icon">🔗</div><h3>New dev, same wallets</h3><p>Crews dump a coin together, then do the same in the next one, with a new dev. The trap check remembers their wallets. On $korvane it was RED 25 seconds after launch, at $10,400. The coin ran to $292,000. Then, in one second, it went from $118,600 to $1,700. <a href="cabal/">How 595 wallets did it, and how to spot them</a></p></div>
         <div class="card"><div class="icon">🛡</div><h3>Trap checks</h3><p>Snipers, bundles, whale flippers: RED / YELLOW / GREEN in seconds, right from the row.</p></div>
         <div class="card"><div class="icon">🔥</div><h3>Devs who pumped recently</h3><p>When a dev has two real pumps in the last 30 hours and isn't farming, they're tracked for you. The bar is high, so the list is often empty. A record of recent pumps, not a promise about the next coin.</p></div>
         <div class="card"><div class="icon">🔔</div><h3>Launch alerts</h3><p>A pop-up when a dev you track launches a new coin. It listens to a free public feed that misses some launches, so don't rely on it alone.</p></div>
