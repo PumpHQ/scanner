@@ -202,11 +202,19 @@ var PHQ_SHARE = (function () {
   var RTL = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFE]/;
   var OWN = /blocklist|you've scanned/i;                                                     // about the reader's own lists: nobody else's business
   var UNSURE = /^couldn't|couldn't (check|fetch|read|tell)|UNVERIFIED|can't be GREEN/i;       // what wasn't found out isn't a finding
-  // the strongest first
-  var RANK = [/^shown at \S+, but /, /^dev created [\d,]+ coins?, [\d,]+ (dead|are dead)/i, /^fake crowd/i, /marked RUGGED|history of rugged|has BANNED/i, /(mint|freeze) authority|can be pulled/i, /unlocks (in|within) .*can be sold then/i,
+  // the strongest first. "8 of the 20 biggest holders", since Dec 26 also "359 of 1,128 holders": the exact shape, because a coin's name can be anything and may not bring its own line to the front
+  var WHO = "(?:all |its )?(?:only |[\\d,]+ )(?:of (?:the )?[\\d,]+ )?(?:biggest )?holders?";
+  var CREW = "((?:New dev, same wallets: )?" + WHO + " (?:has |have )?(?:dumped|sold) (?:a coin|coins) together(?: with [\\w, ]+)? before)";
+  var RANK = [/^shows \$.*real buyers? in 24 hours/i, /^(one|\d+) wallets? can take the coins of/i, new RegExp("^" + CREW, "i"), new RegExp("^" + WHO + " looks? like (a )?fresh wallets?", "i"),
+              /^the dev bought [\d.]+% of this coin at launch/i,
+              /^shown at \S+, but /, /^dev created [\d,]+ coins?, [\d,]+ (dead|are dead)/i, /^fake crowd/i, /marked RUGGED|history of rugged|has BANNED/i, /(mint|freeze) authority|can be pulled/i, /unlocks (in|within) .*can be sold then/i,
               /^dev (sniped own launch|still holds)/i, /sniped in first/i, /^bundle|bought .* in (the same|one) block/i, /^serial launcher/i];
   var WORDS = [
     [/^Mayhem coin: .* It's shown at (\S+), but (.+ is in it)$/, "shown at $1, but $2"],       // needs no word that somebody in a group doesn't know
+    [new RegExp("^" + CREW + ", .*$", "i"), "$1"], [/^New dev, same/, "new dev, same"],                          // when and which coin: not in a group
+    [new RegExp("^(" + WHO + " looks? like (?:a )?fresh wallets?: no other new) pump\\.fun coin", "i"), "$1 pump fun coin"],       // "pump.fun" would be a link, and a group shows a picture of the first one
+    [/^One wallet can/, "one wallet can"], [/^All (?=[\d,]+ (?:biggest )?holders)/, "all "], [/^(\w+ wallets? can take the coins of .+) \((\S+ of the coin)\)$/, "$1, $2"],
+    [/ \(Jupiter's count\)/, " by Jupiter's count"],
     [/\s*\(ex-curve\)/g, ""], [/\s*\(checked on-chain\)/g, ""], [/\s*[\u2013\u2014]\s*read on-chain/g, ""], [/\s+[\u2013\u2014]\s+/g, ", "], [/[\u2013\u2014]/g, "-"],
     [/\bfirst (\d+)s\b/g, "first $1 seconds"], [/, 1 dead\/abandoned/, ", 1 is dead"], [/ dead\/abandoned/, " are dead"], [/likely ONE actor/, "likely one person"],
     [/\bmcap\b/g, "market cap"], [/\bATH\b/g, "peak"], [/^already round-tripped/, "already pumped and crashed"], [/^top 10 hold/, "the 10 biggest wallets hold"],

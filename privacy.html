@@ -24,7 +24,7 @@
   <p class="muted">Last updated: December 25, 2026</p>
   <p>Pump HQ Scanner is a browser extension that adds labels, a coin panel and launch alerts to
      axiom.trade, pump.fun and Terminal (terminal.pump.fun, trade.padre.gg). This policy explains what it stores and what it sends.
-     Some things only happen from version 2.3.0 or 2.3.1 on. Those say so.</p>
+     Some things only happen from version 2.3.0, 2.3.1 or 2.3.2 on. Those say so.</p>
 
   <div class="card">
     <h2>Before you agree (from version 2.3.0)</h2>
@@ -40,7 +40,8 @@
        verdicts (for the "Your week" summary). From version 2.3.0 it also keeps that you agreed, when your free hour ends, and
        how many coins it checked for you. From version 2.3.1 it keeps a message to us you haven't sent yet, and which news about the
        Scanner you've seen. It also remembers the first five days you used it on (from version 2.3.1), so only people who
-       know it are asked for a rating. None of it is uploaded, except your Scanner key, the pass of the free hour, the
+       know it are asked for a rating. For live warnings (from version 2.3.2) it remembers the last coins you had open until you close the
+       browser. None of it is uploaded, except your Scanner key, the pass of the free hour, the
        addresses of coins and the wallets of devs you track, as described below.</p>
 
     <h2>What the extension sends</h2>
@@ -57,7 +58,7 @@
           minutes so repeat requests are fast. For our track record it keeps which coins were checked and what came out, never
           who asked.</li>
       <li><b>A random number for this browser</b> (the install ID). It's made at random on your computer and isn't made from
-          anything about you or your wallet. It goes to our server with the labels, so one key can't be shared by many people.
+          anything about you or your wallet. It goes to our server with the labels and the questions for live warnings, so one key can't be shared by many people.
           Once a day the extension also sends it with its version number and whether a Scanner key is active, so we can
           count how many people use the extension. From version 2.3.0 that only happens after you agreed or pasted a key. The
           server only keeps a scrambled version of the number.</li>
@@ -89,6 +90,10 @@
           with everyone looking at it. It counts which coins each key opens per day, in memory, to enforce the daily
           limit, and uses the random number the same way as for the Pulse colours, so one key can't run on several computers
           at once. Nothing about your own wallet is sent or read.</li>
+      <li><b>Live warnings (from version 2.3.2).</b> While a coin is open, and for up to 10 minutes after you leave it or hide its tab, the
+          extension asks the Pump HQ scanner server about it every 10 to 60 seconds, so it can warn you when something changes. We don't
+          save which coin you have open. If you had the Scanner before that version, it asks you first. Of that we only count how many
+          people were asked and what they said. You can turn this off any time: click the Scanner's icon.</li>
       <li><b>If you write to us in the Scanner (from version 2.3.1),</b> pressing Send sends your text and the Scanner's version
           number. If it's about a trap check, the coin's address, the check's color, its first lines and the time of the check go with
           it. Your key and the random number don't. More under <a href="#ideas">Messages to us</a>.</li>
