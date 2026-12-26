@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Got an idea? Tell us | Pump HQ</title>
+<meta name="description" content="Tell us what the Pump HQ Scanner or the free coin check should do better. We read every message.">
+<link rel="canonical" href="https://pumphq.github.io/scanner/ideas/">
+<meta name="theme-color" content="#0d0718">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://scanner.pumphq.workers.dev; img-src 'self'; style-src 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../assets/favicon.png">
+<style>
+  :root { --bg: #0b0714; --bg2: #140b24; --card: rgba(24, 15, 42, .78); --line: rgba(160, 120, 255, .18); --text: #f1eefb; --muted: #b3abcb; --neon: #7cff4f; --amber: #ffcf5a; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; color: var(--text); font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; min-height: 100vh;
+         background: radial-gradient(900px 480px at 80% -8%, rgba(123, 63, 214, .38), transparent 60%), linear-gradient(180deg, var(--bg2) 0%, var(--bg) 45%, #07050d 100%); }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 0 18px 40px; }
+  a { color: #8fd8ff; }
+  :focus-visible { outline: 3px solid #8fd8ff; outline-offset: 2px; }
+  header { padding: 14px 0 10px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; color: var(--text); text-decoration: none; }
+  .brand img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 0 0 1px var(--line); }
+  h1 { font-size: clamp(30px, 8.4vw, 42px); line-height: 1.08; letter-spacing: -1px; margin: 10px 0 10px; font-weight: 800; }
+  .lead { font-size: 17px; color: #d8d1ec; margin: 0 0 16px; }
+  textarea { display: block; width: 100%; min-height: 148px; resize: vertical; background: #0b0c10; color: #fff; border: 1px solid rgba(160, 120, 255, .38); border-radius: 13px; padding: 13px 14px; font: inherit; }
+  textarea::placeholder { color: #8d84a8; }
+  textarea:focus { outline: 0; border-color: var(--neon); }
+  .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; padding: 12px 18px; border-radius: 13px; font: inherit; font-weight: 800; font-size: 18px; border: 0; cursor: pointer;
+         margin-top: 12px; background: var(--neon); color: #0b1a05; }
+  .btn[disabled] { opacity: .65; cursor: default; }
+  .fine { color: var(--muted); font-size: 14px; margin: 9px 0 0; }
+  .msg { margin: 12px 0 0; padding: 11px 14px; border-radius: 12px; border: 1px solid rgba(255, 207, 90, .45); background: rgba(255, 207, 90, .09); font-size: 15px; }
+  .ok { padding: 22px 18px; border-radius: 16px; border: 1px solid rgba(124, 255, 79, .45); background: rgba(124, 255, 79, .07); }
+  .ok b { display: block; font-size: 21px; } .ok:focus { outline: 0; }
+  .count { float: right; color: var(--amber); font-size: 14px; margin: 9px 0 0 12px; }
+  footer { color: var(--muted); font-size: 13px; margin-top: 30px; text-align: center; }
+</style>
+<script src="../assets/aff.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header><a class="brand" href="../"><img src="../assets/mascot.png" alt="" width="34" height="34">Pump HQ</a></header>
+  <main>
+    <h1>Got an idea, or something's wrong?</h1>
+    <p class="lead">About the Scanner or the free coin check. We read every message.</p>
+    <div id="form">
+      <textarea id="text" maxlength="600" aria-label="Your message" placeholder="What should we add, change or fix?"></textarea>
+      <span class="count" id="count" aria-live="polite"></span>
+      <p class="fine">If you want an answer, write how we can reach you.</p>
+      <div class="msg" id="msg" role="alert" hidden></div>
+      <button class="btn" id="send" type="button">Send</button>
+      <p class="fine">Only your text gets sent, nothing about you. We keep it for up to 12 months. <a href="../privacy.html#ideas">Privacy</a></p>
+    </div>
+    <div class="ok" id="ok" role="status" tabindex="-1" hidden><b>Got it, thank you.</b>We read every one.</div>
+    <noscript><p class="msg">This page needs JavaScript. Or write to <a href="mailto:pumphqsupport@gmail.com">pumphqsupport@gmail.com</a>.</p></noscript>
+  </main>
+  <footer><a href="../">Pump HQ Scanner</a> · <a href="../check/">Free coin check</a> · <a href="../privacy.html">Privacy</a> · <span style="white-space:nowrap">© 2026 Pump HQ</span></footer>
+</div>
+<script src="../assets/say.js"></script>
+</body>
+</html>

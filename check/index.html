@@ -8,7 +8,7 @@
 <meta name="description" content="Paste a pump.fun coin and see its warning signs in about 3 seconds: the dev's record, snipers, bundles, big holders, copycats. Free, works on your phone.">
 <meta property="og:title" content="Is this coin a trap? Check it free">
 <meta property="og:description" content="Paste a pump.fun coin. See who launched it, who grabbed it first and what's wrong with it. No wallet, no sign-up.">
-<meta property="og:image" content="https://pumphq.github.io/scanner/assets/og_check.png">
+<meta property="og:image" content="https://pumphq.github.io/scanner/assets/og_check2.png">
 <meta property="og:url" content="https://pumphq.github.io/scanner/check/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d0718">
@@ -123,7 +123,7 @@
     </div>
     <button class="btn go" id="go" type="submit">Check this coin</button>
   </form>
-  <p class="fine" id="left">3 free checks a day. No wallet, no sign-up.</p>
+  <p class="fine" id="left">3 free checks a day. No wallet, no <span style="white-space:nowrap">sign-up</span>.</p>
   <div class="msg" id="msg" role="alert" hidden></div>
 
   <div class="wait" id="wait" role="status" hidden><b id="step">Finding the coin</b><div class="bar"><span id="fill"></span></div></div>
@@ -146,6 +146,7 @@
     <a class="btn go" id="store" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej?utm_source=check_page" target="_blank" rel="noopener">Add the extension to Chrome</a>
     <p class="fine" id="storehow">Signed in to Google, tap "Add to Desktop" there. The next time you open Chrome on your computer, click "Enable extension".</p>
     <a class="btn go" id="ctab" href="https://whop.com/t-1fcf/pump-hq-scanner?utm_source=check_page">Start my free day</a>
+    <p class="fine" id="once" style="margin-top:9px;font-size:13.5px">One free day per person: had yours? Then Whop charges right away.</p>
     <div id="onphone" hidden>
     <p class="fine">It runs on a computer, not on phones. The free day is 24 hours, so start it when you're there. <button class="txt" id="send" type="button">Send me the link</button></p></div>
   </div>
@@ -178,7 +179,7 @@
   <details><summary>Where do I find a coin's address?</summary><p>On pump.fun, Axiom or DexScreener, tap the short code next to the coin's name. That copies the whole address, which often ends in "pump". The coin's link works too.</p></details>
   <details><summary>Which coins does it work on?</summary><p>Coins that launched on pump.fun, including the ones that already moved to PumpSwap. For other coins it says so instead of guessing.</p></details>
   <details><summary>Do you need my wallet?</summary><p>No. This page never asks for a wallet, a seed phrase or a signature. If a page that looks like this one does, it isn't ours.</p></details>
-  <details><summary>Is it really free?</summary><p>Yes, 3 coins a day, with no sign-up and no card. A coin somebody checked in the last few minutes doesn't count.</p></details>
+  <details><summary>Is it really free?</summary><p>Yes, 3 coins a day, with no <span style="white-space:nowrap">sign-up</span> and no card. A coin somebody checked in the last few minutes doesn't count.</p></details>
   <details><summary>I only have a phone. What works for me?</summary><p>This page, 3 coins a day. And <a href="https://whop.com/t-1fcf/pump-hq/?utm_source=check_page">the Pump HQ group</a>: its private Discord has the same check as a bot, /rug and any coin, up to 10 a day. $85 once, no subscription.</p></details>
   <details><summary>How is the Scanner different?</summary><p>Here you check one coin at a time. <a href="https://whop.com/t-1fcf/pump-hq-scanner?utm_source=check_page">The Scanner</a> is an extension for Chrome, Brave or Edge on your computer. It marks new coins on Axiom and Terminal while you scroll. It also checks the coin you open, on pump.fun too. <span class="new-only">The first hour is free. On a plan you get 50 of these checks a day.</span><span class="sent-only">It gives you 50 of these checks a day.</span>
     <span id="store2"><a href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej?utm_source=check_page" target="_blank" rel="noopener">See it in the Chrome Web Store</a>.</span></p></details>
@@ -186,12 +187,80 @@
   </main>
 
   <footer>Not made by or connected to Axiom, Terminal, DexScreener or pump.fun. A check shows warning signs, it isn't financial advice.<br>
-    <a href="../#guides">Free guides</a> · <a href="../privacy.html">Privacy</a> · © 2026 Pump HQ</footer>
+    <a href="../#guides">Free guides</a> · <a href="../ideas/?from=check">Got an idea? Tell us</a> · <a href="../privacy.html">Privacy</a> · © 2026 Pump HQ</footer>
 </div>
+<script>
+// The text behind "Share". The Scanner has the very same lines (its share.js), change both or none.
+var PHQ_SHARE = (function () {
+  "use strict";
+  var HOME = "https://pumphq.github.io/scanner/check/", MINT = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/, MOST = 20, LINE = 120;
+  var MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
+  var SAYS = { RED: "trap signs found", YELLOW: "warning signs found", GREEN: "no obvious trap found" };
+  var UNREAD = "not everything could be checked";
+  var LINK = /[@\uFF20]|:\/\/|\bwww\.|[\p{L}\p{N}][.\u3002\uFF0E]\p{L}{2,}/iu;                  // what a chat turns into a link or a mention
+  var HIDDEN = /[\p{C}\p{Zl}\p{Zp}\u034F\u115F\u1160\u17B4\u17B5\u180B-\u180F\u2800\u3164\uFFA0\uFE00-\uFE0E]|[\u{E0100}-\u{E01EF}]/gu;     // incl. what turns the direction around
+  var RTL = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFE]/;
+  var OWN = /blocklist|you've scanned/i;                                                     // about the reader's own lists: nobody else's business
+  var UNSURE = /^couldn't|couldn't (check|fetch|read|tell)|UNVERIFIED|can't be GREEN/i;       // what wasn't found out isn't a finding
+  // the strongest first
+  var RANK = [/^shown at \S+, but /, /^dev created [\d,]+ coins?, [\d,]+ (dead|are dead)/i, /^fake crowd/i, /marked RUGGED|history of rugged|has BANNED/i, /(mint|freeze) authority|can be pulled/i, /unlocks (in|within) .*can be sold then/i,
+              /^dev (sniped own launch|still holds)/i, /sniped in first/i, /^bundle|bought .* in (the same|one) block/i, /^serial launcher/i];
+  var WORDS = [
+    [/^Mayhem coin: .* It's shown at (\S+), but (.+ is in it)$/, "shown at $1, but $2"],       // needs no word that somebody in a group doesn't know
+    [/\s*\(ex-curve\)/g, ""], [/\s*\(checked on-chain\)/g, ""], [/\s*[\u2013\u2014]\s*read on-chain/g, ""], [/\s+[\u2013\u2014]\s+/g, ", "], [/[\u2013\u2014]/g, "-"],
+    [/\bfirst (\d+)s\b/g, "first $1 seconds"], [/, 1 dead\/abandoned/, ", 1 is dead"], [/ dead\/abandoned/, " are dead"], [/likely ONE actor/, "likely one person"],
+    [/\bmcap\b/g, "market cap"], [/\bATH\b/g, "peak"], [/^already round-tripped/, "already pumped and crashed"], [/^top 10 hold/, "the 10 biggest wallets hold"],
+    [/^LP only (\d+)% locked\/burned, the rest/, "only $1% of the liquidity is locked, the rest"], [/^LP (\d+)% locked\/burned/, "$1% of the liquidity is locked"],
+    [/^rugcheck: creator has history of rugged tokens/, "this dev has rugged before"], [/^rugcheck\.xyz: marked RUGGED/, "already marked as a rug"], [/^pump\.fun has BANNED/, "pump fun has banned"],
+    [/ you scanned \(.*\)$/, ""], [/^possible copycat: (.+) already exists at (\S+) market cap.*$/, "may be a copy, an older $1 exists at $2 market cap"]
+  ];
+
+  function clean(t) { return String(t == null ? "" : t).replace(/[\t\r\n]/g, " ").replace(HIDDEN, "").replace(/(\p{M}{3})\p{M}+/gu, "$1").replace(/\s+/g, " ").trim(); }
+  function short(mint) { return mint.slice(0, 4) + "\u2026" + mint.slice(-4); }
+
+  function name(d) {
+    var n = clean(d.symbol).replace(/^\$+\s*/, ""), all = Array.from(n);
+    if (!n || LINK.test(n)) return MINT.test(d.mint || "") ? short(d.mint) : "This coin";
+    if (all.length > MOST) n = all.slice(0, MOST).join("").trim() + "\u2026";
+    return "$" + (RTL.test(n) ? "\u2068" + n + "\u2069" : n);                                   // so an Arabic or Hebrew name doesn't turn the whole line around
+  }
+
+  function line(t) {
+    t = clean(t);
+    WORDS.forEach(function (w) { t = t.replace(w[0], w[1]); });
+    t = t.split(/\.\s+(?=\p{Lu})/u)[0].replace(/[.\s]+$/, "");                                   // the first sentence says it, the rest explains
+    if (t.length > LINE) t = t.slice(0, LINE - 1).replace(/\s+\S*$/, "") + "\u2026";
+    return t;
+  }
+
+  function why(d, v) {
+    if (v === "GREEN") return SAYS.GREEN;
+    var group = [d.red, d.warn].map(function (g) { return (g || []).filter(function (t) { return typeof t === "string" && !OWN.test(t) && !UNSURE.test(t); }).map(line)
+      .filter(function (t) { return t && !LINK.test(t.replace(/\bpump\.fun\b/gi, "")); }); }).filter(function (g) { return g.length; })[0];
+    if (!group) return v === "YELLOW" && (d.warn || []).length && d.warn.every(function (t) { return UNSURE.test(t); }) ? UNREAD : SAYS[v];
+    for (var i = 0; i < RANK.length; i++) for (var k = 0; k < group.length; k++) if (RANK[i].test(group[k])) return group[k];
+    return group[0];
+  }
+
+  function when(ms) {
+    var d = new Date(ms), h = d.getHours(), zone = "";
+    try { zone = new Intl.DateTimeFormat("en-US", { timeZoneName: "short" }).formatToParts(d).filter(function (p) { return p.type === "timeZoneName"; })[0].value; } catch (e) { /* then without */ }
+    return MONTHS[d.getMonth()] + " " + d.getDate() + ", " + (h % 12 || 12) + ":" + ("0" + d.getMinutes()).slice(-2) + (h < 12 ? " AM" : " PM") + (zone ? " " + zone : "");
+  }
+
+  /* d = {mint, symbol, verdict, red: [...], warn: [...], t: when it was checked, ms}. An example from the check page has no link of its own: pass d.mint empty then. */
+  function make(d) {
+    var v = SAYS[d.verdict] ? d.verdict : "YELLOW", url = HOME + (MINT.test(d.mint || "") ? "?c=" + d.mint + "&r=share" : "?r=share");
+    var text = name(d) + ": " + v + ", " + why(d, v) + " (" + when(d.t) + "). Check any coin free:";
+    return { text: text, url: url, all: text + " " + url };
+  }
+  return { make: make };
+})();
+</script>
 <script>
 (function () {
   "use strict";
-  var API = "https://scanner.pumphq.workers.dev/v1/free/", HOME = "https://pumphq.github.io/scanner/check/";
+  var API = "https://scanner.pumphq.workers.dev/v1/free/";
   var EXAMPLES = [
     {"mint":"3xAsNqB8rqa5DLL2RM56nyk7zXoxgzWunPc8JgGgpump","t":1797973674,"verdict":"RED","name":"Bitcoin Classic","symbol":"BTCC","mcap":231104.48045178622,"holders":5965.0,"real_holders":null,"age_s":4067.870096206665,"red":["fake crowd: 5,965 holders, and 77% of everyone who bought still holds. On a real coin about half sell within minutes. That looks like one person with many wallets","dev created 33 coins, 32 dead/abandoned"],"warn":["dev sniped own launch: bought 79% in first 30s \u2014 already sold or moved it (holds 0%)","2 wallets bought 12% in the same block as the launch","possible copycat: BTCC already exists at $40.77M mcap (older) \u2014 make sure it's the right coin"],"clean":["12% sniped in first 30s by 2 wallets","LP burned (checked on-chain)"],"unknown":[],"title":"5,965 holders, and it still went to $2K","sub":"Its page was all green: dev 0%, insiders 0%, snipers 0%.","after":"it jumped to $630K five minutes later. An hour and a half after this check it was at $2K.","when":"December 22, 2026, 1:08 PM"},
     {"mint":"FBd45nfNeVd5nS2FAns6jrZRcKuCj1dgrCcTQx6Cpump","t":1797986881,"verdict":"RED","name":"Cheesemas","symbol":"Cheesemas","mcap":1490.7686794765766,"holders":296.0,"real_holders":1.0,"age_s":105477.72042036057,"red":["dev created 32 coins, 31 dead/abandoned"],"warn":["dev sniped own launch: bought 79% in first 30s \u2014 already sold or moved it (holds 0%)","one wallet bought 14% in the same block as the launch","already round-tripped: ATH $889.4k, now 100% below"],"clean":["top 10 hold 1% (ex-curve)","14% sniped in first 30s by 6 wallets","LP burned (checked on-chain)"],"unknown":[],"title":"This dev grabbed 79% of its own coin","sub":"It peaked at $889K. Then it lost 97% in 3 minutes.","after":"it peaked at $889K. On December 22 it lost 97% in 3 minutes. The dev's 79% was there to see from the first minute.","when":"December 22, 2026"},
@@ -380,7 +449,7 @@
   function home() { $("ctah").textContent = CTA0[0]; $("ctap").textContent = CTA0[1]; $("ctahome").after($("cta")); $("cta").hidden = false; checked = false; watch(); }
   // On a phone with no free checks left, the group's /rug is the one thing of ours that works there.
   function group(on) { $("grp").hidden = !(on && !$("onphone").hidden); if (on) $("cta").after($("grp")); }
-  function left(n) { group(n <= 0); $("left").textContent = n > 0 ? n + (n === 1 ? " free check" : " free checks") + " left today. No wallet, no sign-up." : "No free checks left today. They come back tomorrow."; }
+  function left(n) { group(n <= 0); $("left").textContent = n > 0 ? n + (n === 1 ? " free check" : " free checks") + " left today. No wallet, no sign\u2011up." : "No free checks left today. They come back tomorrow."; }
   function say(t) { $("msg").textContent = t || ""; $("msg").hidden = !t; }
 
   var STEPS = ["Finding the coin", "Reading who bought in the first 30 seconds", "Looking up the dev's other coins", "Counting the big holders", "Looking for older coins with this name", "Almost there"];
@@ -405,10 +474,9 @@
     }).catch(function () { wait(false); home(); say("No connection to the checker. Check your internet and try again."); });
   }
   function share(d, v, b) {
-    var why = (d.red.concat(d.warn))[0], url = withAff(HOME + (d.after ? "" : "?c=" + d.mint));
-    var text = (d.symbol ? "$" + d.symbol + ": " : "") + HEAD[v][0].toLowerCase().replace(/^\w+/, function (m) { return m.toUpperCase(); }) + (why ? ". " + tidy(why) : "") + ".";
+    var s = PHQ_SHARE.make({ mint: d.after ? "" : d.mint, symbol: d.symbol, verdict: v, red: d.red, warn: d.warn, t: d.t * 1000 }), url = withAff(s.url), text = s.text;
     var done = function (t) { b.textContent = t; setTimeout(function () { b.textContent = "Share this check"; }, 3000); };
-    var copy = function () { navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(text + " " + url).then(function () { done("Copied"); }, function () { done("Couldn't copy"); }) : done("Couldn't copy"); };
+    var copy = function () { navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(text + " " + url).then(function () { done("Copied. Paste it in your group."); }, function () { done("Couldn't copy"); }) : done("Couldn't copy"); };
     hit("share");
     if (navigator.share) navigator.share({ title: "Pump HQ coin check", text: text, url: url }).catch(function (e) { if (!e || e.name !== "AbortError") copy(); }); else copy();
   }
@@ -426,7 +494,7 @@
   // The store's page on a phone has a button of its own, "Add to Desktop". Whoever comes through a partner's link gets only the Whop button: a purchase after an install couldn't be credited to them.
   if (phone) $("store").textContent = "Add it to Chrome on my computer";
   if (aff) $("store").hidden = $("storehow").hidden = $("store2").hidden = true;
-  else if (phone) $("ctab").className = "btn alt"; else $("ctab").hidden = true;          // the first hour needs no Whop
+  else if (phone) $("ctab").className = "btn alt"; else $("ctab").hidden = $("once").hidden = true;          // the first hour needs no Whop
   $("store").addEventListener("click", function () { hit(checked ? "store" : "store0"); });
   $("send").addEventListener("click", function () {
     var b = $("send"), url = aff ? withAff("https://pumphq.github.io/scanner/start/") : STORE, said = function (t) { b.textContent = t; setTimeout(function () { b.textContent = "Send me the link"; }, 5000); };
@@ -450,7 +518,23 @@
   // ours: pasted into the box on one of our own pages, where they tapped "Check it". No second tap here.
   if (/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(c)) {
     $("q").value = c;
-    api("result", { mint: c }).then(function (d) { if (busy) return; if (d.verdict) draw(d); else if (ours) check(c); else say("Tap the button to check this coin."); }).catch(function () {});
+    // A shared link (r=share) gives the answer without a tap. What anybody checked in the last 10 minutes is shown for free; otherwise it's a check like after a tap, one of this
+    // visitor's 3. Only when there is one left, only in a page somebody is looking at, never inside another site's frame, and once: after it the address has no r=share any more.
+    var auto = ref === "share" && window.top === window.self;
+    var look = function () {
+      api("result", { mint: c }).then(function (d) {
+        if (busy || $("out").firstChild) return;                                 // they were faster
+        if (auto && d.left > 0 && !(d.verdict && d.now - d.t < 600)) check(c);
+        else if (d.verdict) draw(d);
+        else if (ours) check(c);
+        else say("Tap the button to check this coin.");
+      }).catch(function () {});
+    };
+    if (auto && document.visibilityState !== "visible") document.addEventListener("visibilitychange", function once() {
+      if (document.visibilityState !== "visible") return;
+      document.removeEventListener("visibilitychange", once); look();
+    });
+    else look();
   } else if (c && ours) { $("q").value = c; check(c); }
 })();
 </script>

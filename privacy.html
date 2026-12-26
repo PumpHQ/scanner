@@ -24,12 +24,13 @@
   <p class="muted">Last updated: December 25, 2026</p>
   <p>Pump HQ Scanner is a browser extension that adds labels, a coin panel and launch alerts to
      axiom.trade, pump.fun and Terminal (terminal.pump.fun, trade.padre.gg). This policy explains what it stores and what it sends.
-     Some things only happen from version 2.3.0 on. Those say so.</p>
+     Some things only happen from version 2.3.0 or 2.3.1 on. Those say so.</p>
 
   <div class="card">
     <h2>Before you agree (from version 2.3.0)</h2>
     <p>After you add the extension, its own page opens and says what it sends. Until you click the button that agrees, or paste
-       a Scanner key, a copy from the Chrome Web Store sends nothing at all. If we ever want to send more than that page says,
+       a Scanner key, a copy from the Chrome Web Store sends nothing by itself. (If you write to us in its "Tell us" box and press Send, that message
+       goes out.) If we ever want to send more than that page says,
        the extension asks again first.</p>
 
     <h2>What stays on your computer</h2>
@@ -37,13 +38,18 @@
        you clicked (used for 20 seconds, so a coin you open in a new tab shows up right) are saved in your
        browser's extension storage, and so is the list of coins you trap-checked in the last 8 days with their
        verdicts (for the "Your week" summary). From version 2.3.0 it also keeps that you agreed, when your free hour ends, and
-       how many coins it checked for you. None of it is uploaded, except your Scanner key, the pass of the free hour, the
+       how many coins it checked for you. From version 2.3.1 it keeps a message to us you haven't sent yet, and which news about the
+       Scanner you've seen. It also remembers the first five days you used it on (from version 2.3.1), so only people who
+       know it are asked for a rating. None of it is uploaded, except your Scanner key, the pass of the free hour, the
        addresses of coins and the wallets of devs you track, as described below.</p>
 
     <h2>What the extension sends</h2>
     <ul>
       <li><b>For prices and candles in the coin panel,</b> the address of the coin you open goes to DexScreener and
-          GeckoTerminal. These are public market-data services.</li>
+          GeckoTerminal. These are public market-data services. With some
+          coins they don't know what the coin is worth or where it really trades, for example when it's priced in another coin instead
+          of SOL. When you open one of these, its address also goes to the Pump HQ scanner server (from version 2.3.1), together with
+          your Scanner key or the pass of your free hour.</li>
       <li><b>For the labels and checks,</b> the addresses of the coins on your Pulse or Trenches screen, and the address of a
           coin you check, go to the Pump HQ scanner server, together with your Scanner key or the pass of your free hour. The
           server works out the row colours and badges for those coins (the dev's launch record, copycats, LARPs, reused X links,
@@ -83,6 +89,18 @@
           with everyone looking at it. It counts which coins each key opens per day, in memory, to enforce the daily
           limit, and uses the random number the same way as for the Pulse colours, so one key can't run on several computers
           at once. Nothing about your own wallet is sent or read.</li>
+      <li><b>If you write to us in the Scanner (from version 2.3.1),</b> pressing Send sends your text and the Scanner's version
+          number. If it's about a trap check, the coin's address, the check's color, its first lines and the time of the check go with
+          it. Your key and the random number don't. More under <a href="#ideas">Messages to us</a>.</li>
+      <li><b>"What was missing?" (from version 2.3.1):</b> if you tap one of the four answers, only that answer is sent, and only
+          counted.</li>
+      <li><b>News about the Scanner (from version 2.3.1):</b> with a key or in your free hour, the extension asks our server about once a
+          day whether there's news. Nothing about you is sent with it.</li>
+      <li><b>What it costs (from version 2.3.0):</b> where the extension names a price, it asks our server for today's price. Nothing
+          about you is sent with it.</li>
+      <li><b>When you remove the Scanner (from version 2.3.1),</b> your browser opens a page on this site that asks what was missing.
+          Its address only has the version number in it. Nothing is sent unless you tap an answer or press Send there.</li>
+      <li><b>"Share" (from version 2.3.1)</b> only copies a text on your computer. Nothing is sent.</li>
       <li><b>Which version is current:</b> only a copy installed from a file asks our server for the latest version
           number, a few times a day, so its icon can show NEW when an update is out. Nothing about you is sent with it. A copy from
           the Chrome Web Store skips this, because the store updates it.</li>
@@ -91,14 +109,24 @@
     <h2>Your IP address</h2>
     <p>Like every website, our server sees the IP address a request comes from. It's used to stop too many requests at once and,
        scrambled and kept only in memory, to let an update or reinstall on the same network take over your key within a minute.
-       It's only saved, scrambled, for two things: the free hour (7 days, from version 2.3.0) and the free coin check on our
-       site (until the day is over).</p>
+       It's only saved, scrambled, for three things: the free hour (7 days, from version 2.3.0), the free coin check on our
+       site, and messages to us (both only until the day is over, because there's a limit per day).</p>
+
+    <h2 id="ideas">Messages to us</h2>
+    <p>You can write to us in the Scanner (from version 2.3.1), on <a href="ideas/">our page for ideas</a> and on the page that opens when
+       you remove the Scanner. We get your text, when it came and where you wrote it, and nothing about who you are. From the Scanner, what
+       looks like an email address, a phone number, an @name or a key is taken out before the text is saved. On this site it stays in, so
+       we can answer if you want that.</p>
+    <p>We read every message ourselves, with the help of an AI tool. A short copy, without contact details and links, comes to our phone through a
+       notification service (ntfy.sh). We use messages to make the Scanner better and to answer you, for nothing else. After 12
+       months they're deleted. If you want one gone earlier, write to us and tell us how it starts.</p>
 
     <h2>Who else is involved</h2>
     <ul>
       <li><b>Cloudflare</b> passes the extension's requests on to our server.</li>
       <li><b>Whop</b> runs the checkout and keeps your membership.</li>
       <li><b>DexScreener, GeckoTerminal, pump.fun and PumpPortal</b> get what's listed above, and nothing else from us.</li>
+      <li><b>ntfy.sh and an AI tool</b> only get what you write to us, as described under <a href="#ideas">Messages to us</a>.</li>
     </ul>
     <p>Our server runs at a hosting company. Nobody else gets anything the extension sends.</p>
 
@@ -106,9 +134,9 @@
     <p>The use of information received from Google APIs will adhere to the
        <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Chrome Web Store User Data Policy</a>, including
        the Limited Use requirements. In plain words: what the extension sends is only used to show you labels, checks, prices and
-       alerts, to count free hours and daily limits, to count how many people use it, and to keep one key from being shared. We
-       don't sell it and we don't use it for ads. Nobody at Pump HQ looks at what a single person sends, except if they ask us
-       for help, to stop abuse, or if a law requires it.</p>
+       alerts, to count free hours and daily limits, to count how many people use it, to keep one key from being shared, and to make the
+       Scanner better when you tell us how. We don't sell it and we don't use it for ads. Nobody at Pump HQ looks at what a single person sends, except the
+       messages you write to us, if you ask us for help, to stop abuse, or if a law requires it.</p>
 
     <h2>This website</h2>
     <p>If you came here through a partner's link (an address with <b>?a=</b> and a name in it), your browser remembers that name for
@@ -116,7 +144,8 @@
        The site is hosted by GitHub, and some pages load their fonts from Google. Both see your IP address, like every website does.</p>
 
     <h2>The free coin check on this site</h2>
-    <p>When you check a coin on <a href="check/">pumphq.github.io/scanner/check</a>, the page sends the Pump HQ server the coin's
+    <p>When you check a coin on <a href="check/">pumphq.github.io/scanner/check</a>, or open a link to a coin that somebody shared from
+       there or from the Scanner, the page sends the Pump HQ server the coin's
        address and a random number your browser made up, which counts your free checks. That number and your IP address are
        scrambled, only used for the daily limits, and deleted when the day is over (UTC). The server keeps the coin's result for a
        day so shared links work, and counts how often the page was opened, how often its

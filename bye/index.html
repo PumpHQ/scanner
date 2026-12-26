@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Scanner is removed | Pump HQ</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0718">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://scanner.pumphq.workers.dev; img-src 'self'; style-src 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../assets/favicon.png">
+<style>
+  :root { --bg: #0b0714; --bg2: #140b24; --card: rgba(24, 15, 42, .78); --line: rgba(160, 120, 255, .18); --text: #f1eefb; --muted: #b3abcb; --neon: #7cff4f; --amber: #ffcf5a; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; color: var(--text); font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; min-height: 100vh;
+         background: radial-gradient(900px 480px at 80% -8%, rgba(123, 63, 214, .38), transparent 60%), linear-gradient(180deg, var(--bg2) 0%, var(--bg) 45%, #07050d 100%); }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 0 18px 28px; }
+  a { color: #8fd8ff; }
+  :focus-visible { outline: 3px solid #8fd8ff; outline-offset: 2px; }
+  header { padding: 14px 0 6px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; color: var(--text); text-decoration: none; }
+  .brand img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 0 0 1px var(--line); }
+  h1 { font-size: clamp(30px, 8vw, 40px); line-height: 1.08; letter-spacing: -1px; margin: 8px 0 8px; font-weight: 800; }
+  .lead { font-size: 17px; color: #d8d1ec; margin: 0 0 14px; }
+  .four { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .four button { min-height: 54px; border: 1px solid rgba(160, 120, 255, .38); border-radius: 13px; background: var(--card); color: var(--text); font: inherit; font-weight: 700; cursor: pointer; padding: 10px 12px; }
+  .four button:hover { border-color: var(--neon); }
+  .next { margin: 12px 0 0; padding: 14px 16px; border-radius: 13px; border: 1px solid rgba(124, 255, 79, .45); background: rgba(124, 255, 79, .07); font-size: 17px; }
+  .q { margin: 14px 0 9px; font-size: 18px; font-weight: 700; }                 /* the question after a tap stands right over the box and takes the label's place */
+  .more { margin: 18px 0 0; } .more.asked { margin: 0; }
+  .count { float: right; color: var(--amber); font-size: 14px; margin: 6px 0 0 12px; }
+  .msg { margin: 10px 0 0; padding: 11px 14px; border-radius: 12px; border: 1px solid rgba(255, 207, 90, .45); background: rgba(255, 207, 90, .09); font-size: 15px; clear: both; }
+  .ok { margin: 18px 0 0; padding: 18px 16px; border-radius: 14px; border: 1px solid rgba(124, 255, 79, .45); background: rgba(124, 255, 79, .07); } .ok b { display: block; font-size: 19px; } .ok:focus { outline: 0; }
+  .more label { display: block; font-weight: 700; margin: 0 0 7px; }
+  textarea { display: block; width: 100%; min-height: 92px; resize: vertical; background: #0b0c10; color: #fff; border: 1px solid rgba(160, 120, 255, .38); border-radius: 13px; padding: 12px 14px; font: inherit; }
+  textarea::placeholder { color: #8d84a8; }
+  textarea:focus { outline: 0; border-color: var(--neon); }
+  .row { display: flex; align-items: center; gap: 14px; margin-top: 10px; }
+  .btn { flex: none; min-height: 46px; padding: 10px 26px; border-radius: 12px; font: inherit; font-weight: 800; border: 1px solid var(--line); cursor: pointer; background: rgba(255, 255, 255, .1); color: var(--text); }
+  .btn[disabled] { opacity: .65; cursor: default; }
+  .fine { color: var(--muted); font-size: 14px; margin: 0; }
+  .know { margin: 20px 0 0; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: rgba(0, 0, 0, .28); font-size: 15px; }
+  .know p { margin: 0; } .know p + p { margin-top: 7px; }
+  footer { color: var(--muted); font-size: 13px; margin-top: 20px; text-align: center; }
+  @media (max-width: 430px) { .row { flex-wrap: wrap; } }
+</style>
+<script src="../assets/aff.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header><a class="brand" href="../"><img src="../assets/mascot.png" alt="" width="34" height="34">Pump HQ</a></header>
+  <main>
+    <h1>The Scanner is removed.</h1>
+    <div id="ask">
+      <p class="lead">What was missing? One tap tells us what to fix.</p>
+      <div class="four" id="four"><button type="button" data-a="price">Too expensive</button><button type="button" data-a="confusing">Confusing</button><button type="button" data-a="nohelp">Didn't help me</button><button type="button" data-a="other">Other</button></div>
+    </div>
+    <div role="status">
+      <p class="next" id="next-price" hidden>Thanks. By the month it's $29.99, less than half of paying weekly. <a href="https://whop.com/t-1fcf/pump-hq-scanner?utm_source=bye">See the plans on Whop</a></p>
+      <p class="q" id="next-confusing" hidden>Thanks. What was confusing?</p>
+      <p class="q" id="next-nohelp" hidden>Thanks. What did you expect it to do?</p>
+      <p class="q" id="next-other" hidden>Thanks. What was it?</p>
+    </div>
+    <div class="more" id="form">
+      <label for="text" id="label">Want to say more?</label>
+      <textarea id="text" maxlength="600" placeholder="What should we add, change or fix?"></textarea>
+      <span class="count" id="count" aria-live="polite"></span>
+      <div class="msg" id="msg" role="alert" hidden></div>
+      <div class="row"><button class="btn" id="send" type="button">Send</button><p class="fine">We read every message and keep it for up to 12 months. If you want an answer, write how we can reach you. <a href="../privacy.html#ideas">Privacy</a></p></div>
+    </div>
+    <div class="ok" id="ok" role="status" tabindex="-1" hidden><b>Got it, thank you.</b>We read every one.</div>
+    <noscript><p class="msg">The buttons need JavaScript. Or write to <a href="mailto:pumphqsupport@gmail.com">pumphqsupport@gmail.com</a>.</p></noscript>
+    <div class="know">
+      <p>Removed it by accident? <a href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej?utm_source=bye" rel="noopener">Add it again.</a></p>
+      <p>Paying for it on Whop? Removing the Scanner doesn't end your plan. You do that <a href="https://whop.com/@me/settings/orders/" rel="noopener">on Whop, under Orders</a>.</p>
+    </div>
+  </main>
+  <footer><a href="../check/">Free coin check</a> · <a href="../privacy.html">Privacy</a> · <span style="white-space:nowrap">© 2026 Pump HQ</span></footer>
+</div>
+<script src="../assets/say.js"></script>
+</body>
+</html>
