@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://pumphq.github.io/scanner/numbers/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d0718">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="../assets/favicon.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -73,7 +73,9 @@
   .guides b { display: block; font-size: 16.5px; line-height: 1.3; }
   .guides span { display: block; margin-top: 3px; color: var(--muted); font-size: 14.5px; line-height: 1.45; }
   /* /guides */
+  html:not(.sent) .sent-only, .sent .new-only { display: none !important; }
 </style>
+<script src="../assets/aff.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -193,7 +195,8 @@
     <h2>See these for any coin</h2>
     <p>Paste a pump.fun coin and get its dev, snipers, bundles, holders and copies in about 3 seconds. Free, on your phone, no wallet.</p>
     <a class="btn" href="../check/?r=numbers">Check a coin</a>
-    <a class="alt" href="https://whop.com/t-1fcf/pump-hq-scanner?utm_source=numbers">On a computer? The Scanner does it on every coin on Axiom.</a>
+    <a class="alt new-only" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej?utm_source=numbers" target="_blank" rel="noopener">On a computer? The Scanner, a Chrome extension, shows the dev's record right on Axiom. First hour free, no card.</a>
+    <a class="alt sent-only" href="https://whop.com/t-1fcf/pump-hq-scanner?utm_source=numbers">On a computer? The Scanner does it right on Axiom.</a>
   </div>
 
   <p style="margin:22px 2px 0">New to these? <a href="../icons/">What every icon on Axiom means, and when it turns red</a>.</p>

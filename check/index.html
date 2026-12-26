@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://pumphq.github.io/scanner/check/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d0718">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://scanner.pumphq.workers.dev; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://scanner.pumphq.workers.dev; img-src 'self'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="../assets/favicon.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -88,6 +88,7 @@
   .cta h2 { margin: 0 0 5px; font-size: 21px; line-height: 1.2; letter-spacing: -.3px; } .cta p { margin: 0; font-size: 15.5px; color: #ddd6f0; }
   .cta .rows { display: block; width: 100%; height: auto; margin: 13px 0 12px; border-radius: 12px; border: 1px solid var(--line); }
   .try + #ctahome + .cta { margin-top: 24px; } .grp { border-color: var(--line); background: rgba(255, 255, 255, .03); } .grp .btn { margin-top: 12px; } .grp[hidden] { display: none; }
+  html:not(.sent) .sent-only, .sent .new-only { display: none !important; } #storehow { margin-top: 9px; font-size: 13.5px; } #ctab.alt { margin-top: 12px; } #store { font-size: 17px; padding-left: 8px; padding-right: 8px; } @media (max-width: 380px) { #store { font-size: 16px; } }
   .cta .what { margin-top: 0; } .cta .price { margin-top: 9px; } #store { margin-top: 10px; } .txt { display: block; margin: 2px auto 0; background: none; border: 0; padding: 11px 14px; min-height: 44px; font: inherit; color: var(--neon); text-decoration: underline; cursor: pointer; } .cta .price b { color: var(--neon); } #onphone .btn { margin-top: 10px; } #onphone .fine { margin-top: 9px; font-size: 13.5px; }
   h2.sec { font-size: 24px; letter-spacing: -.4px; margin: 40px 0 12px; line-height: 1.2; }
   .looks { display: grid; gap: 9px; }
@@ -101,6 +102,7 @@
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   @media (prefers-reduced-motion: reduce) { .bar span { transition: none; } }
 </style>
+<script src="../assets/aff.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -135,13 +137,16 @@
   <div id="ctahome"></div>
   <div class="cta" id="cta">
     <h2 id="ctah">On a computer, it does this by itself.</h2>
-    <p id="ctap">The Scanner puts these labels on every new coin on Axiom, before you click it.</p>
+    <p id="ctap">The Scanner puts these labels on new coins on Axiom, before you click them.</p>
     <img class="rows" src="../assets/scanner_rows.webp" width="652" height="494" loading="lazy" alt="Three real coins on Axiom with the Scanner's labels: dev, 47 of 47 dead. Copy of $DEGEN. OG $TNTCOIN, 5 copies.">
-    <p class="what">It's a Chrome extension. You find it in the Chrome Web Store.</p>
-    <p class="price"><b>Your first day is free.</b> Then $14.99 a week or $29.99 a month. Cancel any time.</p>
+    <p class="what new-only">The Scanner is a Chrome extension. It shows who launched a coin, right on Axiom, pump.fun and Terminal.</p>
+    <p class="what sent-only">It's a Chrome extension. You find it in the Chrome Web Store.</p>
+    <p class="price new-only"><b>Works right away. First hour free, no card.</b> After that: one free day on Whop, which asks for a card, then $14.99 a week or $29.99 a month. Cancel any time.</p>
+    <p class="price sent-only"><b>Your first day is free.</b> Whop asks for a card, then it's $14.99 a week or $29.99 a month. Cancel any time.</p>
+    <a class="btn go" id="store" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej?utm_source=check_page" target="_blank" rel="noopener">Add the extension to Chrome</a>
+    <p class="fine" id="storehow">Signed in to Google, tap "Add to Desktop" there. The next time you open Chrome on your computer, click "Enable extension".</p>
     <a class="btn go" id="ctab" href="https://whop.com/t-1fcf/pump-hq-scanner?utm_source=check_page">Start my free day</a>
-    <a class="btn alt" id="store" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej?utm_source=check_page" target="_blank" rel="noopener">See it in the Chrome Web Store</a>
-    <div id="onphone" hidden><p class="fine" id="storehow">Signed in to Google, tap "Add to Desktop" there. The next time you open Chrome on your computer, click "Enable extension".</p>
+    <div id="onphone" hidden>
     <p class="fine">It runs on a computer, not on phones. The free day is 24 hours, so start it when you're there. <button class="txt" id="send" type="button">Send me the link</button></p></div>
   </div>
   <div class="cta grp" id="grp" hidden>
@@ -175,7 +180,8 @@
   <details><summary>Do you need my wallet?</summary><p>No. This page never asks for a wallet, a seed phrase or a signature. If a page that looks like this one does, it isn't ours.</p></details>
   <details><summary>Is it really free?</summary><p>Yes, 3 coins a day, with no sign-up and no card. A coin somebody checked in the last few minutes doesn't count.</p></details>
   <details><summary>I only have a phone. What works for me?</summary><p>This page, 3 coins a day. And <a href="https://whop.com/t-1fcf/pump-hq/?utm_source=check_page">the Pump HQ group</a>: its private Discord has the same check as a bot, /rug and any coin, up to 10 a day. $85 once, no subscription.</p></details>
-  <details><summary>How is the Scanner different?</summary><p>Here you check one coin at a time. <a href="https://whop.com/t-1fcf/pump-hq-scanner?utm_source=check_page">The Scanner</a> is an extension for Chrome, Brave or Edge on your computer. It marks every coin on Axiom, pump.fun and Terminal while you scroll. It gives you 50 of these checks a day. <a id="store2" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej?utm_source=check_page" target="_blank" rel="noopener">See it in the Chrome Web Store</a>.</p></details>
+  <details><summary>How is the Scanner different?</summary><p>Here you check one coin at a time. <a href="https://whop.com/t-1fcf/pump-hq-scanner?utm_source=check_page">The Scanner</a> is an extension for Chrome, Brave or Edge on your computer. It marks new coins on Axiom and Terminal while you scroll. It also checks the coin you open, on pump.fun too. <span class="new-only">The first hour is free. On a plan you get 50 of these checks a day.</span><span class="sent-only">It gives you 50 of these checks a day.</span>
+    <span id="store2"><a href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej?utm_source=check_page" target="_blank" rel="noopener">See it in the Chrome Web Store</a>.</span></p></details>
   <details><summary>What do you save?</summary><p>The coin you checked and how many checks were made each day. A random number in your browser counts your free checks. No name, no wallet. More in the <a href="../privacy.html">privacy policy</a>.</p></details>
   </main>
 
@@ -196,9 +202,11 @@
   var ref = (params.get("r") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 20);
 
   // An affiliate's Whop name (?a=name) stays on every link from here to the checkout, so they get paid for people they sent.
-  var aff = params.get("a") || ""; if (!/^[A-Za-z0-9_.-]{2,40}$/.test(aff)) aff = "";
+  // assets/aff.js remembers it. For these visitors only Whop's button is there; everybody else adds the extension first, it works right away.
+  var aff = window.PHQ_AFF || "", phone = matchMedia("(hover: none) and (pointer: coarse)").matches;
+  var STORE = "https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej", main = $(aff ? "ctab" : "store");
   function withAff(u) { return aff ? u + (u.indexOf("?") < 0 ? "?" : "&") + "a=" + aff : u; }
-  if (aff) { ref = ref || "aff"; document.querySelectorAll('a[href^="../"], a[href^="https://whop.com/t-1fcf/"]').forEach(function (x) { x.setAttribute("href", withAff(x.getAttribute("href"))); }); }
+  if (aff) { if (params.get("a")) ref = ref || "aff"; document.querySelectorAll('a[href^="../"], a[href^="https://whop.com/t-1fcf/"]').forEach(function (x) { x.setAttribute("href", withAff(x.getAttribute("href"))); }); }
 
   // A random number that counts this browser's free checks. No storage (private mode): a new one for this visit.
   var me = "";
@@ -357,7 +365,7 @@
     var m = d && (d.red || []).concat(d.warn || []).join(" | ").match(/dev created ([\d,]+) coins?, ([\d,]+) (?:are )?dead/i);
     var n = m ? +m[1].replace(/,/g, "") : 0, dead = m ? +m[2].replace(/,/g, "") : 0, h;
     var p = "On a computer, the Scanner checks the dev behind every new coin on Axiom by itself, before you click it. Open a coin and it runs this whole check.";
-    if (!d) { h = "Want more than 3 a day?"; p = "The Scanner gives you 50 checks a day. It also checks the dev behind every new coin on Axiom by itself."; }
+    if (!d) { h = "Want more than 3 a day?"; p = "On a plan, the Scanner gives you 50 checks a day. It also checks the dev behind every new coin on Axiom by itself."; }
     else if (dead >= 5 && dead / n >= .8) { h = "See a dev's dead coins before you click."; p = "This dev has " + m[2] + ". On a computer, the Scanner writes a record like that right on the coin on Axiom, by itself."; }
     else h = d.verdict === "RED" ? "Want to see this before you click?" : "That was one coin. The Scanner watches all of them.";
     $("ctah").textContent = h; $("ctap").textContent = p; $("out").after($("cta")); $("cta").hidden = false; checked = true; watch();
@@ -367,7 +375,7 @@
   var saw = {}, eye = window.IntersectionObserver && new IntersectionObserver(function (es) {
     es.forEach(function (x) { var k = checked ? "box" : "box0"; if (x.isIntersecting && !saw[k]) { saw[k] = 1; hit(k); } });
   }, { threshold: .6 });
-  function watch() { if (eye) { eye.unobserve($("ctab")); eye.observe($("ctab")); } }
+  function watch() { if (eye) { eye.unobserve(main); eye.observe(main); } }
   var CTA0 = [$("ctah").textContent, $("ctap").textContent], checked = false;
   function home() { $("ctah").textContent = CTA0[0]; $("ctap").textContent = CTA0[1]; $("ctahome").after($("cta")); $("cta").hidden = false; checked = false; watch(); }
   // On a phone with no free checks left, the group's /rug is the one thing of ours that works there.
@@ -414,13 +422,14 @@
   $("ctab").addEventListener("click", function () { hit(checked ? "cta" : "cta0"); });
   $("grpb").addEventListener("click", function () { hit(checked ? "group" : "group0"); });
   watch();
-  $("onphone").hidden = !matchMedia("(hover: none) and (pointer: coarse)").matches;
+  $("onphone").hidden = $("storehow").hidden = !phone;
   // The store's page on a phone has a button of its own, "Add to Desktop". Whoever comes through a partner's link gets only the Whop button: a purchase after an install couldn't be credited to them.
-  if (!$("onphone").hidden) $("store").textContent = "Add it to Chrome on my computer";
+  if (phone) $("store").textContent = "Add it to Chrome on my computer";
   if (aff) $("store").hidden = $("storehow").hidden = $("store2").hidden = true;
+  else if (phone) $("ctab").className = "btn alt"; else $("ctab").hidden = true;          // the first hour needs no Whop
   $("store").addEventListener("click", function () { hit(checked ? "store" : "store0"); });
   $("send").addEventListener("click", function () {
-    var b = $("send"), url = withAff("https://pumphq.github.io/scanner/start/"), said = function (t) { b.textContent = t; setTimeout(function () { b.textContent = "Send me the link"; }, 5000); };
+    var b = $("send"), url = aff ? withAff("https://pumphq.github.io/scanner/start/") : STORE, said = function (t) { b.textContent = t; setTimeout(function () { b.textContent = "Send me the link"; }, 5000); };
     var copy = function () {
       var no = function () { said("On your computer: pumphq.github.io/scanner/start"); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { said("Link copied. Paste it to yourself."); }, no); else no();

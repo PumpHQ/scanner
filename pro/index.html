@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pump HQ Scanner plans and Pro: insider sell alerts on Axiom</title>
 <link rel="canonical" href="https://pumphq.github.io/scanner/pro/">
-<meta name="description" content="Pump HQ Scanner labels every new coin on Axiom and Terminal by its dev's record and checks it for traps. Scanner Pro adds an alert seconds after the launch insiders sell.">
+<meta name="description" content="Pump HQ Scanner labels new coins on Axiom and Terminal by their dev's record and checks any coin for traps. Scanner Pro adds an alert seconds after the launch insiders sell.">
 <meta property="og:title" content="Pump HQ Scanner · Plans &amp; Pro">
 <meta property="og:description" content="Spot the traps before you buy. See when the insiders sell.">
 <meta property="og:image" content="https://pumphq.github.io/scanner/assets/pro_alert.webp">
@@ -191,7 +191,14 @@
   .pill.rate .rstars { letter-spacing: 1px; }
   .nw { white-space: nowrap; }
   @media (max-width: 900px) { .plans { grid-template-columns: 1fr; } .hero.pro { grid-template-columns: 1fr; } }
+  html:not(.sent) .sent-only, .sent .new-only { display: none !important; }
+  html:not(.is-phone) .phone-only, .is-phone .pc-only { display: none !important; }
+  .how { margin: 9px 0 0; } .txt { display: block; margin: 2px 0 0; background: none; border: 0; padding: 11px 0; min-height: 44px; font: inherit; color: var(--neon); text-decoration: underline; cursor: pointer; }
+  .cta .how { flex-basis: 100%; margin: 0; } .band .how { text-align: center; } .band .txt { margin: 2px auto 0; }
+  .is-phone .band .btn { padding: 14px 10px; font-size: 15px; }
 </style>
+<script>if (/iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent)) document.documentElement.classList.add("is-phone");</script>
+<script src="../assets/aff.js"></script>
 </head>
 <body>
 <div class="stars" aria-hidden="true"></div>
@@ -211,14 +218,18 @@
     <div>
       <span class="pill gold"><i></i> For your computer · Axiom &amp; Terminal</span>
       <h1>Spot the traps before you buy. See when insiders <span class="sell">sell.</span></h1>
-      <p class="lead">Pump HQ Scanner is a tool for your computer's browser. It works inside Axiom and Terminal: it labels new coins by their dev's
-         record and checks it for snipers, bundles and other traps in seconds. <b>Scanner Pro</b> adds the insider tracker:
+      <p class="lead">Pump HQ Scanner is a Chrome extension for your computer. It works inside Axiom and Terminal: it labels new coins by their dev's
+         record and checks any coin for snipers, bundles and other traps in seconds. <b>Scanner Pro</b> adds the insider tracker:
          who bought the launch, what they still hold, and an alert seconds after they sell.</p>
+      <p class="fine phone-only new-only" style="margin:0 0 11px"><b style="color:var(--text)">Works right away. First hour free, no card.</b></p>
       <div class="cta">
-        <a class="btn gold" href="#plans">Try it free for 1 day · then $14.99/week or $29.99/month</a>
+        <a class="btn gold pc-only new-only" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej?utm_source=plans_page" target="_blank" rel="noopener">Add the extension to Chrome</a>
+        <a class="btn gold phone-only new-only" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej?utm_source=plans_page" target="_blank" rel="noopener">Add it to Chrome on my computer</a><p class="fine how phone-only new-only">Signed in to Google, tap "Add to Desktop" there. The next time you open Chrome on your computer, click "Enable extension". <button class="txt" data-send type="button">Send me the link</button></p>
+        <a class="btn gold sent-only" href="#plans">Try it free for 1 day · then $14.99/week or $29.99/month</a>
         <a class="btn ghost" href="https://whop.com/checkout/plan_E1UMLUpeaDhEI">Get Scanner Pro · $24.99/week</a>
       </div>
-      <div class="soon"><a class="pill store" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej" target="_blank" rel="noopener"><i></i><span><span class="nw">Now on the Chrome Web Store</span> · <span class="nw">Add the extension</span></span></a></div>
+      <p class="fine pc-only new-only"><b style="color:var(--text)">Works right away. First hour free, no card.</b> That's the Scanner without Pro. After that: one free day on Whop, which asks for a card, then $14.99 a week or $29.99 a month.</p>
+      <p class="fine phone-only new-only">The free hour is the Scanner without Pro. After it: one free day on Whop, which asks for a card, then $14.99 a week or $29.99 a month.</p>
       <p class="fine">Read-only: it never touches your wallet · Chrome, Brave or Edge on a computer · Cancel anytime</p>
     </div>
     <div class="shot-hero"><picture><source media="(max-width: 600px)" srcset="../assets/pro_panel.webp"><img src="../assets/pro_alert.webp" alt="Scanner Pro's Insiders tab: an alert that the snipers just sold 10.8% of the supply, and that insiders sold 57.3% in 2 minutes"></picture></div>
@@ -226,7 +237,7 @@
 
   <section id="scanner">
     <div class="kicker">WHAT THE SCANNER DOES · EVERY PLAN</div>
-    <h2>Every coin on Pulse and Trenches, labeled</h2>
+    <h2>New coins on Pulse and Trenches, labeled</h2>
     <p class="sub">Colors and tags show up right on Axiom's and Terminal's own rows, seconds after a coin appears. No new tab, no
        copy-pasting contract addresses.</p>
     <div class="grid">
@@ -279,8 +290,9 @@
         <h3>Scanner</h3>
         <div class="price">$14.99<small> /week · 1 day free</small></div>
         <p style="margin:2px 0 0;color:var(--muted);font-size:15px">or <a href="https://whop.com/checkout/plan_aYs2awnUngBcQ">$29.99 a month</a>, about half the price, also 1 day free</p>
+        <p class="new-only" style="margin:8px 0 0;font-size:15px">Not sure? <a href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej?utm_source=plans_page" target="_blank" rel="noopener">Add the extension</a>: the first hour is free, no card.</p>
         <ul>
-          <li>Every coin labeled by its dev's record</li>
+          <li>New coins labeled by their dev's record</li>
           <li>Rug devs, copycats, OGs, LARPs, hot narratives</li>
           <li>50 trap checks a day</li>
           <li>Track any dev: their new coins turn gold</li>
@@ -310,13 +322,18 @@
         <a class="btn ghost" href="https://whop.com/checkout/plan_6OPdDxm8NROY5">Get Pro+</a>
       </div>
     </div>
-    <p class="note">Prices before tax: Whop adds sales tax where it applies.</p>
+    <p class="note">Prices before tax: Whop adds sales tax where it applies. It asks for a card, for the free day too.</p>
   </section>
 
   <section id="start">
     <div class="kicker">GET STARTED</div>
     <h2>Running in minutes</h2>
-    <ol class="steps">
+    <ol class="steps new-only">
+      <li><b>Add the Scanner</b> from the <a href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej?utm_source=plans_page" target="_blank" rel="noopener">Chrome Web Store</a>. It works the same in Brave and Edge. Its own page opens: click <b>Agree and open Axiom</b>. The first hour is free, no card.</li>
+      <li><b>Want to keep it?</b> Click <b>Start my free day</b> in the Scanner. When you're done on Whop, it turns itself on. There's no key to copy.</li>
+      <li><b>Bought a plan on this page?</b> Then you have a key: Whop → Pump HQ Scanner → Software. Paste it in the Scanner. All the steps on one page: <a href="../welcome/">pumphq.github.io/scanner/welcome</a>.</li>
+    </ol>
+    <ol class="steps sent-only">
       <li><b>Pick a plan</b> above. Your key shows up in Whop right after you pay (Whop → Pump HQ Scanner → Software).</li>
       <li><b>Add the Scanner to Chrome</b> from the <a href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej" target="_blank" rel="noopener">Chrome Web Store</a> in one click. It works the same in Brave and Edge on your computer.</li>
       <li><b>Paste your key</b> into the Scanner's popup and hit Activate, then refresh Axiom's Pulse. New coins get their labels within seconds. All the steps on one page: <a href="../welcome/">pumphq.github.io/scanner/welcome</a>.</li>
@@ -330,13 +347,15 @@
       <details><summary>Is it safe?</summary><p>It's read-only. It never asks for your wallet, your seed phrase or a signature, and it never trades. The <a href="../privacy.html">privacy policy</a> lists exactly what it sends.</p></details>
       <details><summary>Does it work on my phone?</summary><p>No. It runs in Chrome, Brave or Edge on a computer, inside Axiom and Terminal.</p></details>
       <details><summary>Does a GREEN trap check mean it's safe to buy?</summary><p>No. It means no obvious traps were found. Most pump.fun coins still die, so size small and never trade money you can't lose.</p></details>
+      <details><summary>Something's wrong with a charge?</summary><p>Try it before you pay: the first hour is free. If something is wrong with a charge, message us on Whop or write to <a href="mailto:pumphqsupport@gmail.com">pumphqsupport@gmail.com</a> and we'll look at it.</p></details>
       <details><summary>Is a Pro alert a signal to sell?</summary><p>No. It tells you what the launch wallets just did on-chain. What you do with that is up to you. Nothing here is financial advice.</p></details>
     </div>
   </section>
 
   <div class="band">
     <h2>See it before it happens to you.</h2>
-    <div class="cta"><a class="btn gold" href="https://whop.com/checkout/plan_E1UMLUpeaDhEI">Get Scanner Pro · $24.99/week</a><a class="btn ghost" href="https://whop.com/checkout/plan_qbBLfRcK1e0cu">Try the Scanner free for 1 day</a></div>
+    <p class="fine new-only" style="margin:0">The Scanner works right away. First hour free, no card.</p>
+    <div class="cta"><a class="btn gold" href="https://whop.com/checkout/plan_E1UMLUpeaDhEI">Get Scanner Pro · $24.99/week</a><a class="btn ghost pc-only new-only" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej?utm_source=plans_page" target="_blank" rel="noopener">Add the extension to Chrome</a><a class="btn ghost phone-only new-only" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej?utm_source=plans_page" target="_blank" rel="noopener">Add it to Chrome on my computer</a><p class="fine how phone-only new-only">Signed in to Google, tap "Add to Desktop" there. The next time you open Chrome on your computer, click "Enable extension". <button class="txt" data-send type="button">Send me the link</button></p><a class="btn ghost sent-only" href="https://whop.com/checkout/plan_qbBLfRcK1e0cu">Try the Scanner free for 1 day</a></div>
   </div>
 
   <footer>
@@ -345,6 +364,6 @@
     <div><a href="../privacy.html">Privacy</a> · © 2026 Pump HQ</div>
   </footer>
 </div>
-<script src="../assets/aff.js"></script>
+<script src="../assets/send.js"></script>
 </body>
 </html>

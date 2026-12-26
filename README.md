@@ -13,11 +13,11 @@ Paste a pump.fun coin's address or link. In about 3 seconds you see:
 
 ## The Scanner
 
-The full version runs in Chrome, Brave or Edge on a computer. It puts the dev's record on every new coin on Axiom's Pulse and
+The full version runs in Chrome, Brave or Edge on a computer. It labels new coins by their dev's record on Axiom's Pulse and
 Terminal's Trenches by itself, before you click, and runs the whole check on any coin you open.
 
-- See it and try it free for a day: https://whop.com/t-1fcf/pump-hq-scanner
-- Install it from the Chrome Web Store: https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej
+- Add it from the Chrome Web Store: https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej (works right away, first hour free, no card)
+- All plans: https://whop.com/t-1fcf/pump-hq-scanner (the Scanner plan starts with a free day, Whop asks for a card)
 - Install guide and FAQ: https://pumphq.github.io/scanner/
 
 ## Which numbers are really bad?
@@ -48,7 +48,7 @@ How one crew crashed three coins in 44 minutes with hundreds of wallets: https:/
 
 ## Good to know
 
-Read-only: it never touches your wallet, never signs anything and never trades. A clean check isn't a promise. Not made by or
+Read-only: it never touches your wallet, never signs anything and never trades. A check that finds nothing isn't a promise. Not made by or
 connected to Axiom, Terminal or pump.fun. Nothing here is financial advice.
 
 Privacy policy: https://pumphq.github.io/scanner/privacy.html

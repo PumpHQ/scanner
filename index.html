@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pump HQ Scanner: Solana rug checker for Axiom, pump.fun and Padre</title>
 <link rel="canonical" href="https://pumphq.github.io/scanner/">
-<meta name="description" content="Labels every coin on Axiom's Pulse and Terminal's Trenches by its dev's record: rug devs, farmers, copycats and OGs. Read-only.">
+<meta name="description" content="Labels new coins on Axiom's Pulse and Terminal's Trenches: rug devs, farmers, copycats and OGs. Read-only.">
 <meta property="og:title" content="Pump HQ Scanner">
-<meta property="og:description" content="See who you're dealing with before you buy. Labels every coin on Axiom's Pulse and Terminal's Trenches by its dev's record.">
+<meta property="og:description" content="See who you're dealing with before you buy. Labels new coins on Axiom's Pulse and Terminal's Trenches by their dev's record.">
 <meta property="og:image" content="https://pumphq.github.io/scanner/assets/og.png">
 <meta property="og:url" content="https://pumphq.github.io/scanner/">
 <meta name="twitter:card" content="summary_large_image">
@@ -80,6 +80,15 @@
   .btn.primary:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px var(--neon), 0 12px 38px rgba(124, 255, 79, .4); }
   .btn.ghost { color: var(--text); background: rgba(255, 255, 255, .04); border: 1px solid var(--line); }
   html:not(.is-phone) .phone-only, .is-phone .pc-only { display: none !important; }
+  html:not(.sent) .sent-only, .sent .new-only { display: none !important; }
+  .fine b { color: var(--text); }
+  .how { margin: 9px 0 0; } .txt { display: block; margin: 2px 0 0; background: none; border: 0; padding: 11px 0; min-height: 44px; font: inherit; color: var(--neon); text-decoration: underline; cursor: pointer; }
+  .cta .how { flex-basis: 100%; margin: 0; } .band .how { text-align: center; } .band .txt { margin: 2px auto 0; }
+  .is-phone .hero-art, .is-phone .hero .pill { display: none; } .is-phone .hero { padding-top: 6px; } .is-phone .hero h1 { margin-top: 0; }
+  .is-phone .hero .lead { font-size: 17px; line-height: 1.5; margin-bottom: 14px; }
+  .proof { margin: 0 0 14px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255, 93, 108, .45); background: #0b0c10; }
+  .proof img { display: block; width: 100%; height: auto; } .proof div { padding: 6px 12px 8px; font-weight: 800; font-size: 17px; line-height: 1.25; color: #ff5d6c; }
+  .is-phone .band .btn { padding: 14px 10px; font-size: 15px; }
   .btn.ghost:hover { border-color: rgba(177, 140, 255, .5); background: rgba(177, 140, 255, .08); }
   .fine { color: var(--muted); font-size: 14px; margin-top: 16px; }
   .fine a { color: var(--muted); }
@@ -164,6 +173,7 @@
   /* /guides */
 </style>
 <script>if (/iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent)) document.documentElement.classList.add("is-phone");</script>
+<script src="assets/aff.js"></script>
 </head>
 <body>
 <div class="stars" aria-hidden="true"></div>
@@ -177,7 +187,7 @@
       <a class="hide-sm" href="#install">Install</a>
       <a class="hide-sm" href="#guides">Guides</a>
       <a class="hide-sm" href="#faq">FAQ</a>
-      <a class="btn ghost pc-only" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej" target="_blank" rel="noopener" style="padding:9px 14px;font-size:14px">Add the extension</a>
+      <a class="btn ghost pc-only" href="#install" style="padding:9px 14px;font-size:14px">Add the extension</a>
       <a class="btn ghost phone-only" href="check/?r=site" style="padding:9px 14px;font-size:14px">Free check</a>
     </div>
   </nav>
@@ -186,15 +196,23 @@
     <div>
       <span class="pill"><i></i> For your computer · Axiom Pulse &amp; Terminal Trenches · Chrome, Brave &amp; Edge</span>
       <h1>See who you're dealing with <span class="glow">before you buy.</span></h1>
-      <p class="lead">A Chrome extension that labels every coin on Axiom's Pulse and Terminal's Trenches by its dev's record: serial ruggers, farmers,
-         copycats and OGs, seconds after it shows up.</p>
+      <p class="lead">A Chrome extension that labels new coins on Axiom's Pulse and Terminal's Trenches by their dev's record: serial ruggers, farmers,
+         copycats and OGs, seconds after they show up.</p>
+      <div class="proof phone-only"><img src="assets/start_rug.webp" width="640" height="175" alt="A coin row on Axiom Pulse with a red edge and the tags: dev: 47 of 47 dead, 60 launches"><div><span aria-hidden="true">☠️</span> This dev: 47 of 47 coins dead.</div></div>
+      <p class="fine phone-only new-only" style="margin:0 0 11px"><b>Works right away. First hour free, no card.</b></p>
       <div class="cta">
-        <a class="btn primary pc-only" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej" target="_blank" rel="noopener">Add the extension to Chrome</a>
-        <a class="btn primary phone-only" href="check/?r=site">Check a coin free, right here</a>
-        <a class="btn ghost" href="https://whop.com/checkout/plan_qbBLfRcK1e0cu">Try it free for 1 day</a>
+        <a class="btn primary pc-only new-only" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej?utm_source=main_page" target="_blank" rel="noopener">Add the extension to Chrome</a>
+        <a class="btn primary phone-only new-only" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej?utm_source=main_page" target="_blank" rel="noopener">Add it to Chrome on my computer</a><p class="fine how phone-only new-only">Signed in to Google, tap "Add to Desktop" there. The next time you open Chrome on your computer, click "Enable extension". <button class="txt" data-send type="button">Send me the link</button></p>
+        <a class="btn ghost phone-only new-only" href="check/?r=site">Check a coin free, right here</a>
+        <a class="btn primary pc-only sent-only" href="https://whop.com/checkout/plan_qbBLfRcK1e0cu">Try it free for 1 day</a>
+        <a class="btn primary phone-only sent-only" href="check/?r=site">Check a coin free, right here</a>
+        <a class="btn ghost phone-only sent-only" href="https://whop.com/checkout/plan_qbBLfRcK1e0cu">Try it free for 1 day</a>
       </div>
+      <p class="fine pc-only new-only"><b>Works right away. First hour free, no card.</b> After that: one free day on Whop, which asks for a card, then $14.99 a week or $29.99 a month. Cancel any time.</p>
+      <p class="fine phone-only new-only">After the hour: one free day on Whop, which asks for a card, then $14.99 a week or $29.99 a month. Cancel any time.</p>
+      <p class="fine sent-only">The free day is on Whop, which asks for a card. After it: $14.99 a week or $29.99 a month. Cancel any time.</p>
       <p class="fine pc-only">Just one coin? <a href="check/?r=site">Check it free</a>, no install, no sign-up.</p>
-      <p class="fine">v2.2.7 · On the Chrome Web Store, works in Brave and Edge too · Not for phones · Read-only: it never touches your wallet</p>
+      <p class="fine">v2.3.0 · On the Chrome Web Store, works in Brave and Edge too · Not for phones · Read-only: it never touches your wallet</p>
       <p class="fine">🆕 <a href="pro/" style="color:var(--amber)">Scanner Pro</a>: see who bought the launch, with an alert seconds after they sell.</p>
     </div>
     <div class="hero-art"><div class="mascot"><img src="assets/mascot.png" alt="The Pump HQ chef"></div></div>
@@ -216,7 +234,7 @@
     <div class="keybox">
       <div class="kicker">PLUS</div>
       <h3 class="head">The deep stuff</h3>
-      <p class="sub">All of it runs on your Scanner key from Pump HQ on Whop. Members get the member price.</p>
+      <p class="sub">All of it comes with every plan. Pump HQ members pay the member price.</p>
       <div class="grid">
         <div class="card"><div class="icon">🛡</div><h3>Trap checks</h3><p>Snipers, bundles, whale flippers: RED / YELLOW / GREEN in seconds, right from the row.</p></div>
         <div class="card"><div class="icon">🔥</div><h3>Devs who pumped recently</h3><p>When a dev has two real pumps in the last 30 hours and isn't farming, they're tracked for you. The bar is high, so the list is often empty. A record of recent pumps, not a promise about the next coin.</p></div>
@@ -241,15 +259,22 @@
     <div class="kicker">INSTALL</div>
     <h2>Up and running in minutes</h2>
     <p class="sub">The Scanner is on the Chrome Web Store: one click in Chrome, Brave or Edge, no Developer mode, and the store keeps it updated.</p>
-    <div class="cta" style="margin: -16px 0 28px;"><a class="btn primary" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej" target="_blank" rel="noopener">Add the extension to Chrome</a> <a class="btn ghost" href="https://whop.com/checkout/plan_qbBLfRcK1e0cu">Try it free for 1 day</a></div>
-    <ol class="steps">
+    <p class="note" style="margin:-18px 0 16px;color:var(--text)">A Chrome extension that shows who launched a coin, right on Axiom, pump.fun and Terminal.</p>
+    <div class="cta" style="margin: 0 0 28px;"><a class="btn primary pc-only new-only" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej?utm_source=main_page" target="_blank" rel="noopener">Add the extension to Chrome</a><a class="btn primary phone-only new-only" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej?utm_source=main_page" target="_blank" rel="noopener">Add it to Chrome on my computer</a><p class="fine how phone-only new-only">Signed in to Google, tap "Add to Desktop" there. The next time you open Chrome on your computer, click "Enable extension". <button class="txt" data-send type="button">Send me the link</button></p><a class="btn primary sent-only" href="https://whop.com/checkout/plan_qbBLfRcK1e0cu">Try it free for 1 day</a> <a class="btn ghost pc-only sent-only" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej?utm_source=main_page" target="_blank" rel="noopener">Add the extension to Chrome</a></div>
+    <ol class="steps new-only">
+      <li>Open <a href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej?utm_source=main_page" target="_blank" rel="noopener">Pump HQ Scanner on the Chrome Web Store</a> and click <b>Add to Chrome</b>. It works the same in Brave. In Edge the button says <b>Get</b>; choose <b>Allow</b> if Edge asks about extensions from other stores.</li>
+      <li>The Scanner's own page opens and says what it sends. Click <b>Agree and open Axiom</b>. The labels show up next to new coins by themselves. <b>Your first hour is free: no card, no sign-up.</b></li>
+      <li>Want to keep it? Click <b>Start my free day</b> in the Scanner. Whop asks for a card. When you're done there, the Scanner turns itself on. There's no key to copy.</li>
+    </ol>
+    <ol class="steps sent-only">
       <li>Open <a href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej" target="_blank" rel="noopener">Pump HQ Scanner on the Chrome Web Store</a> and click <b>Add to Chrome</b>. It works the same in Brave. In Edge the button says <b>Get</b>; choose <b>Allow</b> if Edge asks about extensions from other stores.</li>
-      <li>Click the puzzle piece and pin <b>Pump HQ Scanner</b>. Open it, paste your Scanner key (Whop → Pump HQ Scanner → Software) and hit <b>Activate</b>. Nothing turns on until you do.</li>
+      <li>Click the puzzle piece and pin <b>Pump HQ Scanner</b>. Open it, paste your Scanner key (Whop → Pump HQ Scanner → Software) and hit <b>Activate</b>.</li>
       <li>Refresh Axiom's Pulse or Terminal's Trenches page (terminal.pump.fun or trade.padre.gg). That's it.</li>
     </ol>
+    <p class="note new-only"><b>Paid on Whop already?</b> Then you have a key: Whop → Pump HQ Scanner → Software. Click the puzzle piece in your browser, then <b>Pump HQ Scanner</b>, and paste it there.</p>
     <p class="note"><b>Installed it from the file before?</b> Switch in a minute: add the store version, paste the same key, then remove the old copy on <code>brave://extensions</code> (or <code>chrome://extensions</code>, <code>edge://extensions</code>). The colors come back within a minute, and you can turn Developer mode off.</p>
     <details style="margin-top:18px"><summary>Rather install from a file?</summary>
-      <p>The file version is the same Scanner, but it needs Developer mode. <a href="pumphq-scanner.zip" download>Download the zip</a> (v2.2.7, SHA-256 <code style="user-select:all;word-break:break-all">354ab4a7b2b069a5c0b4cd3fad7d84a16e0adcdba81323006536fb92bafc11fb</code>), extract it into a folder you'll keep, like <code>Documents\Pump HQ Scanner</code>, open <code>brave://extensions</code> (or <code>chrome://extensions</code>), turn on <b>Developer mode</b>, click <b>Load unpacked</b> and pick that folder. Then do steps 2 and 3 above. <a href="setup.mp4" target="_blank" rel="noopener">The 1-minute setup video</a> shows it. When the popup says a new version is out, download it again, extract it over the same folder, and click the reload arrow on the extensions page.</p>
+      <p>The file version is the same Scanner, but it needs Developer mode. <a href="pumphq-scanner.zip" download>Download the zip</a> (v2.3.0, SHA-256 <code style="user-select:all;word-break:break-all">146c1ee8d13e6545bb2f413a1d11ea91b1b93f6ed108bf76ca470a801dade099</code>), extract it into a folder you'll keep, like <code>Documents\Pump HQ Scanner</code>, open <code>brave://extensions</code> (or <code>chrome://extensions</code>), turn on <b>Developer mode</b>, click <b>Load unpacked</b> and pick that folder. Then go on with step 2 above. When the popup says a new version is out, download it again, extract it over the same folder, and click the reload arrow on the extensions page.</p>
     </details>
   </section>
 
@@ -258,19 +283,22 @@
     <h2>Good to know</h2>
     <div class="faq">
       <details><summary>Is it safe?</summary><p>It's read-only. It never reads your wallet, never signs anything and never trades. Since version 2.0.0 the extension holds no logic of its own: it sends the coin addresses on your screen to the Pump HQ server and draws the colours that come back. The <a href="privacy.html">privacy policy</a> lists exactly what it sends and where.</p></details>
-      <details><summary>Do I need Developer mode?</summary><p>Not anymore. Install it from the <a href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej" target="_blank" rel="noopener">Chrome Web Store</a> and leave Developer mode off. Only the file version needs it: if you use that one, leave Developer mode on, or the extension turns off.</p></details>
+      <details><summary>Do I need Developer mode?</summary><p>Not anymore. Install it from the <a class="new-only" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej?utm_source=main_page" target="_blank" rel="noopener">Chrome Web Store</a><span class="sent-only">Chrome Web Store</span> and leave Developer mode off. Only the file version needs it: if you use that one, leave Developer mode on, or the extension turns off.</p></details>
       <details><summary>How do I check the file I downloaded is the real one?</summary><p>This is only for the file version; the store copy comes straight from Google. Every release has one fingerprint. Check the zip in PowerShell with <code>Get-FileHash pumphq-scanner.zip</code> (Mac/Linux: <code>shasum -a 256 pumphq-scanner.zip</code>) and compare it with the SHA-256 under "Rather install from a file?" above. If it doesn't match, you didn't get it from here: delete it.</p></details>
-      <details><summary>What does it send, exactly?</summary><p>To the Pump HQ server: your Scanner key, the addresses of the coins on your Pulse or Trenches screen and of the coins you trap-check (that's how it gets the colours and verdicts back), and a random install ID made on your computer so one key can't be shared, with the version number. Prices and candles for the coin panel come from DexScreener and GeckoTerminal. Nothing else leaves your browser: no wallet, no balances, no browsing. The <a href="privacy.html">privacy policy</a> has the full list.</p></details>
+      <details><summary>What does it send, exactly?</summary><p>Nothing until you agree on the page that opens after you add it (the file version only asks for the newest version number). Then, to the Pump HQ server: the addresses of the coins on your Pulse or Trenches screen and of the coins you trap-check (that's how it gets the colours and verdicts back), and a random number for this browser. The number counts free hours and users, and keeps one key from being shared. With it go the version number and your Scanner key, if you have one. Prices and candles for the coin panel come from DexScreener and GeckoTerminal. Nothing else leaves your browser: no wallet, no balances, no browsing. The <a href="privacy.html">privacy policy</a> has the full list.</p></details>
       <details><summary>How do updates work?</summary><p>The Chrome Web Store copy updates itself. On the file version, the popup tells you when there's a new version: download it again, extract it over the same folder, and hit the reload arrow on the extensions page. Your settings and key stay put either way.</p></details>
-      <details><summary>How do I get a Scanner key?</summary><p>On Whop, and everything in the Scanner runs on one. The Scanner is $14.99 a week or <a href="https://whop.com/checkout/plan_aYs2awnUngBcQ">$29.99 a month</a> (about half the price of paying weekly), and both start with 1 day free. Pro is $24.99 a week or <a href="https://whop.com/checkout/plan_xjmB107E0GSV1">$49.99 a month</a>, and Pro+ is $39.99 a week. Pump HQ members get every plan at the weekly price per month: your links are in your Whop messages.</p></details>
+      <details><summary>What does it cost?</summary><p>The first hour is free, with no card. After that the Scanner is $14.99 a week or <a href="https://whop.com/checkout/plan_aYs2awnUngBcQ">$29.99 a month</a> (about half the price of paying weekly). Both start with 1 day free on Whop, once per person, and Whop asks for a card. Cancel before the day is over and you pay nothing. Pro is $24.99 a week or <a href="https://whop.com/checkout/plan_xjmB107E0GSV1">$49.99 a month</a>, and Pro+ is $39.99 a week. Pump HQ members get every plan at the weekly price per month: your links are in your Whop messages.</p></details>
+      <details><summary>Do I need a key?</summary><p>Not if you start your free day in the Scanner: it turns itself on when you're done on Whop. If you buy on Whop directly, your key is there under Pump HQ Scanner, then Software.</p></details>
+      <details><summary>Something's wrong with a charge?</summary><p>Try it before you pay: the first hour is free. If something is wrong with a charge, message us on Whop or write to <a href="mailto:pumphqsupport@gmail.com">pumphqsupport@gmail.com</a> and we'll look at it.</p></details>
       <details><summary>Does a GREEN trap check mean it's safe to buy?</summary><p>No. It means no obvious traps were found. Most pump.fun coins still die, so size small and never trade money you can't lose. Nothing here is financial advice.</p></details>
     </div>
   </section>
 
   <div class="band">
     <h2>Stop getting rugged. Start seeing it coming.</h2>
-    <p class="sub" style="margin:0 auto">Takes a few minutes to set up. On your computer, not your phone.</p>
-    <div class="cta"><a class="btn primary" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej" target="_blank" rel="noopener">Add the extension to Chrome</a><a class="btn ghost" href="https://whop.com/checkout/plan_qbBLfRcK1e0cu">Try it free for 1 day</a></div>
+    <p class="sub new-only" style="margin:0 auto">On your computer, in Chrome, Brave or Edge. Works right away. First hour free, no card.</p>
+    <p class="sub sent-only" style="margin:0 auto">Takes a few minutes to set up. On your computer, not your phone.</p>
+    <div class="cta"><a class="btn primary pc-only new-only" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej?utm_source=main_page" target="_blank" rel="noopener">Add the extension to Chrome</a><a class="btn primary phone-only new-only" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej?utm_source=main_page" target="_blank" rel="noopener">Add it to Chrome on my computer</a><p class="fine how phone-only new-only">Signed in to Google, tap "Add to Desktop" there. The next time you open Chrome on your computer, click "Enable extension". <button class="txt" data-send type="button">Send me the link</button></p><a class="btn primary sent-only" href="https://whop.com/checkout/plan_qbBLfRcK1e0cu">Try it free for 1 day</a></div>
   </div>
 
   <!-- guides -->
@@ -296,6 +324,6 @@
     <div><a href="#guides">Free guides</a> · <a href="check/">Free coin check</a> · <a href="privacy.html">Privacy</a> · © 2026 Pump HQ</div>
   </footer>
 </div>
-<script src="assets/aff.js"></script>
+<script src="assets/send.js"></script>
 </body>
 </html>
