@@ -262,6 +262,7 @@ var PHQ_SHARE = (function () {
   "use strict";
   var API = "https://scanner.pumphq.workers.dev/v1/free/";
   var EXAMPLES = [
+    {"mint":"9ySE9msHRQ4ANogDsBMQ3uFgRRyj1HCrn8BYDRGYpump","t":1798253752,"verdict":"RED","name":"korvane","symbol":"korvane","mcap":10449,"holders":72,"real_holders":null,"age_s":25,"red":["New dev, same wallets: 14 of the 19 biggest holders have dumped coins together before, the last one less than an hour ago (another $korvane). They hold 27% of this coin","79% sniped in first 30s by 94 wallets","this twitter was used by another coin we scanned (korvane)"],"warn":["top 10 hold 26% (ex-curve)","dev bought 3% at launch","bundle: 6 wallets bought in the same block \u2014 likely ONE actor, bought ~39% together","dev wallet is under a day old with no history \u2014 fresh wallets are how serial ruggers reset","dev holds 3.4%"],"clean":[],"unknown":[],"title":"RED at $10,400. Then it ran to $292,000","sub":"And 17 minutes after its launch, to $1,700.","after":"it ran to $292,000 first. 17 minutes after its launch it fell from $118,600 to $1,700, in one second.","when":"December 26, 2026, 25 seconds after its launch"},
     {"mint":"3xAsNqB8rqa5DLL2RM56nyk7zXoxgzWunPc8JgGgpump","t":1797973674,"verdict":"RED","name":"Bitcoin Classic","symbol":"BTCC","mcap":231104.48045178622,"holders":5965.0,"real_holders":null,"age_s":4067.870096206665,"red":["fake crowd: 5,965 holders, and 77% of everyone who bought still holds. On a real coin about half sell within minutes. That looks like one person with many wallets","dev created 33 coins, 32 dead/abandoned"],"warn":["dev sniped own launch: bought 79% in first 30s \u2014 already sold or moved it (holds 0%)","2 wallets bought 12% in the same block as the launch","possible copycat: BTCC already exists at $40.77M mcap (older) \u2014 make sure it's the right coin"],"clean":["12% sniped in first 30s by 2 wallets","LP burned (checked on-chain)"],"unknown":[],"title":"5,965 holders, and it still went to $2K","sub":"Its page was all green: dev 0%, insiders 0%, snipers 0%.","after":"it jumped to $630K five minutes later. An hour and a half after this check it was at $2K.","when":"December 22, 2026, 1:08 PM"},
     {"mint":"FBd45nfNeVd5nS2FAns6jrZRcKuCj1dgrCcTQx6Cpump","t":1797986881,"verdict":"RED","name":"Cheesemas","symbol":"Cheesemas","mcap":1490.7686794765766,"holders":296.0,"real_holders":1.0,"age_s":105477.72042036057,"red":["dev created 32 coins, 31 dead/abandoned"],"warn":["dev sniped own launch: bought 79% in first 30s \u2014 already sold or moved it (holds 0%)","one wallet bought 14% in the same block as the launch","already round-tripped: ATH $889.4k, now 100% below"],"clean":["top 10 hold 1% (ex-curve)","14% sniped in first 30s by 6 wallets","LP burned (checked on-chain)"],"unknown":[],"title":"This dev grabbed 79% of its own coin","sub":"It peaked at $889K. Then it lost 97% in 3 minutes.","after":"it peaked at $889K. On December 22 it lost 97% in 3 minutes. The dev's 79% was there to see from the first minute.","when":"December 22, 2026"},
     {"mint":"5brMMZ46BWUyFWmkvLowTfvfUG7m6vZ9ZP1PaKkdpump","t":1797986890,"verdict":"RED","name":"Epep","symbol":"EPEP","mcap":1490.11,"holders":441.0,"real_holders":5.0,"age_s":1782780.3701930046,"red":["79% sniped in first 30s by 125 wallets","serial launcher: dev created 543 coins"],"warn":["dev sniped own launch: bought 21% in first 30s \u2014 already sold it (holds 0%)","bundle: 8 wallets bought in the same block \u2014 likely ONE actor, bought ~39% together"],"clean":["top 10 hold 5% (ex-curve)","LP burned (checked on-chain)"],"unknown":[],"title":"This dev launched 543 coins","sub":"79% was gone in the first 30 seconds.","after":"it peaked at $58K and is now 97% below that.","when":"December 22, 2026"},
@@ -322,10 +323,13 @@ var PHQ_SHARE = (function () {
     [/unlocks (in|within) .*can be sold then/i, "Nobody can sell that part before then. After that, all of it can be sold at once."],
     [/in a lock .*cancel/i, "A lock only helps when nobody can open it early."],
     // the same wallets again, and wallets that may move other holders' coins (since Dec 26)
-    [/can take the coins of/i, "These holders gave another wallet the right to move their coins, so all of it can be sold in one go. That's how $ONBOARD was emptied: from $19K to $2K in two seconds."],
+    [/^pump\.fun itself is buying/i, "For about 5 minutes after a coin graduates, pump.fun spends money on buying it. That pushes the price up, and then it stops."],
+    [/^pump\.fun just stopped buying/i, "For about 5 minutes after it graduated, pump.fun was buying this coin itself. That pushed the price up, and now it's over."],
+    [/look like fresh wallets/i, "Real traders trade many coins. When nearly all of the biggest holders have never touched another one, somebody often made these wallets just for this coin."],
+    [/can take the coins of/i, "These holders gave another wallet the right to move their coins, so all of it can be sold in one go. That's how 64% of $korvane was sold in one second: from $118,600 to $1,700."],
     [/^New dev, same wallets/i, "The dev's wallet is new, but these holders aren't. They sold another coin in one go before, and they can do it again here."],
     [/(dumped|sold) (a coin|coins) together with/i, "Back then they all sold in one go. One or two such wallets can still be chance."],
-    [/(dumped|sold) (a coin|coins) together/i, "They sold that coin in one go. Now they're among the biggest holders of this one, and they can do it again."],
+    [/(dumped|sold) (a coin|coins) together/i, "They sold that coin in one go. Now they hold this one, and they can do it again."],
     [/^shows \$.*real buyers? in 24 hours/i, "Jupiter leaves out wallets that look like bots. That leaves almost nobody to sell to, whatever the price says."],
     [/^fake crowd/i, "A big holder count should mean lots of people. This one looks like one person with many wallets, who can sell them all at once."],
     [/who bought still holds/i, "In a real crowd, a lot of people sell within minutes. When almost nobody does, it can be one person with many wallets."],
@@ -402,6 +406,10 @@ var PHQ_SHARE = (function () {
       list.forEach(function (t) { var f = el("div", "f"), m = g[0] === "unknown" ? "" : meaning(t, g[0] === "clean" ? FINE : MEANS); f.appendChild(el("b", "", tidy(t))); if (m) f.appendChild(el("span", "", m)); s.appendChild(f); });
       box.appendChild(s);
     });
+    if ((d.red || []).concat(d.warn || []).some(function (t) { return /^pump\.fun (itself is|just stopped) buying/i.test(t); })) {
+      var bo = el("p", "after"), bi = el("a", "", "What is BOOST?");
+      bi.href = "../boost/"; bo.appendChild(bi); box.appendChild(bo);
+    }
     if ((d.red || []).concat(d.warn || []).some(function (t) { return /^Mayhem coin/i.test(t); })) {
       var mh = el("p", "after"), ml = el("a", "", "What is Mayhem mode?");
       ml.href = "../mayhem/"; mh.appendChild(ml); box.appendChild(mh);
@@ -410,7 +418,7 @@ var PHQ_SHARE = (function () {
       var bh = el("p", "after"), bl = el("a", "", "How a coin shows " + (d.mcap >= 1e9 ? "billions" : "millions") + " with nobody buying");
       bl.href = "../fakes/"; bh.appendChild(bl); box.appendChild(bh);
     }
-    if ((d.red || []).concat(d.warn || []).some(function (t) { return /can take the coins of|biggest holders? (has|have) (dumped|sold) /i.test(t); })) {
+    if ((d.red || []).concat(d.warn || []).some(function (t) { return /can take the coins of|(dumped|sold) (a coin|coins) together|look like fresh wallets/i.test(t); })) {
       var ch = el("p", "after"), cl = el("a", "", "How a crew dumps a coin with hundreds of wallets");
       cl.href = "../cabal/"; ch.appendChild(cl); box.appendChild(ch);
     }

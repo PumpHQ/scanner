@@ -44,7 +44,7 @@ What Axiom's error messages mean, and what a failed trade costs: https://pumphq.
 
 Federal Crypto Reserve, USOV, USFF: how a coin fakes a billion dollars: https://pumphq.github.io/scanner/fakes/
 
-How one crew crashed three coins in 44 minutes with hundreds of wallets: https://pumphq.github.io/scanner/cabal/
+1,264 holders, 595 of them one crew. How a cabal sells 64% of a coin in one second: https://pumphq.github.io/scanner/cabal/
 
 ## Good to know
 
