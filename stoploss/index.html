@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does a stop loss work on memecoins? 1,727 coins tested</title>
+<link rel="canonical" href="https://pumphq.github.io/scanner/stoploss/">
+<meta name="description" content="A stop loss at half got $42 of $100 back on normal pump.fun coins, and $8 on coins with a known crew. Why a tighter stop doesn't help, with real charts.">
+<meta property="og:title" content="Your stop loss got $42 back. Or $8.">
+<meta property="og:description" content="We tested five stop losses on 1,727 pump.fun coins. On coins with a known crew in them it didn't matter where the stop was.">
+<meta property="og:image" content="https://pumphq.github.io/scanner/assets/og_stoploss.png">
+<meta property="og:url" content="https://pumphq.github.io/scanner/stoploss/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0718">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self'">
+<link rel="icon" href="../assets/favicon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "Does a stop loss work on memecoins?",
+   "description": "Five stop losses on 1,727 pump.fun coins. On normal coins they work. On coins with a known crew, $8 to $10 of $100 came back.",
+   "datePublished": "2026-12-26",
+   "dateModified": "2026-12-26",
+   "image": "https://pumphq.github.io/scanner/assets/og_stoploss.png",
+   "author": {
+    "@type": "Organization",
+    "name": "Pump HQ"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Pump HQ"
+   },
+   "mainEntityOfPage": "https://pumphq.github.io/scanner/stoploss/"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Does a stop loss work on memecoins?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "On coins that slide, yes. In our count of 955 pump.fun coins without a known crew, a stop at -20% got $75 of $100 back. On 772 coins with a known crew it got $9, because those fall within a second."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why didn't my stop loss work?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A stop loss only starts to sell when the price is already there. When a coin loses 90% within one second, the sale comes after the drop and gets the price at the bottom. If that's further down than your slippage allows, it may not sell at all."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What's the best stop loss for a memecoin?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "On a coin with a known crew no level saved the money: the stop at -10% got $10 of $100 back, the one at -70% $8. On the other coins a tight stop got more back, but it also sold 89 of 100 coins within the hour, and almost half of those were back above the buy price later on."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does a faster bot help?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Hardly. Sold in the very same second, $100 in a coin with a known crew would have been $9 instead of $8, with a stop at -50%."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<style>
+  :root {
+    --bg: #0b0714; --bg2: #140b24; --card: rgba(24, 15, 42, .78); --line: rgba(160, 120, 255, .18);
+    --text: #f1eefb; --muted: #b3abcb; --neon: #7cff4f; --red: #ff5d6c; --green: #2fd18b; --amber: #ffcf5a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--text); font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+         background: radial-gradient(900px 480px at 80% -8%, rgba(123, 63, 214, .38), transparent 60%),
+                     linear-gradient(180deg, var(--bg2) 0%, var(--bg) 45%, #07050d 100%); min-height: 100vh; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 18px 48px; }
+  a { color: #8fd8ff; }
+  :focus-visible { outline: 3px solid #8fd8ff; outline-offset: 2px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 0 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; color: var(--text); text-decoration: none; }
+  .brand img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 0 0 1px var(--line); }
+  .where { font-size: 12.5px; font-weight: 700; color: #0b1a05; background: var(--neon); border-radius: 999px; padding: 6px 12px; white-space: nowrap; text-decoration: none; }
+  h1 { font-size: clamp(30px, 8.4vw, 44px); line-height: 1.07; letter-spacing: -1.1px; margin: 10px 0 12px; font-weight: 800; }
+  .lead { font-size: 17px; color: #d8d1ec; margin: 0 0 16px; }
+  .big { border: 1px solid rgba(255, 93, 108, .45); background: linear-gradient(180deg, rgba(255, 93, 108, .20), rgba(255, 93, 108, .07)); border-radius: 16px; padding: 16px 18px; }
+  .big b { display: block; font-size: 44px; line-height: 1; letter-spacing: -1.5px; color: #ff8390; }
+  .big span { display: block; margin-top: 8px; font-size: 16.5px; }
+  h2.sec { font-size: 23px; line-height: 1.2; letter-spacing: -.4px; margin: 34px 0 12px; }
+  .n { border: 1px solid var(--line); background: var(--card); border-radius: 16px; padding: 16px 17px; margin: 0 0 12px; }
+  .n h3 { margin: 0 0 6px; font-size: 19px; line-height: 1.25; letter-spacing: -.2px; }
+  .n p { margin: 0 0 11px; color: #ded8ef; }
+  .n p:last-child { margin-bottom: 0; }
+  .cmp { display: grid; gap: 7px; margin: 0 0 11px; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: baseline; font-size: 15px; }
+  .row b { font-size: 17px; font-variant-numeric: tabular-nums; }
+  .row i { grid-column: 1 / -1; display: block; height: 9px; border-radius: 6px; background: rgba(255, 255, 255, .09); overflow: hidden; }
+  .row i::before { content: ""; display: block; height: 100%; width: var(--w); border-radius: 6px; background: var(--c, #8f7bd6); }
+  .cap { margin: 0 0 9px; font-size: 13.5px; font-weight: 700; color: var(--muted); }
+  .take { border-left: 3px solid var(--amber); padding-left: 12px; }
+  .cta { margin: 26px 0 0; border: 1px solid rgba(124, 255, 79, .38); background: rgba(124, 255, 79, .07); border-radius: 16px; padding: 18px; }
+  .cta h2 { margin: 0 0 6px; font-size: 21px; letter-spacing: -.3px; }
+  .cta p { margin: 0 0 13px; color: #ded8ef; }
+  .btn { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 54px; padding: 12px 18px; border-radius: 13px; font-weight: 800; font-size: 18px; line-height: 1.2; text-decoration: none; background: var(--neon); color: #0b1a05; }
+  .alt { display: block; margin-top: 12px; text-align: center; font-size: 15.5px; }
+  .how { color: var(--muted); font-size: 14.5px; }
+  .how p { margin: 0 0 10px; }
+  footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; }
+  .n ol { margin: 0; padding-left: 21px; color: #ded8ef; } .n li { margin: 0 0 9px; } .n li:last-child { margin-bottom: 0; }
+  .row i.bare { background: none; }
+  details { margin: 0 0 12px; font-size: 14px; color: #d8d1ec; } summary { cursor: pointer; padding: 6px 0; color: #8fd8ff; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } th, td { text-align: left; padding: 5px 8px 5px 0; border-bottom: 1px solid rgba(255, 255, 255, .09); font-weight: 400; } th { color: var(--muted); font-size: 12.5px; }
+  html:not(.sent) .sent-only, .sent .new-only { display: none !important; }
+  svg { display: block; width: 100%; height: auto; } svg text { fill: #b9add6; font-size: 11.5px; } svg text.v { fill: #ffb3bb; font-size: 13px; font-weight: 700; }
+  .key2 { display: flex; flex-wrap: wrap; gap: 5px 18px; margin: 12px 0 4px; font-size: 15px; } .key2 span::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 7px; border-radius: 3px; background: #7c6cf0; vertical-align: -1px; } .key2 .r::before { background: #ff5d6c; }
+  .lv { margin: 13px 0 0; } .lv > b { display: block; margin: 0 0 4px; font-size: 15px; } .lv div { display: flex; align-items: center; gap: 8px; margin: 2px 0 0; padding-right: 44px; } .lv i { display: block; flex: none; width: var(--w); height: 14px; border-radius: 0 4px 4px 0; background: #7c6cf0; } .lv .cr i { background: #ff5d6c; } .lv div span { font-weight: 700; font-size: 15px; line-height: 1; font-variant-numeric: tabular-nums; } .lv .cr span { color: #ff8390; }
+  .two { display: grid; gap: 22px; margin: 14px 0 0; } @media (min-width: 700px) { .two { grid-template-columns: 1fr 1fr; gap: 26px; } }
+  .n .ch { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0 0 6px; } .ch b { font-size: 17px; color: #f4f0ff; } .ch span { color: var(--muted); font-size: 14px; } .n .cf { margin: 7px 0 0; font-size: 15.5px; } .cf b { color: #ff8390; }
+  .n blockquote { margin: 12px 0; padding: 1px 0 1px 12px; border-left: 3px solid rgba(160, 120, 255, .5); } blockquote b { display: block; } blockquote span { display: block; margin-top: 3px; color: var(--muted); font-size: 14.5px; }
+  .n ol + .take { margin-top: 14px; }
+  td { font-size: 14px; } td:nth-child(n+2), th:nth-child(n+2) { text-align: right; padding-right: 0; padding-left: 8px; }
+  .paste { margin: 16px 0 0; } .paste label { display: block; margin: 0 2px 7px; font-weight: 700; } .paste div { display: flex; gap: 8px; }
+  .paste input[type=text] { flex: 1; min-width: 0; min-height: 50px; padding: 0 14px; border: 1px solid rgba(160, 120, 255, .45); border-radius: 13px; background: rgba(0, 0, 0, .35); color: #fff; font: 600 16px ui-monospace, Consolas, monospace; }
+  .paste button { min-height: 50px; padding: 0 18px; border: 0; border-radius: 13px; background: var(--neon); color: #0b1a05; font: 800 16.5px/1 Inter, system-ui, sans-serif; cursor: pointer; }
+  html:not(.sent) .sent-only, .sent .new-only { display: none !important; }
+  /* guides */
+  #guides h2 { text-wrap: balance; }
+  .guides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 10px; margin: 14px 0 0; }
+  .guides a { display: block; padding: 14px 16px; border: 1px solid rgba(160, 120, 255, .24); border-radius: 14px; background: rgba(255, 255, 255, .035); color: var(--text); text-decoration: none; }
+  .guides a:hover, .guides a:focus-visible { border-color: rgba(124, 255, 79, .6); }
+  .guides b { display: block; font-size: 16.5px; line-height: 1.3; }
+  .guides span { display: block; margin-top: 3px; color: var(--muted); font-size: 14.5px; line-height: 1.45; }
+  /* /guides */
+</style>
+<script src="../assets/aff.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="../"><img src="../assets/mascot.png" alt="" width="34" height="34">Pump HQ</a>
+    <a class="where" href="../check/?r=stoploss">Check a coin free</a>
+  </header>
+
+  <main>
+  <h1>Does a stop loss work on memecoins?</h1>
+  <p class="lead">On a normal coin it sells close to where you put it. But almost half of the coins that reached $20,000 had a crew in them: wallets that had dumped another coin together before. There, $8 to $10 of $100 came back, no matter where the stop was.</p>
+
+  <section class="n" style="margin-top:16px">
+    <h3>You buy for $100, the stop sells. What comes back?</h3>
+    <p class="key2"><span>Other coins</span><span class="r">Coins with a known crew</span></p>
+    <div class="lv"><b>Stop at −10%</b><div><i style="--w:86%"></i><span>$86</span></div><div class="cr"><i style="--w:10%"></i><span>$10</span></div></div><div class="lv"><b>Stop at −20%</b><div><i style="--w:75%"></i><span>$75</span></div><div class="cr"><i style="--w:9%"></i><span>$9</span></div></div><div class="lv"><b>Stop at −30%</b><div><i style="--w:63%"></i><span>$63</span></div><div class="cr"><i style="--w:9%"></i><span>$9</span></div></div><div class="lv"><b>Stop at −50%</b><div><i style="--w:42%"></i><span>$42</span></div><div class="cr"><i style="--w:8%"></i><span>$8</span></div></div><div class="lv"><b>Stop at −70%</b><div><i style="--w:26%"></i><span>$26</span></div><div class="cr"><i style="--w:8%"></i><span>$8</span></div></div><div class="lv"><b>No stop, sold after an hour</b><div><i style="--w:14%"></i><span>$14</span></div><div class="cr"><i style="--w:8%"></i><span>$8</span></div></div>
+    <p class="note" style="margin-top:16px">Middle values from 1,727 pump.fun coins, bought 3 seconds after they reached $20,000.</p>
+  </section>
+
+  <form class="paste" action="../check/" method="get">
+    <label for="c">Is a crew in your coin? Paste its address:</label>
+    <div><input id="c" name="c" type="text" inputmode="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200" placeholder="Coin address" required><input type="hidden" name="r" value="stoploss"><input type="hidden" name="go" value="1"><button type="submit">Check it</button></div>
+  </form>
+
+  <section class="n" style="margin-top:16px">
+    <h3>Some coins slide, others drop</h3>
+    <p>Two coins from Christmas Day. In each, you buy for $100 at about $20,000, with five stops from −10% to −70%.</p>
+    <div class="two">
+      <div><p class="ch"><b>$pwned</b><span>no known crew</span></p><svg viewBox="0 0 340 176" role="img" aria-label="What $100 in $pwned were worth: they slide from $100 to about $30 within five minutes. The five stops sold at $87, $80, $67, $49 and $32."><line x1="34" x2="334" y1="156.0" y2="156.0" stroke="rgba(255,255,255,.28)"/><text x="29" y="160.0" text-anchor="end">$0</text><line x1="34" x2="334" y1="94.5" y2="94.5" stroke="rgba(255,255,255,.13)"/><text x="29" y="98.5" text-anchor="end">$50</text><line x1="34" x2="334" y1="33.0" y2="33.0" stroke="rgba(255,255,255,.13)"/><text x="29" y="37.0" text-anchor="end">$100</text><text x="34.0" y="171" text-anchor="middle">buy</text><text x="88.5" y="171" text-anchor="middle">1 min</text><text x="143.1" y="171" text-anchor="middle">2 min</text><text x="197.6" y="171" text-anchor="middle">3 min</text><text x="252.2" y="171" text-anchor="middle">4 min</text><text x="306.7" y="171" text-anchor="middle">5 min</text><path d="M34.0 33.0 L34.9 31.9 L35.8 34.9 L36.7 34.7 L37.6 35.1 L38.5 35.6 L39.5 35.7 L40.4 38.4 L42.2 38.9 L44.0 36.4 L44.9 35.6 L45.8 35.6 L46.7 44.2 L47.6 44.0 L48.5 38.1 L49.5 38.1 L50.4 38.5 L52.2 39.6 L53.1 39.4 L54.0 43.5 L56.7 43.5 L58.5 45.7 L60.4 45.6 L61.3 48.8 L62.2 48.2 L63.1 47.2 L64.9 48.0 L66.7 48.5 L68.5 53.5 L69.5 52.7 L70.4 52.1 L71.3 52.3 L72.2 55.9 L73.1 56.3 L74.0 55.7 L74.9 53.2 L75.8 51.7 L78.5 51.3 L81.3 57.9 L82.2 57.9 L83.1 57.8 L84.9 61.9 L85.8 63.4 L86.7 64.2 L88.5 65.0 L89.5 64.4 L90.4 60.3 L91.3 54.5 L92.2 58.2 L93.1 50.8 L94.0 51.1 L94.9 39.5 L95.8 39.1 L96.7 38.8 L97.6 34.9 L98.5 35.0 L99.5 36.5 L100.4 36.4 L101.3 38.5 L102.2 37.0 L103.1 39.4 L104.0 39.7 L104.9 39.8 L105.8 39.5 L107.6 39.7 L108.5 45.3 L109.5 45.3 L110.4 44.7 L111.3 44.6 L113.1 50.7 L114.0 49.8 L114.9 49.4 L115.8 60.5 L116.7 57.3 L117.6 61.2 L118.5 64.7 L119.5 62.9 L120.4 62.7 L121.3 60.9 L122.2 62.5 L123.1 61.2 L124.0 61.0 L124.9 60.8 L126.7 60.5 L127.6 73.7 L128.5 78.7 L129.5 74.0 L130.4 73.8 L131.3 73.5 L132.2 73.4 L133.1 75.3 L134.0 78.3 L134.9 77.0 L135.8 70.8 L136.7 68.4 L137.6 69.7 L138.5 68.7 L139.5 68.5 L140.4 70.9 L141.3 54.8 L142.2 57.3 L143.1 59.2 L144.0 59.9 L144.9 60.2 L145.8 59.9 L146.7 58.9 L147.6 58.6 L148.5 61.6 L149.5 61.3 L150.4 62.4 L152.2 62.1 L153.1 61.8 L154.9 63.6 L155.8 62.5 L156.7 62.0 L157.6 60.8 L158.5 61.9 L159.5 64.4 L160.4 63.8 L161.3 63.7 L163.1 64.8 L164.0 65.8 L164.9 66.1 L165.8 67.0 L166.7 66.7 L167.6 66.8 L168.5 66.5 L169.5 72.8 L170.4 70.5 L171.3 70.5 L172.2 70.3 L173.1 70.7 L174.0 74.2 L174.9 74.4 L175.8 80.3 L176.7 73.4 L177.6 69.9 L178.5 69.6 L179.5 68.7 L180.4 67.6 L182.2 65.6 L183.1 65.2 L184.0 65.2 L184.9 69.3 L185.8 68.6 L186.7 67.8 L187.6 67.8 L189.5 68.4 L192.2 68.9 L193.1 69.2 L194.0 71.7 L194.9 79.7 L195.8 77.7 L196.7 78.9 L198.5 78.8 L199.5 77.4 L200.4 78.4 L202.2 77.9 L203.1 78.1 L204.0 79.0 L204.9 75.6 L205.8 72.8 L206.7 70.0 L207.6 73.9 L208.5 73.6 L209.5 73.5 L210.4 57.0 L211.3 59.4 L212.2 60.2 L213.1 60.4 L214.0 63.3 L214.9 61.7 L215.8 61.5 L216.7 62.8 L218.5 62.7 L219.5 62.0 L221.3 63.4 L224.0 63.9 L224.9 65.9 L226.7 79.7 L227.6 75.4 L228.5 75.6 L229.5 71.9 L230.4 73.3 L231.3 76.3 L232.2 83.9 L233.1 83.7 L234.9 80.1 L235.8 79.9 L236.7 84.8 L237.6 84.8 L239.5 83.5 L240.4 83.6 L242.2 87.3 L243.1 87.5 L244.0 87.7 L244.9 87.8 L245.8 86.9 L247.6 89.0 L248.5 94.7 L249.5 94.6 L250.4 95.2 L251.3 95.4 L252.2 94.3 L253.1 95.6 L254.0 96.0 L254.9 96.3 L255.8 96.2 L277.6 117.1 L278.5 114.6 L279.5 114.4 L280.4 115.1 L281.3 113.9 L282.2 113.9 L283.1 114.5 L284.0 116.2 L284.9 115.3 L285.8 115.5 L287.6 115.3 L290.4 115.2 L291.3 116.2 L292.2 116.4 L293.1 116.6 L294.0 116.7 L295.8 119.6 L296.7 119.8 L297.6 120.6 L298.5 116.8 L300.4 118.3 L302.2 106.2 L303.1 104.8 L304.0 105.7 L304.9 105.9 L306.7 103.3 L307.6 101.8 L309.5 102.7 L311.3 104.5 L312.2 104.9 L321.3 108.5 L326.7 111.0 L327.6 105.4 L328.5 104.3 L329.5 104.2 L330.4 106.2 L331.3 105.7 L334.0 105.7" fill="none" stroke="#8a7cf5" stroke-width="2.2" stroke-linejoin="round"/><circle cx="61.3" cy="49.0" r="4.4" fill="#ff5d6c" stroke="#120b20" stroke-width="2"/><text class="v" x="56.3" y="62.0" text-anchor="end">$87</text><circle cx="84.0" cy="57.6" r="4.4" fill="#ff5d6c" stroke="#120b20" stroke-width="2"/><text class="v" x="85.0" y="76.6" text-anchor="middle">$80</text><circle cx="130.4" cy="73.6" r="4.4" fill="#ff5d6c" stroke="#120b20" stroke-width="2"/><text class="v" x="131.4" y="92.6" text-anchor="middle">$67</text><circle cx="251.3" cy="95.8" r="4.4" fill="#ff5d6c" stroke="#120b20" stroke-width="2"/><text class="v" x="259.3" y="90.8" text-anchor="start">$49</text><circle cx="298.5" cy="116.7" r="4.4" fill="#ff5d6c" stroke="#120b20" stroke-width="2"/><text class="v" x="298.5" y="134.7" text-anchor="middle">$32</text></svg><p class="cf">It slid for five minutes. Every stop got to sell on the way down.</p></div>
+      <div><p class="ch"><b>$ONBOARD</b><span>one crew, 158 wallets</span></p><svg viewBox="0 0 340 176" role="img" aria-label="What $100 in $ONBOARD were worth: around $100 for 100 seconds, $16 one second later and $10 after two. All five stops sold there."><line x1="34" x2="334" y1="156.0" y2="156.0" stroke="rgba(255,255,255,.28)"/><text x="29" y="160.0" text-anchor="end">$0</text><line x1="34" x2="334" y1="94.5" y2="94.5" stroke="rgba(255,255,255,.13)"/><text x="29" y="98.5" text-anchor="end">$50</text><line x1="34" x2="334" y1="33.0" y2="33.0" stroke="rgba(255,255,255,.13)"/><text x="29" y="37.0" text-anchor="end">$100</text><text x="34.0" y="171" text-anchor="middle">buy</text><text x="88.5" y="171" text-anchor="middle">1 min</text><text x="143.1" y="171" text-anchor="middle">2 min</text><text x="197.6" y="171" text-anchor="middle">3 min</text><text x="252.2" y="171" text-anchor="middle">4 min</text><text x="306.7" y="171" text-anchor="middle">5 min</text><path d="M34.0 33.0 L34.9 27.4 L35.8 33.5 L36.7 27.8 L37.6 35.7 L38.5 36.6 L39.5 37.4 L40.4 42.0 L41.3 40.7 L42.2 40.0 L43.1 38.7 L44.0 35.8 L44.9 26.1 L45.8 29.1 L46.7 25.9 L47.6 16.8 L48.5 14.9 L49.5 19.0 L50.4 22.0 L51.3 24.9 L52.2 19.7 L53.1 18.5 L54.0 26.7 L54.9 18.4 L55.8 20.9 L56.7 31.7 L57.6 30.4 L58.5 33.7 L59.5 30.0 L60.4 24.3 L61.3 36.1 L62.2 42.7 L63.1 44.1 L64.0 41.8 L64.9 36.1 L65.8 41.4 L66.7 39.2 L67.6 37.8 L68.5 39.2 L69.5 37.9 L70.4 40.1 L71.3 40.1 L72.2 38.5 L73.1 39.9 L74.0 42.0 L74.9 35.8 L75.8 34.9 L76.7 35.7 L77.6 30.6 L78.5 26.4 L79.5 25.4 L80.4 21.8 L81.3 28.1 L82.2 27.1 L83.1 26.0 L84.0 20.0 L84.9 22.5 L85.8 18.9 L86.7 16.9 L87.6 21.4 L88.5 21.6 L89.5 17.0 L90.4 24.0 L91.3 27.5 L92.2 24.7 L93.1 17.8 L94.0 14.6 L94.9 23.1 L95.8 29.5 L96.7 35.3 L97.6 34.2 L98.5 29.8 L99.5 23.9 L100.4 19.4 L101.3 24.9 L102.2 22.4 L103.1 19.1 L104.0 25.8 L104.9 33.4 L105.8 27.3 L106.7 35.5 L107.6 30.5 L108.5 37.4 L109.5 34.9 L110.4 34.4 L111.3 33.4 L112.2 36.8 L113.1 28.5 L114.0 24.4 L114.9 33.3 L115.8 42.7 L116.7 40.4 L117.6 34.1 L118.5 33.5 L119.5 44.4 L120.4 44.0 L121.3 44.1 L122.2 39.1 L123.1 31.5 L124.0 31.5 L124.9 36.1 L125.8 136.0 L126.7 144.0 L127.6 144.1 L128.5 144.2 L129.5 144.3 L130.4 144.5 L131.3 145.0 L132.2 145.0 L134.0 145.1 L134.9 145.1 L135.8 145.1 L138.5 145.2 L139.5 145.2 L141.3 145.3 L145.8 145.5 L147.6 145.5 L151.3 145.6 L153.1 145.7 L164.0 145.7 L165.8 145.7 L166.7 145.7 L186.7 145.7 L221.3 145.8 L318.5 145.8 L319.5 145.8 L325.8 145.8 L334.0 145.8" fill="none" stroke="#8a7cf5" stroke-width="2.2" stroke-linejoin="round"/><circle cx="128.5" cy="143.7" r="4.4" fill="#ff5d6c" stroke="#120b20" stroke-width="2"/><text class="v" x="137.5" y="139.7" text-anchor="start">all five stops: $10</text></svg><p class="cf"><b>One second before, it was still at $98.</b> Then the crew sold, and all five stops went off at the bottom.</p></div>
+    </div>
+  </section>
+
+  <section class="n">
+    <h3>A tighter stop doesn't help</h3>
+    <p>When a crew sells, the price doesn't pass −10%, then −20%, then −30%. It skips them all at once. One second before, the middle coin was still up 27%.</p>
+    <p>A faster bot doesn't help either. Sold in the very same second, it would've been $9 instead of $8.</p>
+    <p>And on the other coins a tight stop costs you, too: at −10% it sold 89 of 100 coins within the hour, and almost half of those were back above the buy price later in the same hour.</p>
+  </section>
+
+  <section class="n">
+    <h3>It may not sell at all</h3>
+    <p>A stop loss is an order that only starts when the price is already there. Jupiter, where many Solana trades are made, says so in its own help pages:</p>
+    <blockquote><b>"If the price drops past your Stop Loss trigger by more than your set slippage tolerance, the order will not execute."</b><span><a href="https://docs.jup.ag/user-docs/trade/spot/risks-and-limitations" target="_blank" rel="noopener">Jupiter: Risks and limitations</a></span></blockquote>
+    <p>So on a coin that drops 90% in a second, you can be left with the coin. Our numbers don't have that in them: they assume that every stop sells. Yours can be worse.</p>
+  </section>
+
+  <section class="n">
+    <h3>What does help</h3>
+    <ol>
+      <li><b>Look who holds it before you buy.</b> After the drop it's too late. Our check turns RED when enough of the holders have dumped a coin together before.</li>
+      <li><b>With a known crew in it, no stop will save you.</b> Nobody can say when they'll sell. <a href="../cabal/">One coin went up 28x first</a>, then it was gone in one second.</li>
+      <li><b>No warning doesn't mean it's safe.</b> On the other coins, 24 of 100 stops at −50% still got less than $20 back.</li>
+    </ol>
+    <p class="take"><b>Only put in what you can lose completely.</b></p>
+  </section>
+
+  <div class="cta">
+    <h2>Got a coin you're not sure about?</h2>
+    <p>Paste its address and see in about 3 seconds whether its holders have dumped a coin together before, what the dev did, and more. Free, on your phone, no wallet.</p>
+    <a class="btn" href="../check/?r=stoploss">Check a coin</a>
+    <a class="alt new-only" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej?utm_source=stoploss" target="_blank" rel="noopener">On a computer? The Scanner, a Chrome extension, checks the coin you open, right on Axiom. First hour free, no card.</a>
+    <a class="alt sent-only" href="https://whop.com/t-1fcf/pump-hq-scanner?utm_source=stoploss">On a computer? The Scanner checks the coin you open, right on Axiom.</a>
+  </div>
+
+  <h2 class="sec">Questions</h2>
+  <details><summary>Does a stop loss work on memecoins?</summary><p>On coins that slide, yes. In our count of 955 pump.fun coins without a known crew, a stop at −20% got $75 of $100 back. On 772 coins with a known crew it got $9, because those fall within a second.</p></details>
+  <details><summary>Why didn't my stop loss work?</summary><p>A stop loss only starts to sell when the price is already there. When a coin loses 90% within one second, the sale comes after the drop and gets the price at the bottom. If that's further down than your slippage allows, it may not sell at all.</p></details>
+  <details><summary>What's the best stop loss for a memecoin?</summary><p>On a coin with a known crew no level saved the money: the stop at −10% got $10 of $100 back, the one at −70% $8. On the other coins a tight stop got more back, but it also sold 89 of 100 coins within the hour, and almost half of those were back above the buy price later on.</p></details>
+  <details><summary>Does a faster bot help?</summary><p>Hardly. Sold in the very same second, $100 in a coin with a known crew would have been $9 instead of $8, with a stop at −50%.</p></details>
+
+  <h2 class="sec">How we counted</h2>
+  <div class="how">
+    <p>We record the trades on pump.fun as they happen. For this we took every coin from November 26 to December 4, 2026 that we'd recorded without a gap, that reached $20,000 in its first hour and had 15 holders or more by then: 1,727 coins.</p>
+    <p>We calculated a purchase for $100, 3 seconds after the coin reached $20,000. The stop goes off when the price is at its level or lower at the end of a second, and sells 3 seconds later. The numbers are middle values of the coins where it went off within the hour. "No stop" is the middle of all coins, an hour after the purchase. Fees, slippage and failed orders aren't in there. We didn't test Axiom's own stop loss or any bot.</p>
+    <p>A coin has a known crew in it when 3 or more of its 20 biggest holders had sold another coin together before, in one transaction, or when 11 or more had sold the same other coin in the same few seconds within the last 24 hours. That was the case for 772 of the 1,727 coins. (On our <a href="../cabal/">cabal page</a> it's 1,730 coins. For three of them our recording stopped before the hour was over.)</p>
+    <details><summary>The same at $10,000 and $50,000</summary><table><tr><th>Stop</th><th>$10K, others</th><th>$10K, crew</th><th>$50K, others</th><th>$50K, crew</th></tr><tr><td>−10%</td><td>$86</td><td>$18</td><td>$86</td><td>$74</td></tr><tr><td>−20%</td><td>$73</td><td>$18</td><td>$74</td><td>$63</td></tr><tr><td>−30%</td><td>$62</td><td>$17</td><td>$62</td><td>$4</td></tr><tr><td>−50%</td><td>$43</td><td>$17</td><td>$38</td><td>$3</td></tr><tr><td>−70%</td><td>$28</td><td>$17</td><td>$20</td><td>$3</td></tr></table><p>At $50,000 a very tight stop still saved something on coins with a crew, because many of them slipped a little before they dropped. At −30% that was over.</p></details>
+    <p>The two charts are from our recording of December 26, 2026 (UTC; in the US it was still Christmas Day): <a href="../check/?c=84duBgHsmxa46PcPuqR5jHRiMyVe2Y757ZSfExcXpump&amp;r=stoploss">$pwned</a> and <a href="../check/?c=Ft7TMEzK6cRdn9r8q62512di974CMcNf84dzedTipump&amp;r=stoploss">$ONBOARD</a>.</p>
+  </div>
+  </main>
+
+  <!-- guides -->
+  <h2 class="sec">More free guides</h2>
+  <nav class="guides" aria-label="More free guides">
+      <a href="../cabal/"><b>Cabal coins: one crew, hundreds of wallets</b><span>1,264 holders. 595 of them were one crew.</span></a>
+      <a href="../fakes/"><b>Fake billion-dollar coins</b><span>One showed $1.88 billion. Four seconds later: under $2,000.</span></a>
+      <a href="../mayhem/"><b>Mayhem mode</b><span>$93,800 on the chart, under $1 in the coin.</span></a>
+      <a href="../boost/"><b>BOOST, the rocket on Axiom</b><span>pump.fun buys the coin for five minutes. In the next five, 1 in 3 lost half.</span></a>
+  </nav>
+  <!-- /guides -->
+
+  <footer>Not made by or connected to pump.fun, Axiom, Jupiter or any of these coins. This page explains risks, it isn't financial advice.<br>
+    <a href="../#guides">All free guides</a> · <a href="../privacy.html">Privacy</a> · © 2026 Pump HQ</footer>
+</div>
+</body>
+</html>
