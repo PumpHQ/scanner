@@ -44,6 +44,8 @@ What Axiom's error messages mean, and what a failed trade costs: https://pumphq.
 
 Federal Crypto Reserve, USOV, USFF: how a coin fakes a billion dollars: https://pumphq.github.io/scanner/fakes/
 
+How one crew crashed three coins in 44 minutes with hundreds of wallets: https://pumphq.github.io/scanner/cabal/
+
 ## Good to know
 
 Read-only: it never touches your wallet, never signs anything and never trades. A clean check isn't a promise. Not made by or

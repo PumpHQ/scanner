@@ -244,6 +244,12 @@
     // tokens in a lock (since Dec 25)
     [/unlocks (in|within) .*can be sold then/i, "Nobody can sell that part before then. After that, all of it can be sold at once."],
     [/in a lock .*cancel/i, "A lock only helps when nobody can open it early."],
+    // the same wallets again, and wallets that may move other holders' coins (since Dec 26)
+    [/can take the coins of/i, "These holders gave another wallet the right to move their coins, so all of it can be sold in one go. That's how $ONBOARD was emptied: from $19K to $2K in two seconds."],
+    [/^New dev, same wallets/i, "The dev's wallet is new, but these holders aren't. They sold another coin in one go before, and they can do it again here."],
+    [/(dumped|sold) (a coin|coins) together with/i, "Back then they all sold in one go. One or two such wallets can still be chance."],
+    [/(dumped|sold) (a coin|coins) together/i, "They sold that coin in one go. Now they're among the biggest holders of this one, and they can do it again."],
+    [/^shows \$.*real buyers? in 24 hours/i, "Jupiter leaves out wallets that look like bots. That leaves almost nobody to sell to, whatever the price says."],
     [/^fake crowd/i, "A big holder count should mean lots of people. This one looks like one person with many wallets, who can sell them all at once."],
     [/who bought still holds/i, "In a real crowd, a lot of people sell within minutes. When almost nobody does, it can be one person with many wallets."],
     [/real buyers? in 24 hours/i, "Jupiter counts the buyers that don't look like bots. Here there are almost none."],
@@ -323,9 +329,13 @@
       var mh = el("p", "after"), ml = el("a", "", "What is Mayhem mode?");
       ml.href = "../mayhem/"; mh.appendChild(ml); box.appendChild(mh);
     }
-    if (d.mcap >= 1e6 && (d.red || []).some(function (t) { return /^the dev bought [\d.]+% of this coin at launch|^dev sniped own launch: bought /i.test(t); })) {
+    if (d.mcap >= 1e6 && ((d.red || []).some(function (t) { return /^the dev bought [\d.]+% of this coin at launch|^dev sniped own launch: bought /i.test(t); }) || (d.red || []).concat(d.warn || []).some(function (t) { return /^shows \$.*real buyers? in 24 hours/i.test(t); }))) {
       var bh = el("p", "after"), bl = el("a", "", "How a coin shows " + (d.mcap >= 1e9 ? "billions" : "millions") + " with nobody buying");
       bl.href = "../fakes/"; bh.appendChild(bl); box.appendChild(bh);
+    }
+    if ((d.red || []).concat(d.warn || []).some(function (t) { return /can take the coins of|biggest holders? (has|have) (dumped|sold) /i.test(t); })) {
+      var ch = el("p", "after"), cl = el("a", "", "How a crew dumps a coin with hundreds of wallets");
+      cl.href = "../cabal/"; ch.appendChild(cl); box.appendChild(ch);
     }
     if (d.age_s > 2592000 && d.mcap > 1e6) box.appendChild(el("p", "after old", "This coin is " + span(d.age_s) + " old. The launch checks (snipers, bundles, the dev's other coins) tell you how it started, not how it's doing now."));
     if (d.after) { var a = el("p", "after"); a.appendChild(el("b", "", "What happened: ")); a.appendChild(document.createTextNode(d.after)); box.appendChild(a); }
