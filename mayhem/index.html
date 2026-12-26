@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://pumphq.github.io/scanner/mayhem/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d0718">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="../assets/favicon.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"What is Mayhem mode on pump.fun? $93.8K on the chart, under $1 in the coin","description":"What pump.fun's Mayhem mode does, why the price can be far above the money in a coin, and how to spot it.","datePublished":"2026-12-25","author":{"@type":"Organization","name":"Pump HQ"},"publisher":{"@type":"Organization","name":"Pump HQ"},"mainEntityOfPage":"https://pumphq.github.io/scanner/mayhem/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Mayhem mode on pump.fun?","acceptedAnswer":{"@type":"Answer","text":"A setting that whoever launches a coin can switch on. pump.fun's own bot then gets an extra billion tokens and buys and sells the coin at random for its first 24 hours."}},{"@type":"Question","name":"Why does a Mayhem coin show a high market cap when there's no money in it?","acceptedAnswer":{"@type":"Answer","text":"The bot's buys move the price about 70 times as far as anybody else's for the same money (41 coins, December 2026). $DGTC was shown at $93.8K with 0.00 SOL in it. Of 1,176 Mayhem coins shown at $5K or more, 96 of 100 had less than $1 of real money in them."}},{"@type":"Question","name":"What does \"Mayhem coin has insufficient liquidity to sell into\" mean on Axiom?","acceptedAnswer":{"@type":"Answer","text":"Your tokens should bring more than there is in the coin, so the sale fails. Sell a smaller part, or wait until pump.fun's bot or somebody else buys and brings money in. A failed try mostly costs less than a cent."}},{"@type":"Question","name":"Which wallet is BwWK17cbHxwWBKZkUYvzxLcNQ1YVyaFezduWbtm2de6s?","acceptedAnswer":{"@type":"Answer","text":"It's pump.fun's own Mayhem bot. It gets a billion extra tokens of every Mayhem coin, so holder lists can show it as one wallet with about 50%. After 24 hours it burns what it didn't sell."}},{"@type":"Question","name":"Is a Mayhem coin a scam?","acceptedAnswer":{"@type":"Answer","text":"Not by itself. More than half of all new pump.fun coins have it switched on. But the price tells you even less than usual, so look at how much real money is in the coin before you buy."}},{"@type":"Question","name":"What happens after 24 hours?","acceptedAnswer":{"@type":"Answer","text":"The bot stops for good and burns the tokens it still has. From then on only real money moves the price."}}]}]}
@@ -72,7 +72,9 @@
   .guides b { display: block; font-size: 16.5px; line-height: 1.3; }
   .guides span { display: block; margin-top: 3px; color: var(--muted); font-size: 14.5px; line-height: 1.45; }
   /* /guides */
+  html:not(.sent) .sent-only, .sent .new-only { display: none !important; }
 </style>
+<script src="../assets/aff.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -121,7 +123,7 @@
     <ol>
       <li><b>On pump.fun:</b> open the coin and look under the chart. Is there a box called "Mayhem Mode"? Then read the number at "Liquidity". That's the real money.</li>
       <li><b>On your phone:</b> <a href="../check/?r=mayhem">paste the coin into our free check</a>. It tells you if it's a Mayhem coin and how much is in it.</li>
-      <li><b>On Axiom:</b> is there a clock next to the coin's age that counts down from 24:00:00? Then it's a Mayhem coin. The clock doesn't tell you how much money is in it. Our <a href="https://whop.com/t-1fcf/pump-hq-scanner?utm_source=mayhem">Scanner</a> adds that to the list once a coin is a few minutes old, before you click it.</li>
+      <li><b>On Axiom:</b> is there a clock next to the coin's age that counts down from 24:00:00? Then it's a Mayhem coin. The clock doesn't tell you how much money is in it. Our <a class="new-only" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej?utm_source=mayhem" target="_blank" rel="noopener">Scanner</a><a class="sent-only" href="https://whop.com/t-1fcf/pump-hq-scanner?utm_source=mayhem">Scanner</a> adds that to the list once a coin is a few minutes old, before you click it.</li>
     </ol>
   </section>
 
@@ -159,7 +161,8 @@
     <h2>Is there real money in your coin?</h2>
     <p>Paste a pump.fun coin and see what's in it, who made it and who holds it, in about 3 seconds. Free, on your phone, no wallet.</p>
     <a class="btn" href="../check/?r=mayhem">Check a coin</a>
-    <a class="alt" href="https://whop.com/t-1fcf/pump-hq-scanner?utm_source=mayhem">On a computer? The Scanner checks coins right on Axiom.</a>
+    <a class="alt new-only" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej?utm_source=mayhem" target="_blank" rel="noopener">On a computer? The Scanner, a Chrome extension, shows the dev's record right on Axiom. First hour free, no card.</a>
+    <a class="alt sent-only" href="https://whop.com/t-1fcf/pump-hq-scanner?utm_source=mayhem">On a computer? The Scanner checks coins right on Axiom.</a>
   </div>
 
   <p style="margin:22px 2px 0">Next: <a href="../numbers/">which numbers on a memecoin are really bad</a>. We counted 777 coins.</p>

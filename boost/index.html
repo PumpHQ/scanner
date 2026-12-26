@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://pumphq.github.io/scanner/boost/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d0718">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="../assets/favicon.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"What is BOOST on pump.fun? The rocket on Axiom, and what happens when it ends","description":"pump.fun itself buys every coin that graduates for about five and a half minutes. What the rocket on Axiom means, and what 1,582 coins did after it stopped.","datePublished":"2026-12-25","author":{"@type":"Organization","name":"Pump HQ"},"publisher":{"@type":"Organization","name":"Pump HQ"},"mainEntityOfPage":"https://pumphq.github.io/scanner/boost/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is BOOST on pump.fun?","acceptedAnswer":{"@type":"Answer","text":"When a coin graduates, pump.fun itself buys it for about five and a half minutes: around 29 small purchases, one every 11 seconds. The tokens it buys are burned. Every normal pump.fun coin that graduated since July 21, 2026 has it."}},{"@type":"Question","name":"What does the rocket on Axiom mean (\"Boosts Enabled\")?","acceptedAnswer":{"@type":"Answer","text":"The coin has just graduated and pump.fun is buying it. The rocket counts down from 5:00. pump.fun's last purchase comes 15 to 35 seconds after the countdown hits 0:00."}},{"@type":"Question","name":"What happens when BOOST ends?","acceptedAnswer":{"@type":"Answer","text":"In our count of 1,582 coins, 1 in 3 lost half or more within 5 minutes after pump.fun's last purchase. The first minute after it was the riskiest: 12 of 100 coins lost half in it, against 4 of 100 in each of the three minutes before."}},{"@type":"Question","name":"Who pays for BOOST?","acceptedAnswer":{"@type":"Answer","text":"The people who bought the coin at its launch. When a coin graduates, there are 85 SOL in it. 17.6 of them are set aside and used for these purchases."}},{"@type":"Question","name":"Can the dev switch BOOST off?","acceptedAnswer":{"@type":"Answer","text":"No. Every normal pump.fun coin gets it when it graduates. Coins in Mayhem mode don't have it."}},{"@type":"Question","name":"Which wallet buys a coin every 11 seconds after it graduated?","acceptedAnswer":{"@type":"Answer","text":"That's pump.fun's BOOST. Every coin has its own address for it, so it can look like one more wallet that keeps buying."}}]}]}
@@ -81,7 +81,9 @@
   .guides b { display: block; font-size: 16.5px; line-height: 1.3; }
   .guides span { display: block; margin-top: 3px; color: var(--muted); font-size: 14.5px; line-height: 1.45; }
   /* /guides */
+  html:not(.sent) .sent-only, .sent .new-only { display: none !important; }
 </style>
+<script src="../assets/aff.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -146,7 +148,8 @@
     <h2>Who can sell your coin?</h2>
     <p>Paste a pump.fun coin and see what the dev did, who holds it and how much, in about 3 seconds. Free, on your phone, no wallet.</p>
     <a class="btn" href="../check/?r=boost">Check a coin</a>
-    <a class="alt" href="https://whop.com/t-1fcf/pump-hq-scanner?utm_source=boost">On a computer? The Scanner checks coins right on Axiom.</a>
+    <a class="alt new-only" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej?utm_source=boost" target="_blank" rel="noopener">On a computer? The Scanner, a Chrome extension, shows the dev's record right on Axiom. First hour free, no card.</a>
+    <a class="alt sent-only" href="https://whop.com/t-1fcf/pump-hq-scanner?utm_source=boost">On a computer? The Scanner checks coins right on Axiom.</a>
   </div>
 
   <p style="margin:22px 2px 0">Next: <a href="../rugtest/">could you sell in time?</a> Three real crashes at real speed.</p>
