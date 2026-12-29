@@ -21,10 +21,10 @@
 <body>
 <main>
   <h1>Pump HQ Scanner privacy policy</h1>
-  <p class="muted">Last updated: December 25, 2026</p>
+  <p class="muted">Last updated: December 29, 2026</p>
   <p>Pump HQ Scanner is a browser extension that adds labels, a coin panel and launch alerts to
      axiom.trade, pump.fun and Terminal (terminal.pump.fun, trade.padre.gg). This policy explains what it stores and what it sends.
-     Some things only happen from version 2.3.0, 2.3.1 or 2.3.2 on. Those say so.</p>
+     Some things only happen from version 2.3.0, 2.3.1, 2.3.2 or 2.3.3 on. Those say so.</p>
 
   <div class="card">
     <h2>Before you agree (from version 2.3.0)</h2>
@@ -41,7 +41,8 @@
        how many coins it checked for you. From version 2.3.1 it keeps a message to us you haven't sent yet, and which news about the
        Scanner you've seen. It also remembers the first five days you used it on (from version 2.3.1), so only people who
        know it are asked for a rating. For live warnings (from version 2.3.2) it remembers the last coins you had open until you close the
-       browser. None of it is uploaded, except your Scanner key, the pass of the free hour, the
+       browser. When Axiom shows an error message, like "slippage too low", the extension recognizes it to explain it (from version 2.3.3), and
+       remembers which ones it has explained. None of it is uploaded, except your Scanner key, the pass of the free hour, the
        addresses of coins and the wallets of devs you track, as described below.</p>
 
     <h2>What the extension sends</h2>
@@ -70,7 +71,9 @@
           limit per internet connection.</li>
       <li><b>If you click "Start my free day" or "Get Pro" in the extension (from version 2.3.0),</b> it sends our server the
           random number and the plan you picked. Our server makes a checkout link at Whop with a random code on it. While you're
-          there, the extension asks our server whether it's done, and our server asks Whop, so the Scanner can turn itself on.
+          there, and now and then for up to a day after, the extension asks our server whether it's done, and our server asks Whop, so the Scanner can
+          turn itself on. If a purchase came in without that code, the extension only hears that there was one, never whose it was, so it can ask
+          you for your key.
           Whop takes the payment: we never see your card. Our server forgets the checkout after a day. It counts, as totals per
           day, whether a free hour was running, over or never started when a checkout was opened. Those totals don't say who.</li>
       <li><b>If you add a Scanner key,</b> our server checks it with Whop, where you bought it. It counts trap checks per key per
@@ -102,7 +105,7 @@
       <li><b>"What was missing?" (from version 2.3.1):</b> if you tap one of the four answers, only that answer is sent, and only
           counted.</li>
       <li><b>News about the Scanner (from version 2.3.1):</b> with a key or in your free hour, the extension asks our server about once a
-          day whether there's news. Nothing about you is sent with it.</li>
+          day whether there's news, and from version 2.3.3 also when you open its window (once an hour at most). Nothing about you is sent with it.</li>
       <li><b>What it costs (from version 2.3.0):</b> where the extension names a price, it asks our server for today's price. Nothing
           about you is sent with it.</li>
       <li><b>When you remove the Scanner (from version 2.3.1),</b> your browser opens a page on this site that asks what was missing.
@@ -149,6 +152,8 @@
     <p>If you came here through a partner's link (an address with <b>?a=</b> and a name in it), your browser remembers that name for
        60 days and puts it on the links to Whop, so the partner gets paid if you buy there. The name isn't sent to our server.
        The site is hosted by GitHub, and some pages load their fonts from Google. Both see your IP address, like every website does.</p>
+    <p>After you bought on Whop, our <a href="welcome/">welcome page</a> asks the Scanner in your browser whether it's there and on (from version 2.3.3), so
+       one click can open its window for your key. The answer stays in your browser.</p>
 
     <h2>The free coin check on this site</h2>
     <p>When you check a coin on <a href="check/">pumphq.github.io/scanner/check</a>, or open a link to a coin that somebody shared from
