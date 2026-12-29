@@ -26,6 +26,10 @@
   .addr { display: block; font: 700 17px/1.4 ui-monospace, Consolas, monospace; color: #fff; word-break: break-all; margin: 0 0 12px; }
   html:not(.is-phone) .phone-only, .is-phone .pc-only { display: none; }
   html:not(.on) .on-only, .on .off-only, html:not(.no) .no-only, .no .on-ok { display: none !important; }
+  html:not(.paid) .paid-only, .paid .off-only, html:not(.here) .here-only, .here .nothere, html:not(.had) .had-only, html:not(.runs) .runs-only, .runs .notyet { display: none !important; }
+  .two { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; }
+  .step.one { padding-left: 18px; }
+  .step.one::before { display: none; }
   .shot { display: block; width: 100%; max-width: 520px; height: auto; border-radius: 12px; border: 1px solid var(--line); margin: 2px 0 12px; }
   .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 11px 18px; border-radius: 12px;
          font-family: inherit; font-weight: 800; font-size: 16px; line-height: 1.2; text-decoration: none; border: 0; cursor: pointer; background: var(--neon); color: #0b1a05; }
@@ -51,11 +55,14 @@
 </style>
 <script>
   if (/iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent)) document.documentElement.classList.add("is-phone");
-  // ?on=1: they come from the checkout that the Scanner opened. Whop adds how it went (checkout_status=... on Dec 25; its docs say status=...).
-  if (/[?&]on=1(&|$)/.test(location.search)) {
-    document.documentElement.classList.add("on");
-    if (/[?&](?:checkout_)?status=(failed|failure|error|declined|expired|cancell?ed)(&|$)/.test(location.search)) document.documentElement.classList.add("no");
-  }
+  // Whop sends every buyer here and adds receipt_id, payment_id and how it went (checkout_status=... on Dec 25; its docs say status=...).
+  //   ?on=1 = they come from the checkout that the Scanner opened: it turns itself on.   Without it (class "paid") they bought on another Whop page: the Scanner needs their key once
+  (function (q, c) {
+    var on = /[?&]on=1(&|$)/.test(q);
+    if (!on && !/[?&](receipt_id|payment_id|(checkout_)?status)=/.test(q)) return;
+    c.add(on ? "on" : "paid");
+    if (/[?&](?:checkout_)?status=(failed|failure|error|declined|expired|cancell?ed)(&|$)/.test(q)) c.add("no");
+  })(location.search, document.documentElement.classList);
 </script>
 </head>
 <body>
@@ -63,12 +70,49 @@
   <header><img src="../assets/mascot.png" alt="">Pump HQ Scanner</header>
   <div class="on-only">
     <h1 class="on-ok">Done! Go back to <span class="pc-only">your Axiom tab</span><span class="phone-only">Axiom on your computer</span>.</h1>
-    <p class="lead on-ok">The Scanner turns on by itself in a few seconds. There's no key to copy.</p>
+    <p class="lead on-ok notyet">The Scanner turns on by itself in a few seconds. There's no key to copy.</p>
+    <p class="lead on-ok runs-only">The Scanner is on. There was no key to copy.</p>
     <h1 class="no-only">The checkout wasn't finished.</h1>
     <p class="lead no-only">Whop says the payment didn't go through, so nothing was started. Go back to <span class="pc-only">your Axiom tab</span><span class="phone-only">Axiom on your computer</span> and click <b>Open Whop again</b> in the Scanner.</p>
-    <div class="phone on-ok" style="border-color:var(--line);background:var(--card)">
-      <p><b style="color:#fff">Not on after a minute?</b> Copy your key from Whop: Pump HQ Scanner, then Software, and paste it in the Scanner.</p>
-      <a class="btn alt" href="https://whop.com/t-1fcf/exp_ANriOuTFNEp5Ua/app/" target="_blank" rel="noopener">Open my key on Whop</a>
+    <div class="phone on-ok notyet" style="border-color:var(--line);background:var(--card)">
+      <p><b style="color:#fff">Not on after a minute?</b> Copy your key from Whop: Pump HQ, then Software, and paste it in the Scanner.</p>
+      <div class="two" style="margin:0"><a class="btn alt" href="https://whop.com/t-1fcf/exp_ANriOuTFNEp5Ua/app/" target="_blank" rel="noopener">Open my key on Whop</a>
+        <button class="btn alt here-only paste" type="button">Paste it in the Scanner</button></div>
+    </div>
+  </div>
+
+  <div class="paid-only">
+    <div class="no-only">
+      <h1>The checkout wasn't finished.</h1>
+      <p class="lead">Whop says the payment didn't go through, so nothing was started.</p>
+      <a class="btn" href="https://whop.com/t-1fcf/pump-hq-scanner">Back to Whop</a>
+    </div>
+    <div class="on-ok runs-only">
+      <h1>Done! The Scanner is on.</h1>
+      <p class="lead">Open Pulse, and new coins get their colors a few seconds after they show up. It was open already? Refresh that tab once.</p>
+      <a class="btn" href="https://axiom.trade/pulse" target="_blank" rel="noopener">Open Axiom Pulse</a>
+    </div>
+    <div class="on-ok notyet">
+      <h1>You're in. Now give the Scanner your key.</h1>
+      <p class="lead">Once, then it stays on.</p>
+      <div class="phone phone-only">
+        <h2>Now switch to your computer</h2>
+        <p>The Scanner runs in Chrome, Brave or Edge on a computer. Open this address on it:</p>
+        <span class="addr">pumphq.github.io/scanner/welcome</span>
+        <button class="btn send" type="button">Send it to my computer</button>
+      </div>
+      <div class="step one pc-only">
+        <h2>Copy your key, then paste it in the Scanner</h2>
+        <p>It's on Whop, under Pump HQ, then <b>Software</b>. It starts with <code>P-</code>.</p>
+        <p class="had-only">Your Scanner still has your old key. A new plan has a new one.</p>
+        <div class="two"><a class="btn" href="https://whop.com/t-1fcf/exp_ANriOuTFNEp5Ua/app/" target="_blank" rel="noopener"><span class="here-only">1.&nbsp;</span>Copy my key on Whop</a>
+          <button class="btn here-only paste" type="button">2.&nbsp;Paste it in the Scanner</button></div>
+        <p class="here-only" id="opened" hidden>The Scanner's window is open at the top right of your browser. Paste the key in the green box, then press <b>Activate</b>.</p>
+        <p class="nothere"><b>Then:</b> click the puzzle piece at the top right of your browser, then <b>Pump HQ Scanner</b>. Paste the key there and press <b>Activate</b>.</p>
+        <p class="nothere"><b>No Scanner in this browser yet?</b> <a href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej" target="_blank" rel="noopener">Add it to Chrome</a>.
+          Its own page opens: click <b>Already paid on Whop? Paste your key</b> there.</p>
+        <small>Whop shows a price instead of a key? You're signed in with a different email. If you paid with Apple Pay or Google Pay, sign in with the email on your receipt.</small>
+      </div>
     </div>
   </div>
   <div class="off-only">
@@ -79,12 +123,12 @@
     <h2>Now switch to your computer</h2>
     <p>The Scanner runs in Chrome, Brave or Edge on a computer, so the steps below happen there. Open this address on it:</p>
     <span class="addr">pumphq.github.io/scanner/welcome</span>
-    <button class="btn" id="send" type="button">Send it to my computer</button>
+    <button class="btn send" type="button">Send it to my computer</button>
   </div>
 
   <div class="step" data-n="1">
     <h2>Copy your key</h2>
-    <p>It's on Whop, under Pump HQ Scanner, then <b>Software</b>. It starts with <code>P-</code>.</p>
+    <p>It's on Whop, under Pump HQ, then <b>Software</b>. It starts with <code>P-</code>.</p>
     <a class="btn" href="https://whop.com/t-1fcf/exp_ANriOuTFNEp5Ua/app/" target="_blank" rel="noopener">Open my key on Whop</a>
     <small>Whop shows a price instead of a key? You're signed in with a different email. If you paid with Apple Pay or Google Pay, sign in with the email on
       your receipt.<br>No key yet? You don't need one to try it: go to step 2, your first hour is free, no card.</small>
@@ -125,7 +169,7 @@
   <h2 class="sec">Something's not right?</h2>
   <details><summary>No colors on Pulse</summary><p>Refresh the Pulse tab. Then click the Scanner's icon: it says whether it's on and whether it can see the coin rows. One key works on one
     computer at a time; after switching computers it can take up to 2 hours.</p></details>
-  <details><summary>"That key isn't valid"</summary><p>Copy it again from Whop, under Pump HQ Scanner, then Software. It starts with P-.</p></details>
+  <details><summary>"That key isn't valid"</summary><p>Copy it again from Whop, under Pump HQ, then Software. It starts with P-.</p></details>
   <details><summary>"Your payment didn't go through"</summary><p>Your bank turned the charge down. Fix the card on <a href="https://whop.com/@me/settings/memberships">Whop's membership
     page</a>, then press Activate again. Whop also retries by itself for about 5 days, and then the membership ends.</p></details>
   <details><summary>I want to cancel</summary><p>On Whop: your profile, then <a href="https://whop.com/@me/settings/orders/">Orders</a>, pick Pump HQ Scanner, then Cancel membership. You keep it until the time you
@@ -136,16 +180,44 @@
   <footer>Read-only: it never asks for your wallet, your seed phrase or a signature. Nothing here is financial advice. <a href="../ideas/">Got an idea? Tell us</a> · <a href="../privacy.html">Privacy</a> · © 2026 Pump HQ</footer>
 </div>
 <script>
-  var b = document.getElementById("send"), url = "https://pumphq.github.io/scanner/welcome/";
+  var all = document.querySelectorAll(".send"), url = "https://pumphq.github.io/scanner/welcome/", b = all[0];
   function said(t) { b.textContent = t; setTimeout(function () { b.textContent = "Send it to my computer"; }, 4000); }
   function copy() {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url).then(function () { said("Link copied. Paste it to yourself."); }, function () { said("Type the address above on your computer"); });
     } else { said("Type the address above on your computer"); }
   }
-  b.addEventListener("click", function () {
-    if (!navigator.share) { copy(); return; }
-    navigator.share({ title: "Pump HQ Scanner setup", text: "Open this on my computer:", url: url }).catch(function (e) { if (!e || e.name !== "AbortError") copy(); });
+  all.forEach(function (x) {
+    x.addEventListener("click", function () {
+      b = x;
+      if (!navigator.share) { copy(); return; }
+      navigator.share({ title: "Pump HQ Scanner setup", text: "Open this on my computer:", url: url }).catch(function (e) { if (!e || e.name !== "AbortError") copy(); });
+    });
+  });
+
+  // Is the Scanner in this browser (from version 2.3.3 on it answers this page, and only this one)? Then one click opens its window where the key goes. It gets nothing else from here,
+  // and we don't send its answer anywhere. No answer: another browser, an older version or no Scanner, and the page says the way by hand.
+  var ID = "olaljdjbkmfakgmmfbkncmfeclodajej", cl = document.documentElement.classList, tries = 0, first = null;
+  function ask(t, then) {
+    try { chrome.runtime.sendMessage(ID, { t: t }, function (r) { then(chrome.runtime.lastError ? null : r); }); } catch (e) { then(null); }
+  }
+  function here() {
+    ask("here", function (r) {
+      var on = !!(r && r.ok && r.on);
+      if (r && r.ok) first = first || r;
+      var done = on && (r.fresh || !first.on || first.n !== r.n);              // a key went in: just now, or while this page was open
+      cl.toggle("here", !!(r && r.ok));
+      cl.toggle("runs", done);
+      cl.toggle("had", on && !done);
+    });
+  }
+  if (cl.contains("on") || cl.contains("paid")) {
+    here();
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) here(); });
+    setInterval(function () { if (!document.hidden && !cl.contains("runs") && tries++ < 300) here(); }, 2000);         // the key went in: the page says so
+  }
+  document.querySelectorAll(".paste").forEach(function (x) {
+    x.addEventListener("click", function () { ask("key", function (r) { document.getElementById("opened").hidden = !(r && r.ok && r.v === "popup"); if (!r || !r.ok) cl.remove("here"); }); });
   });
 </script>
 </body>
