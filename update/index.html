@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get the Scanner that updates itself | Pump HQ</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0718">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../assets/favicon.png">
+<!-- Copies of the Scanner that were installed from a file show "Update available ... Download it" and lead here (their link takes scanner/update without a slash at the end). Not in the sitemap. -->
+<style>
+  :root { --bg: #0b0714; --bg2: #140b24; --card: rgba(24, 15, 42, .78); --line: rgba(160, 120, 255, .18); --text: #f1eefb; --muted: #b3abcb; --neon: #7cff4f; --amber: #ffcf5a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--text); font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; min-height: 100vh;
+         background: radial-gradient(900px 480px at 80% -8%, rgba(123, 63, 214, .38), transparent 60%), linear-gradient(180deg, var(--bg2) 0%, var(--bg) 45%, #07050d 100%); }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 18px 32px; }
+  a { color: #8fd8ff; }
+  :focus-visible { outline: 3px solid #8fd8ff; outline-offset: 2px; }
+  header { padding: 14px 0 6px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; color: var(--text); text-decoration: none; }
+  .brand img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 0 0 1px var(--line); }
+  h1 { font-size: clamp(29px, 6vw, 40px); line-height: 1.1; letter-spacing: -1px; margin: 8px 0 8px; font-weight: 800; }
+  .lead { font-size: 17px; color: #d8d1ec; margin: 0 0 18px; }
+  .phone { display: none; padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(255, 207, 90, .45); background: rgba(255, 207, 90, .09); margin: 0 0 16px; }
+  .phone b { color: var(--amber); }
+  .phone span { display: block; margin-top: 6px; font: 700 16px/1.4 ui-monospace, Consolas, monospace; color: #fff; }
+  @media (hover: none) and (pointer: coarse) { .phone { display: block; } }
+  .step { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 18px 18px 66px; margin: 0 0 12px; }
+  .step::before { content: attr(data-n); position: absolute; left: 18px; top: 18px; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-weight: 800; color: #0b1a05; background: var(--neon); }
+  .step h2 { margin: 3px 0 4px; font-size: 20px; line-height: 1.25; }
+  .step p { margin: 0 0 12px; color: #d8d1ec; }
+  .step p:last-child { margin-bottom: 0; }
+  .step small { display: block; color: var(--muted); font-size: 14px; }
+  .step b { color: #fff; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; margin-top: 7px; min-height: 50px; padding: 11px 22px; border-radius: 12px; font-weight: 800; font-size: 17px; line-height: 1.2; text-decoration: none; background: var(--neon); color: #0b1a05; }
+  .pic { display: block; width: 100%; height: auto; border-radius: 12px; margin: 0 0 12px; }
+  .new { margin: 26px 0 0; padding: 16px 18px; border-radius: 16px; border: 1px solid rgba(124, 255, 79, .38); background: rgba(124, 255, 79, .07); }
+  .new h2 { margin: 0 0 8px; font-size: 20px; }
+  .new ul { margin: 0; padding-left: 20px; } .new li { margin: 0 0 8px; color: #ded8ef; } .new li:last-child { margin-bottom: 0; } .new b { color: #fff; }
+  .file { margin: 20px 0 0; color: var(--muted); font-size: 14px; }
+  footer { color: var(--muted); font-size: 13px; margin-top: 22px; }
+  @media (max-width: 560px) { .step { padding: 62px 16px 16px; } .btn { width: 100%; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><a class="brand" href="../"><img src="../assets/mascot.png" alt="" width="34" height="34">Pump HQ Scanner</a></header>
+  <main>
+    <h1>Your copy of the Scanner can't update itself.</h1>
+    <p class="lead">It came as a file. The one in the Chrome store updates by itself, so forget the unzipping: do this once and you're done.</p>
+    <p class="phone"><b>On your phone right now?</b> Your Scanner is on your computer, so open this page there:<span>pumphq.github.io/scanner/update</span></p>
+
+    <section class="step" data-n="1">
+      <h2>Add the Scanner from the Chrome store</h2>
+      <p><a class="btn" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej?utm_source=update_page" target="_blank" rel="noopener">Add it to Chrome</a></p>
+      <small>One click, and its own page opens. Works the same in Brave. In Edge the button says <b>Get</b>.</small>
+    </section>
+
+    <section class="step" data-n="2">
+      <h2>Got a key? Move it over</h2>
+      <p>Click your old Scanner's icon once more. Your key is in the first box: copy it. On the new one's page click <b>Already paid on Whop? Paste your key</b>, and paste it there.</p>
+      <small>No key? Skip this step, your first hour is free, no card. Can't find your key? <a href="https://whop.com/t-1fcf/exp_ANriOuTFNEp5Ua/app/" target="_blank" rel="noopener">It's on Whop, too</a>, under Pump HQ, then Software.</small>
+    </section>
+
+    <section class="step" data-n="3">
+      <h2>Remove the old one</h2>
+      <p>Click the puzzle piece at the top right of your browser, then <b>Manage extensions</b>. Remove the one with the small orange mark on its icon.</p>
+      <picture><source media="(max-width: 560px)" srcset="../assets/update_remove_small.webp" width="848" height="456"><img class="pic" src="../assets/update_remove.webp" width="1672" height="456" alt="The browser's extensions page with both Scanners. The old one has a small orange mark on its icon and a lower number: click Remove under it."></picture>
+      <p>Then press <b>F5</b> in your Axiom tab. Done.</p>
+      <small>Not sure which one it is? The old one has the lower number (under <b>Details</b>). Don't keep both: every coin would get two boxes, and a key works in only one of them.
+        Once the old one is gone, your labels are back within a minute.</small>
+    </section>
+
+    <section class="new">
+      <h2>What your old copy can't do</h2>
+      <ul>
+        <li><b>Work without a key.</b> The new one's first hour is free: no key, no card.</li>
+        <li><b>Warn you while you're in a coin.</b> While a coin is open, the Scanner keeps checking it and tells you when it turns RED.</li>
+        <li><b>Count down BOOST.</b> When a coin graduates, pump.fun itself buys it for 5 minutes. The card counts down to the end. <a href="../boost/">Why that matters</a></li>
+      </ul>
+    </section>
+
+    <p class="file">You'd rather have the file? <a href="../pumphq-scanner.zip">Here's the newest one.</a> Unzip it over your Pump HQ Scanner folder, then click reload on the extensions page. It can't update itself either.</p>
+  </main>
+  <footer>Read-only: it never asks for your wallet, your seed phrase or a signature. Stuck? <a href="https://whop.com/t-1fcf/support/">Write to us on Whop</a> or to <a href="mailto:pumphqsupport@gmail.com">pumphqsupport@gmail.com</a>. <a href="../privacy.html">Privacy</a> · © 2026 Pump HQ</footer>
+</div>
+</body>
+</html>
