@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rug pulls today? The pump.fun coins our check flagged</title>
+<link rel="canonical" href="https://pumphq.github.io/scanner/caught/">
+<meta name="description" content="Pump.fun coins that had a warning at $10,000 in the last 24 hours, and what they did in the next hour. Updated all day, misses included.">
+<meta property="og:title" content="Caught today: RED at $10K, and what happened next">
+<meta property="og:description" content="Pump.fun coins with our two strongest warnings in the last 24 hours. The ones that didn't crash are in there, too.">
+<meta property="og:image" content="https://pumphq.github.io/scanner/assets/og_caught.png">
+<meta property="og:url" content="https://pumphq.github.io/scanner/caught/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0718">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://scanner.pumphq.workers.dev; img-src 'self'; style-src 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self'">
+<link rel="icon" href="../assets/favicon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "name": "Caught today: the pump.fun coins our check flagged",
+   "description": "Pump.fun coins that had a warning at $10,000 in the last 24 hours, and what they did in the next hour. Updated all day, misses included.",
+   "url": "https://pumphq.github.io/scanner/caught/",
+   "datePublished": "2026-12-30",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Pump HQ",
+    "url": "https://pumphq.github.io/scanner/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Which pump.fun coins got rugged today?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "This page lists the coins that had one of two warnings when they reached $10,000 in the last 24 hours: a crew that had dumped another coin together before, or one wallet that had bought 30% or more in one go. For each it shows what the price did in the next hour. Whether something was a rug pull on purpose, nobody can see on the blockchain. So we say what the wallets did, not why."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Did any coin with a warning go up?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Some go up 5x or 10x first, and some don't lose half within the hour at all. They're all in the list. The warning tells you who's in the coin, not when they'll sell."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is a coin that isn't in this list safe?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Our check may have found something else in it, and most coins this small lose half within the hour anyway. The difference is how: with one of these two warnings, the price usually falls through a stop loss within a second."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I see the warning before I buy?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Paste the coin's address into our free check, on your phone or computer. On a computer, the Pump HQ Scanner shows it right on Axiom while you look at the coin."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<style>
+  :root {
+    --bg: #0b0714; --bg2: #140b24; --card: rgba(24, 15, 42, .78); --line: rgba(160, 120, 255, .18);
+    --text: #f1eefb; --muted: #b3abcb; --neon: #7cff4f; --red: #ff5d6c; --green: #2fd18b; --amber: #ffcf5a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--text); font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+         background: radial-gradient(900px 480px at 80% -8%, rgba(123, 63, 214, .38), transparent 60%),
+                     linear-gradient(180deg, var(--bg2) 0%, var(--bg) 45%, #07050d 100%); min-height: 100vh; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 18px 48px; }
+  a { color: #8fd8ff; }
+  :focus-visible { outline: 3px solid #8fd8ff; outline-offset: 2px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 0 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; color: var(--text); text-decoration: none; }
+  .brand img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 0 0 1px var(--line); }
+  .where { font-size: 12.5px; font-weight: 700; color: #0b1a05; background: var(--neon); border-radius: 999px; padding: 6px 12px; white-space: nowrap; text-decoration: none; }
+  h1 { font-size: clamp(30px, 8.4vw, 44px); line-height: 1.07; letter-spacing: -1.1px; margin: 10px 0 12px; font-weight: 800; }
+  .lead { font-size: 17px; color: #d8d1ec; margin: 0 0 16px; }
+  .big { border: 1px solid rgba(255, 93, 108, .45); background: linear-gradient(180deg, rgba(255, 93, 108, .20), rgba(255, 93, 108, .07)); border-radius: 16px; padding: 16px 18px; }
+  .big b { display: block; font-size: 44px; line-height: 1; letter-spacing: -1.5px; color: #ff8390; }
+  .big span { display: block; margin-top: 8px; font-size: 16.5px; }
+  h2.sec { font-size: 23px; line-height: 1.2; letter-spacing: -.4px; margin: 34px 0 12px; }
+  .n { border: 1px solid var(--line); background: var(--card); border-radius: 16px; padding: 16px 17px; margin: 0 0 12px; }
+  .n h3 { margin: 0 0 6px; font-size: 19px; line-height: 1.25; letter-spacing: -.2px; }
+  .n p { margin: 0 0 11px; color: #ded8ef; }
+  .n p:last-child { margin-bottom: 0; }
+  .cmp { display: grid; gap: 7px; margin: 0 0 11px; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: baseline; font-size: 15px; }
+  .row b { font-size: 17px; font-variant-numeric: tabular-nums; }
+  .row i { grid-column: 1 / -1; display: block; height: 9px; border-radius: 6px; background: rgba(255, 255, 255, .09); overflow: hidden; }
+  .row i::before { content: ""; display: block; height: 100%; width: var(--w); border-radius: 6px; background: var(--c, #8f7bd6); }
+  .cap { margin: 0 0 9px; font-size: 13.5px; font-weight: 700; color: var(--muted); }
+  .take { border-left: 3px solid var(--amber); padding-left: 12px; }
+  .cta { margin: 26px 0 0; border: 1px solid rgba(124, 255, 79, .38); background: rgba(124, 255, 79, .07); border-radius: 16px; padding: 18px; }
+  .cta h2 { margin: 0 0 6px; font-size: 21px; letter-spacing: -.3px; }
+  .cta p { margin: 0 0 13px; color: #ded8ef; }
+  .btn { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 54px; padding: 12px 18px; border-radius: 13px; font-weight: 800; font-size: 18px; line-height: 1.2; text-decoration: none; background: var(--neon); color: #0b1a05; }
+  .alt { display: block; margin-top: 12px; text-align: center; font-size: 15.5px; }
+  .how { color: var(--muted); font-size: 14.5px; }
+  .how p { margin: 0 0 10px; }
+  footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; }
+  .n ol { margin: 0; padding-left: 21px; color: #ded8ef; } .n li { margin: 0 0 9px; } .n li:last-child { margin-bottom: 0; }
+  .row i.bare { background: none; }
+  details { margin: 0 0 12px; font-size: 14px; color: #d8d1ec; } summary { cursor: pointer; padding: 6px 0; color: #8fd8ff; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } th, td { text-align: left; padding: 5px 8px 5px 0; border-bottom: 1px solid rgba(255, 255, 255, .09); font-weight: 400; } th { color: var(--muted); font-size: 12.5px; }
+  html:not(.sent) .sent-only, .sent .new-only { display: none !important; }
+  .g { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 12px; align-items: baseline; margin: 14px 0 0; } .g span { font-size: 15.5px; } .g b { font-size: 19px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .g i { grid-column: 1 / -1; display: block; height: 14px; border-radius: 0 4px 4px 0; background: rgba(255, 255, 255, .07); } .g i::before { content: ""; display: block; width: var(--w, 0%); height: 100%; border-radius: 0 4px 4px 0; background: #7c6cf0; } .g small { grid-column: 1 / -1; color: var(--muted); font-size: 14px; }
+  .g.o i::before { background: #c98500; } .g.o b { color: #f3bd5c; } .g.r i::before { background: #ff5d6c; } .g.r b { color: #ff8390; }
+  .note { color: var(--muted); font-size: 14px; } .n p.note { margin: 14px 0 0; color: var(--muted); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin: 30px 0 12px; } .bar h2.sec { margin: 0; } #tools { display: flex; gap: 6px; } #tools[hidden] { display: none; }
+  #tools button, #more { font: 700 14px/1 Inter, system-ui, sans-serif; color: #d8d1ec; background: rgba(255, 255, 255, .05); border: 1px solid var(--line); border-radius: 999px; min-height: 38px; padding: 0 14px; cursor: pointer; } #tools button[aria-pressed=true] { color: #0b1a05; background: #d8d1ec; border-color: #d8d1ec; }
+  #more { display: block; width: 100%; min-height: 48px; font-size: 16px; margin: 4px 0 0; border-radius: 13px; } #more[hidden], #state[hidden], #anyway[hidden] { display: none; }
+  #list { list-style: none; margin: 0; padding: 0; } #list li { border: 1px solid var(--line); background: var(--card); border-radius: 14px; padding: 13px 15px; margin: 0 0 9px; } #list p { margin: 5px 0 0; font-size: 15.5px; line-height: 1.4; color: #ded8ef; }
+  .f { display: flex; justify-content: space-between; gap: 6px 10px; margin: 10px 0 0; padding: 9px 0 0; border-top: 1px solid rgba(255, 255, 255, .09); } .f dt { color: var(--muted); font-size: 12.5px; line-height: 1.3; } .f dd { margin: 1px 0 0; font-size: 15.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .t { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; } .t a { font-size: 18px; font-weight: 800; color: #f4f0ff; text-decoration: none; overflow-wrap: anywhere; } .t a::after { content: " ↗"; font-weight: 400; font-size: 14px; color: #8fd8ff; } .t b { flex: none; font-size: 18px; font-variant-numeric: tabular-nums; } .t .d { color: #ff8390; } .t .u { color: #d8d1ec; font-size: 15px; } #list .m { margin-top: 1px; color: var(--muted); font-size: 14px; }
+  .paste { margin: 16px 0 0; } .paste label { display: block; margin: 0 2px 7px; font-weight: 700; } .paste div { display: flex; gap: 8px; }
+  .paste input[type=text] { flex: 1; min-width: 0; min-height: 50px; padding: 0 14px; border: 1px solid rgba(160, 120, 255, .45); border-radius: 13px; background: rgba(0, 0, 0, .35); color: #fff; font: 600 16px ui-monospace, Consolas, monospace; }
+  .paste button { min-height: 50px; padding: 0 18px; border: 0; border-radius: 13px; background: var(--neon); color: #0b1a05; font: 800 16.5px/1 Inter, system-ui, sans-serif; cursor: pointer; }
+  html:not(.sent) .sent-only, .sent .new-only { display: none !important; }
+  /* guides */
+  #guides h2 { text-wrap: balance; }
+  .guides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 10px; margin: 14px 0 0; }
+  .guides a { display: block; padding: 14px 16px; border: 1px solid rgba(160, 120, 255, .24); border-radius: 14px; background: rgba(255, 255, 255, .035); color: var(--text); text-decoration: none; }
+  .guides a:hover, .guides a:focus-visible { border-color: rgba(124, 255, 79, .6); }
+  .guides b { display: block; font-size: 16.5px; line-height: 1.3; }
+  .guides span { display: block; margin-top: 3px; color: var(--muted); font-size: 14.5px; line-height: 1.45; }
+  /* /guides */
+</style>
+<script src="../assets/aff.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="../"><img src="../assets/mascot.png" alt="" width="34" height="34">Pump HQ</a>
+    <a class="where" href="../check/?r=caught">Check a coin free</a>
+  </header>
+
+  <main>
+  <h1>Caught today</h1>
+  <p class="lead">These pump.fun coins had one of our two strongest warnings when they reached $10,000. Here's what they did in the next hour. The ones that didn't crash are in the list, too.</p>
+
+  <section class="n" style="margin-top:16px">
+    <h3>You buy for $100, with a stop loss at half. What comes back?</h3>
+    <p class="cap" id="when">Last 24 hours</p>
+    <div class="g" id="n_none"><span>Without these two warnings</span><b>…</b><i></i><small>&nbsp;</small></div>
+    <div class="g o" id="n_one"><span>One wallet bought 30%+ in one go</span><b>…</b><i></i><small>&nbsp;</small></div>
+    <div class="g r" id="n_crew"><span>A crew that dumped a coin before</span><b>…</b><i></i><small>&nbsp;</small></div>
+    <p class="take" id="anyway" style="margin-top:16px">Most coins this small lose half within the hour, with or without them. The difference is how fast: with one of these two, the price usually falls through your stop loss.</p>
+    <p class="note" id="fresh">Middle values, bought at $10,000.</p>
+  </section>
+
+  <form class="paste" action="../check/" method="get">
+    <label for="c">Is there a warning in your coin? Paste its address:</label>
+    <div><input id="c" name="c" type="text" inputmode="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200" placeholder="Coin address" required><input type="hidden" name="r" value="caught"><input type="hidden" name="go" value="1"><button type="submit">Check it</button></div>
+  </form>
+
+  <div class="bar"><h2 class="sec">The last 24 hours</h2><div id="tools" hidden><button type="button" id="new" aria-pressed="true">Newest first</button><button type="button" id="high" aria-pressed="false">Highest first</button></div></div>
+  <p class="note" id="state" role="status">Loading today's list…</p>
+  <noscript><p class="note">The list needs JavaScript. The rest of this page works without it.</p></noscript>
+  <ol id="list"></ol>
+  <button type="button" id="more" hidden>Show all</button>
+
+  <section class="n" style="margin-top:26px">
+    <h3>One from December 29: $HODL</h3>
+    <p>The warning was there when it was 16 seconds old and at $10,271: 39 of its 66 holders had dumped another coin together before.</p>
+    <p>It went up to $111,000 first. When it passed $100,000 it had 891 holders, and 498 of them were known from other dumps. Eleven minutes later it was at half, and a stop loss got you $2 of $100 back if you'd bought up there.</p>
+    <p class="take"><b>A warning isn't a timer.</b> It tells you who's in the coin, not when they'll sell.</p>
+  </section>
+
+  <div class="cta">
+    <h2>See the warning before you buy</h2>
+    <p>Paste a coin's address and see in about 3 seconds whether its holders have dumped a coin together before, whether one wallet bought a big part of it, what the dev did, and more. Free, on your phone, no wallet.</p>
+    <a class="btn" href="../check/?r=caught">Check a coin</a>
+    <a class="alt new-only" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej?utm_source=caught" target="_blank" rel="noopener">On a computer? The Scanner, a Chrome extension, checks the coin you open, right on Axiom. First hour free, no card.</a>
+    <a class="alt sent-only" href="https://whop.com/t-1fcf/pump-hq-scanner?utm_source=caught">On a computer? The Scanner checks the coin you open, right on Axiom.</a>
+  </div>
+
+  <h2 class="sec">Questions</h2>
+  <details><summary>Which pump.fun coins got rugged today?</summary><p>This page lists the coins that had one of two warnings when they reached $10,000 in the last 24 hours: a crew that had dumped another coin together before, or one wallet that had bought 30% or more in one go. For each it shows what the price did in the next hour. Whether something was a rug pull on purpose, nobody can see on the blockchain. So we say what the wallets did, not why.</p></details>
+  <details><summary>Did any coin with a warning go up?</summary><p>Yes. Some go up 5x or 10x first, and some don't lose half within the hour at all. They're all in the list. The warning tells you who's in the coin, not when they'll sell.</p></details>
+  <details><summary>Is a coin that isn't in this list safe?</summary><p>No. Our check may have found something else in it, and most coins this small lose half within the hour anyway. The difference is how: with one of these two warnings, the price usually falls through a stop loss within a second.</p></details>
+  <details><summary>Can I see the warning before I buy?</summary><p>Yes. Paste the coin's address into our free check, on your phone or computer. On a computer, the Pump HQ Scanner shows it right on Axiom while you look at the coin.</p></details>
+
+  <h2 class="sec">How we count</h2>
+  <div class="how">
+    <p>We record the trades on pump.fun as they happen. A coin gets in when we saw its launch, it reached $10,000 on its first day and had 10 holders or more by then. Coins in Mayhem mode aren't in here.</p>
+    <p>What counts as a warning is decided at that moment and never changed afterwards. A known crew: 3 or more of its 20 biggest holders had sold another coin together before in one transaction, or 3 holders with 5% of the coin, or 11 or more of the biggest had sold the same other coin in the same few seconds, or 3 or more holders had given one wallet the right to move their coins. One big buyer: a wallet had bought 30% or more in a single purchase, and those coins hadn't been sold. Our check has other warnings, too. They aren't counted here.</p>
+    <p>An hour later the coin is written into the list, whatever it did. We don't take one out because it makes us look bad. Hours in which we'd missed more than 1 in 100 trades aren't counted at all, and neither are coins with a gap of more than a minute in their hour. How many that were stands at the top.</p>
+    <p>For the stop loss we calculate a purchase for $100, 3 seconds after the coin reached $10,000. The stop goes off when the price is at half, and sells 3 seconds later. The number is the middle one of all coins where it went off within the hour. Fees, slippage and failed orders aren't in there. More about that: <a href="../stoploss/">Does a stop loss work on memecoins?</a></p>
+    <p>The percentage on the right is the lowest price in that hour, compared with the price at the warning.</p>
+  </div>
+  </main>
+
+  <!-- guides -->
+  <h2 class="sec">More free guides</h2>
+  <nav class="guides" aria-label="More free guides">
+      <a href="../game/"><b>Can you sell before the rug?</b><span>A game with 5 real coins and $500 of play money.</span></a>
+      <a href="../cabal/"><b>Cabal coins: one crew, hundreds of wallets</b><span>1,264 holders. 595 of them were one crew.</span></a>
+      <a href="../stoploss/"><b>Does a stop loss work on memecoins?</b><span>On more than half of the coins it got less than $10 of $100 back.</span></a>
+      <a href="../fakes/"><b>Fake billion-dollar coins</b><span>One showed $1.88 billion. Four seconds later: under $2,000.</span></a>
+  </nav>
+  <!-- /guides -->
+
+  <footer>Not made or endorsed by pump.fun, Axiom, DexScreener or any of these coins. A coin in this list isn't an accusation against anybody: it shows what wallets did on a public blockchain. This page explains risks, it isn't financial advice.<br>
+    <a href="../#guides">All free guides</a> · <a href="../privacy.html">Privacy</a> · © 2026 Pump HQ</footer>
+</div>
+<script src="../assets/caught.js"></script>
+</body>
+</html>

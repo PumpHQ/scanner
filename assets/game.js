@@ -106,7 +106,7 @@
 /* The game itself. Nothing is stored but which coins you've seen and your best result, in this browser. The server gets a count of opens, finished games and taps on a button, nothing else. */
 (function () {
   "use strict";
-  var E = window.PHQ_ENGINE, S = window.PHQ_STORY, D = document, SET = "1", N = +"60", ROUNDS = 5, SPEED = 20, LIMIT = 900, CHECKS = 2, HERE = "https://pumphq.github.io/scanner/game/";
+  var E = window.PHQ_ENGINE, S = window.PHQ_STORY, D = document, SET = "1", N = +"100", ROUNDS = 5, SPEED = 20, LIMIT = 900, CHECKS = 2, HERE = "https://pumphq.github.io/scanner/game/";
   function $(id) { return D.getElementById(id); }
   if (/iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent)) D.documentElement.classList.add("is-phone");
   if (!$("game") || !window.fetch || !$("chart").getContext) return;
