@@ -64,6 +64,14 @@
     },
     {
      "@type": "Question",
+     "name": "What's the best take profit for a memecoin?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "In our count of 394 pump.fun coins that reached $20,000, low goals did best: selling at +20% or +30% got back $98 of every $100 that went in. At 5x it was $65, and with no goal, only a stop loss at half, $49. None of these rules made money."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "Does a faster bot help?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -127,7 +135,7 @@
   .two { display: grid; gap: 22px; margin: 14px 0 0; } @media (min-width: 700px) { .two { grid-template-columns: 1fr 1fr; gap: 26px; } .two .wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: center; } }
   .n .ch { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0 0 6px; } .ch b { font-size: 17px; color: #f4f0ff; } .ch span { color: var(--muted); font-size: 14px; } .n .cf { margin: 7px 0 0; font-size: 15.5px; } .cf b { color: #ff8390; }
   .n blockquote { margin: 12px 0; padding: 1px 0 1px 12px; border-left: 3px solid rgba(160, 120, 255, .5); } blockquote b { display: block; } blockquote span { display: block; margin-top: 3px; color: var(--muted); font-size: 14.5px; }
-  .n ol + .take { margin-top: 14px; }
+  .n ol + .take { margin-top: 14px; } .n table + p { margin-top: 14px; }
   td { font-size: 14px; } td:nth-child(n+2), th:nth-child(n+2) { text-align: right; padding-right: 0; padding-left: 8px; }
   .paste { margin: 16px 0 0; } .paste label { display: block; margin: 0 2px 7px; font-weight: 700; } .paste div { display: flex; gap: 8px; }
   .paste input[type=text] { flex: 1; min-width: 0; min-height: 50px; padding: 0 14px; border: 1px solid rgba(160, 120, 255, .45); border-radius: 13px; background: rgba(0, 0, 0, .35); color: #fff; font: 600 16px ui-monospace, Consolas, monospace; }
@@ -192,6 +200,15 @@
   </section>
 
   <section class="n">
+    <h3>What about selling early?</h3>
+    <p>We tried that on the same 394 coins: sell at a goal, or at half if the price gets there first. What came back of $100, on average and after fees:</p>
+    <table><tr><th>Goal</th><th>All others</th><th>Big buyer</th><th>Crew</th></tr><tr><td>+20%</td><td>$103</td><td>$101</td><td>$88</td></tr><tr><td>+30%</td><td>$103</td><td>$100</td><td>$88</td></tr><tr><td>+50%</td><td>$101</td><td>$94</td><td>$84</td></tr><tr><td>2x</td><td>$97</td><td>$96</td><td>$88</td></tr><tr><td>3x</td><td>$79</td><td>$71</td><td>$81</td></tr><tr><td>5x</td><td>$72</td><td>$58</td><td>$68</td></tr><tr><td>No goal</td><td>$70</td><td>$42</td><td>$30</td></tr></table>
+    <p><b>Low goals did best, but they didn't make money.</b> At +30%, $100 became $98 over all 394 coins. With no goal it was $49. And the $103 in the table isn't a profit you can count on: these averages can be $10 to $20 off, and failed orders and tips aren't in there.</p>
+    <p>A low goal doesn't help when the coin drops before it gets there. At +30%, 31 of 100 coins with a crew and 25 of 100 with one big buyer still left less than $20. On all other coins it was 4 of 100.</p>
+    <p><a href="../game/?r=stoploss">Try it yourself with 5 real coins and play money</a></p>
+  </section>
+
+  <section class="n">
     <h3>It may not sell at all</h3>
     <p>A stop loss is an order that only starts when the price is already there. Jupiter, where many Solana trades are made, says so in its own help pages:</p>
     <blockquote><b>"If the price drops past your Stop Loss trigger by more than your set slippage tolerance, the order will not execute."</b><span><a href="https://docs.jup.ag/user-docs/trade/spot/risks-and-limitations" target="_blank" rel="noopener">Jupiter: Risks and limitations</a></span></blockquote>
@@ -220,12 +237,14 @@
   <details><summary>Does a stop loss work on memecoins?</summary><p>On coins that slide, yes: in our count a stop at −20% got $77 of $100 back. On pump.fun coins with a known crew, or with one wallet that bought 30% or more in one go, it got $9 to $10, because 9 of 10 of those lose more than half within a single second. At the end of December that was more than half of the coins that reached $20,000.</p></details>
   <details><summary>Why didn't my stop loss work?</summary><p>A stop loss only starts to sell when the price is already there. When a coin loses 90% within one second, the sale comes after the drop and gets the price at the bottom. If that's further down than your slippage allows, it may not sell at all.</p></details>
   <details><summary>What's the best stop loss for a memecoin?</summary><p>With a known crew or one big buyer in the coin, none: the middle result was $8 to $17 of $100, wherever the stop was. On all other coins a tight stop got more back, but it also sold 93 of 100 coins within the hour, and two of three of those were back above the buy price later on.</p></details>
+  <details><summary>What's the best take profit for a memecoin?</summary><p>In our count of 394 pump.fun coins that reached $20,000, low goals did best: selling at +20% or +30% got back $98 of every $100 that went in. At 5x it was $65, and with no goal, only a stop loss at half, $49. None of these rules made money.</p></details>
   <details><summary>Does a faster bot help?</summary><p>Hardly. Sold in the very same second, a stop at −50% would have got $11 instead of $9 with a known crew, and $10 instead of $8 with one big buyer.</p></details>
 
   <h2 class="sec">How we counted</h2>
   <div class="how">
     <p>We record the trades on pump.fun as they happen. For the bars we took every coin from December 25 to 29, 2026 (US time) whose launch we'd recorded, that reached $20,000 in its first hour and had 15 holders or more by then: 394 coins. Coins in Mayhem mode aren't in there.</p>
     <p>We calculated a purchase for $100, 3 seconds after the coin reached $20,000. The stop goes off when the price is at its level or lower at the end of a second, and sells 3 seconds later. The numbers are middle values of the coins where it went off within the hour. "No stop" is the middle of all coins, an hour after the purchase. Fees, slippage and failed orders aren't in there. We didn't test Axiom's own stop loss or any bot.</p>
+    <p>For selling early we went through the coins trade by trade: 3 seconds for each order, 2.25% in fees each time (1.25% for pump.fun, 1% for a terminal), and the price your own $100 move in the pool (they stay in it until you sell). After an hour we sold what was left. These are averages, because a few big wins count there.</p>
     <p>A coin has a known crew in it when 3 or more of its 20 biggest holders had sold another coin together before, in one transaction, or when 11 or more had sold the same other coin in the same few seconds within the last 24 hours: 89 coins. One big buyer: a wallet had bought 30% or more of the coin in one purchase and hadn't sold it from that wallet, and there was no known crew: 169 coins. The other 136 had neither.</p>
     <p>In some hours up to 1 in 10 trades is missing in our recording. So we counted again with only the hours in which almost nothing is missing (136 coins). Every stop got within $5 of what's shown above.</p>
     <p>Our first count, from November 26 to December 4, had 1,727 coins. Those with a known crew (772) got $10, $9, $9, $8 and $8 back at the five stops, all others $86, $75, $63, $42 and $26. One big buyer was rare back then, in about 2 of 100 coins.</p>
@@ -237,14 +256,14 @@
   <!-- guides -->
   <h2 class="sec">More free guides</h2>
   <nav class="guides" aria-label="More free guides">
+      <a href="../game/"><b>Can you sell before the rug?</b><span>A game with 5 real coins and $500 of play money.</span></a>
       <a href="../cabal/"><b>Cabal coins: one crew, hundreds of wallets</b><span>1,264 holders. 595 of them were one crew.</span></a>
       <a href="../fakes/"><b>Fake billion-dollar coins</b><span>One showed $1.88 billion. Four seconds later: under $2,000.</span></a>
       <a href="../mayhem/"><b>Mayhem mode</b><span>$93,800 on the chart, under $1 in the coin.</span></a>
-      <a href="../boost/"><b>BOOST, the rocket on Axiom</b><span>pump.fun buys the coin for five minutes. In the next five, 1 in 3 lost half.</span></a>
   </nav>
   <!-- /guides -->
 
-  <footer>Not made by or connected to pump.fun, Axiom, Jupiter or any of these coins. This page explains risks, it isn't financial advice.<br>
+  <footer>Not made or endorsed by pump.fun, Axiom, Jupiter or any of these coins. This page explains risks, it isn't financial advice.<br>
     <a href="../#guides">All free guides</a> · <a href="../privacy.html">Privacy</a> · © 2026 Pump HQ</footer>
 </div>
 </body>

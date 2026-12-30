@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memecoin trading game: can you sell before the rug?</title>
+<link rel="canonical" href="https://pumphq.github.io/scanner/game/">
+<meta name="description" content="Free memecoin trading game with 5 real pump.fun coins and play money. Real prices, real fees, real rug pulls. Can you sell in time? No wallet, no sign-up.">
+<meta property="og:title" content="Can you sell before the rug?">
+<meta property="og:description" content="5 real pump.fun coins, $100 of play money each. Real prices, real rug pulls. Free, no wallet.">
+<meta property="og:image" content="https://pumphq.github.io/scanner/assets/og_game.png">
+<meta property="og:url" content="https://pumphq.github.io/scanner/game/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0718">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self' https://scanner.pumphq.workers.dev; img-src 'self'; style-src 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self'">
+<link rel="icon" href="../assets/favicon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "Can you sell before the rug?",
+   "description": "Free memecoin trading game with 5 real pump.fun coins and play money. Real prices, real fees, real rug pulls. Can you sell in time? No wallet, no sign-up.",
+   "url": "https://pumphq.github.io/scanner/game/",
+   "applicationCategory": "GameApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Pump HQ",
+    "url": "https://pumphq.github.io/scanner/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Are these real coins?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. They're 60 pump.fun coins, drawn at random from the 394 that reached $20,000 in our recording from December 25 to 29, 2026, with the same share of warnings as in all 394. Every price is from their real trades, second by second. You see the name when your round is over, with a link to the chart. We left out coins with holes in our recording, coins nobody traded for five minutes, and names of real people and companies."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are there new coins every day?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Every day at midnight UTC there are five new ones, the same for everybody, so you can compare with your friends. After those you can play as many random rounds as you like."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is any real money in this?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It's play money, and you can't win or lose anything. You don't need a wallet or an account, and there's nothing to install."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do you work out what I get?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Like pump.fun does. Your order moves the price in the coin's real pool. pump.fun takes 1.25% and a terminal like Axiom about 1%, when you buy and again when you sell. An order takes 3 seconds. Two things aren't in there: orders that fail, and what other people would have done because of your trade."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does RED mean in this game?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Before you could buy, one of two things was true: a crew that had dumped another coin together was in it, or one wallet had bought 30% or more in one go. 40 of the 60 coins had one of these two. 28 of them lost half so fast that a stop loss at half got less than $25 of $100 back. Of the other 20 coins, 1 did. Coins with a warning often go up first, just like the others. The difference is how they fall. Our full check looks at more than these two things."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is this like real trading?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It's a practice game. In real life you'd also pay for priority, some orders fail, and you don't know in advance which coins even get to $20,000: most never do. Of the 394 that did, 334 were down by half within the hour. So doing well here doesn't mean you'd make money with real coins."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<style>
+  :root {
+    --bg: #0b0714; --bg2: #140b24; --card: rgba(24, 15, 42, .78); --line: rgba(160, 120, 255, .18);
+    --text: #f1eefb; --muted: #b3abcb; --neon: #7cff4f; --red: #ff5d6c; --green: #2fd18b; --amber: #ffcf5a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--text); font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+         background: radial-gradient(900px 480px at 80% -8%, rgba(123, 63, 214, .38), transparent 60%),
+                     linear-gradient(180deg, var(--bg2) 0%, var(--bg) 45%, #07050d 100%); min-height: 100vh; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 18px 48px; }
+  a { color: #8fd8ff; }
+  :focus-visible { outline: 3px solid #8fd8ff; outline-offset: 2px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 0 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; color: var(--text); text-decoration: none; }
+  .brand img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 0 0 1px var(--line); }
+  .where { font-size: 12.5px; font-weight: 700; color: #0b1a05; background: var(--neon); border-radius: 999px; padding: 6px 12px; white-space: nowrap; text-decoration: none; }
+  h1 { font-size: clamp(30px, 8.4vw, 44px); line-height: 1.07; letter-spacing: -1.1px; margin: 10px 0 12px; font-weight: 800; }
+  .lead { font-size: 17px; color: #d8d1ec; margin: 0 0 16px; }
+  .big { border: 1px solid rgba(255, 93, 108, .45); background: linear-gradient(180deg, rgba(255, 93, 108, .20), rgba(255, 93, 108, .07)); border-radius: 16px; padding: 16px 18px; }
+  .big b { display: block; font-size: 44px; line-height: 1; letter-spacing: -1.5px; color: #ff8390; }
+  .big span { display: block; margin-top: 8px; font-size: 16.5px; }
+  h2.sec { font-size: 23px; line-height: 1.2; letter-spacing: -.4px; margin: 34px 0 12px; }
+  .n { border: 1px solid var(--line); background: var(--card); border-radius: 16px; padding: 16px 17px; margin: 0 0 12px; }
+  .n h3 { margin: 0 0 6px; font-size: 19px; line-height: 1.25; letter-spacing: -.2px; }
+  .n p { margin: 0 0 11px; color: #ded8ef; }
+  .n p:last-child { margin-bottom: 0; }
+  .cmp { display: grid; gap: 7px; margin: 0 0 11px; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: baseline; font-size: 15px; }
+  .row b { font-size: 17px; font-variant-numeric: tabular-nums; }
+  .row i { grid-column: 1 / -1; display: block; height: 9px; border-radius: 6px; background: rgba(255, 255, 255, .09); overflow: hidden; }
+  .row i::before { content: ""; display: block; height: 100%; width: var(--w); border-radius: 6px; background: var(--c, #8f7bd6); }
+  .cap { margin: 0 0 9px; font-size: 13.5px; font-weight: 700; color: var(--muted); }
+  .take { border-left: 3px solid var(--amber); padding-left: 12px; }
+  .cta { margin: 26px 0 0; border: 1px solid rgba(124, 255, 79, .38); background: rgba(124, 255, 79, .07); border-radius: 16px; padding: 18px; }
+  .cta h2 { margin: 0 0 6px; font-size: 21px; letter-spacing: -.3px; }
+  .cta p { margin: 0 0 13px; color: #ded8ef; }
+  .btn { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 54px; padding: 12px 18px; border-radius: 13px; font-weight: 800; font-size: 18px; line-height: 1.2; text-decoration: none; background: var(--neon); color: #0b1a05; }
+  .alt { display: block; margin-top: 12px; text-align: center; font-size: 15.5px; }
+  .how { color: var(--muted); font-size: 14.5px; }
+  .how p { margin: 0 0 10px; }
+  footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; }
+  .n ol { margin: 0; padding-left: 21px; color: #ded8ef; } .n li { margin: 0 0 9px; } .n li:last-child { margin-bottom: 0; }
+  .row i.bare { background: none; }
+  details { margin: 0 0 12px; font-size: 14px; color: #d8d1ec; } summary { cursor: pointer; padding: 6px 0; color: #8fd8ff; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } th, td { text-align: left; padding: 5px 8px 5px 0; border-bottom: 1px solid rgba(255, 255, 255, .09); font-weight: 400; } th { color: var(--muted); font-size: 12.5px; }
+  html:not(.sent) .sent-only, .sent .new-only { display: none !important; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  button { font-family: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; } button:disabled { cursor: default; opacity: .55; } [hidden] { display: none !important; }
+  .btn { border: 0; width: 100%; } .ghost { width: 100%; min-height: 50px; padding: 10px 16px; border-radius: 13px; border: 1px solid rgba(160, 120, 255, .45); background: rgba(160, 120, 255, .1); color: var(--text); font-weight: 700; font-size: 16.5px; }
+  html:not(.playing) #game, .playing #intro, .playing #more, .playing footer, .playing .wrap > h2, .playing .wrap > nav, html:not(.over) #over, .over #intro { display: none; }
+  .win { color: var(--green) !important; } .lose { color: #ff8390 !important; }
+  #intro .card { border: 1px solid var(--line); background: var(--card); border-radius: 18px; padding: 16px; margin: 18px 0 0; } #intro ol { margin: 0 0 16px; padding: 0; list-style: none; counter-reset: s; } #intro li { counter-increment: s; position: relative; padding: 2px 0 2px 38px; margin: 0 0 9px; color: #ded8ef; } #intro li b { color: var(--text); }
+  #intro li::before { content: counter(s); position: absolute; left: 0; top: 2px; width: 26px; height: 26px; border-radius: 50%; background: rgba(124, 255, 79, .15); color: var(--neon); font-weight: 800; font-size: 14px; line-height: 26px; text-align: center; }
+  #play { min-height: 62px; font-size: 21px; } .under { margin: 10px 0 0; text-align: center; color: var(--muted); font-size: 14px; } .friend { border: 1px solid rgba(255, 207, 90, .45); background: rgba(255, 207, 90, .1); border-radius: 13px; padding: 11px 14px; margin: 0 0 14px; font-weight: 700; }
+  .playing .wrap { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; padding-bottom: 14px; } .playing main { flex: 1; display: flex; flex-direction: column; } .playing #game { flex: 1; display: flex; flex-direction: column; } .playing header { padding: 9px 0 7px; } .playing header .where { display: none; }
+  .gh { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; color: var(--muted); margin: 0 0 8px; } .gh b { color: var(--text); font-size: 17px; font-variant-numeric: tabular-nums; }
+  #pips { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; } #pips li { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .3); } #pips .now { border-color: var(--text); background: rgba(255, 255, 255, .22); } #pips .w { background: var(--green); border-color: var(--green); } #pips .l { background: var(--red); border-color: var(--red); } #pips .k { background: #8d84a8; border-color: #8d84a8; }
+  .ch { position: relative; flex: 1 1 164px; min-height: 164px; max-height: 420px; border: 1px solid var(--line); border-radius: 16px; background: rgba(10, 5, 20, .6); overflow: hidden; } #chart { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+  #panel { flex: none; min-height: 178px; padding: 12px 0 0; display: flex; flex-direction: column; justify-content: flex-end; }
+  .facts { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 6px 10px; margin: 0 0 12px; } .facts dt { font-size: 12.5px; color: var(--muted); line-height: 1.3; } .facts dd { margin: 1px 0 0; font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .two { display: grid; grid-template-columns: 1.7fr 1fr; gap: 9px; margin: 9px 0 0; } .two .btn, .two .ghost { min-height: 60px; }
+  .told, .ver { border-radius: 13px; padding: 11px 14px; margin: 0; font-size: 15.5px; line-height: 1.4; border: 1px solid rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .05); } .told b, .ver b { display: block; font-size: 16px; } .told.red, .ver.red { border-color: rgba(255, 93, 108, .55); background: rgba(255, 93, 108, .13); } .told.red b, .ver.red b { color: #ff8390; }
+  .worth { display: flex; align-items: baseline; justify-content: center; gap: 12px; margin: 0; } .worth b { font-size: 58px; line-height: 1; letter-spacing: -2px; font-variant-numeric: tabular-nums; } .worth span { font-size: 20px; font-weight: 700; color: #d8d1ec; min-width: 62px; font-variant-numeric: tabular-nums; } #clock { text-align: center; color: var(--muted); margin: 6px 0 12px; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+  #sell { min-height: 78px; border: 0; width: 100%; border-radius: 16px; background: var(--red); color: #24040a; font-size: 26px; font-weight: 900; letter-spacing: 1px; } #sell:active { transform: translateY(1px); }
+  #after h2 { font-size: 27px; line-height: 1.1; letter-spacing: -.6px; margin: 0; } #sub { margin: 3px 0 0; font-size: 17px; font-weight: 700; } #lines, #e_lines { list-style: none; margin: 8px 0 0; padding: 0; } #lines li, #e_lines li { margin: 0 0 6px; color: #ded8ef; font-size: 15.5px; line-height: 1.4; } .who { margin: 0 0 9px; font-size: 14.5px; color: var(--muted); } .ver { margin: 2px 0 10px; }
+  #load { text-align: center; color: var(--muted); } #load button { margin-top: 10px; }
+  #over { text-align: center; padding: 8px 0 0; } #over .cap { margin: 0; font-size: 16px; } .total { margin: 4px 0 0; font-size: clamp(60px, 19vw, 92px); line-height: 1; font-weight: 800; letter-spacing: -3px; font-variant-numeric: tabular-nums; } #e_name { margin: 6px 0 0; font-size: 23px; font-weight: 800; } #e_duel { margin: 8px 0 0; font-weight: 700; color: var(--amber); }
+  #list { list-style: none; margin: 16px 0 0; padding: 4px 15px; border: 1px solid var(--line); background: var(--card); border-radius: 16px; text-align: left; } #list li { display: grid; grid-template-columns: minmax(0, 1fr) auto 76px; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid rgba(255, 255, 255, .08); } #list li:first-child { border-top: 0; } #list a { color: var(--text); font-weight: 700; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #list a::after, #who::after { content: " ↗"; font-weight: 400; color: #8fd8ff; }
+  #list i { font-style: normal; font-size: 13px; color: var(--muted); } #list i.r { color: #ff8390; font-weight: 800; } #list b { text-align: right; font-variant-numeric: tabular-nums; } #list .w { color: var(--green); } #list .l { color: #ff8390; } #list .k { color: var(--muted); font-weight: 500; }
+  #e_lines { text-align: left; margin: 14px 2px 16px; } #e_lines li { font-size: 16.5px; } #over .ghost { margin: 10px 0 0; } #shared { min-height: 22px; margin: 8px 0 0; color: var(--neon); font-size: 14.5px; overflow-wrap: anywhere; } #over .cta { text-align: left; margin-top: 22px; }
+  #who { color: var(--text); font-weight: 800; text-decoration: none; } #more { margin-top: 34px; } html:not(.is-phone) .phone-only, .is-phone .pc-only { display: none !important; } .keys { display: none; } @media (hover: hover) and (min-width: 700px) { .keys { display: block; margin: 8px 0 0; text-align: center; font-size: 13px; color: var(--muted); } .ch { min-height: 330px; } }
+  @media (max-height: 620px) { .playing header { padding: 5px 0 4px; } .playing .brand img { width: 26px; height: 26px; } .gh { margin: 0 0 6px; } .ch { flex-basis: 96px; min-height: 96px; } #panel { padding-top: 9px; } .facts { margin: 0 0 8px; } .facts dd { font-size: 16px; } .told, .ver { padding: 8px 12px; font-size: 14.5px; line-height: 1.33; } .two { margin-top: 7px; } .two .btn, .two .ghost, #check { min-height: 50px; } #sell { min-height: 64px; } .worth b { font-size: 46px; } #clock { margin: 4px 0 9px; } .playing .wrap { padding-bottom: 8px; } }
+  /* guides */
+  #guides h2 { text-wrap: balance; }
+  .guides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 10px; margin: 14px 0 0; }
+  .guides a { display: block; padding: 14px 16px; border: 1px solid rgba(160, 120, 255, .24); border-radius: 14px; background: rgba(255, 255, 255, .035); color: var(--text); text-decoration: none; }
+  .guides a:hover, .guides a:focus-visible { border-color: rgba(124, 255, 79, .6); }
+  .guides b { display: block; font-size: 16.5px; line-height: 1.3; }
+  .guides span { display: block; margin-top: 3px; color: var(--muted); font-size: 14.5px; line-height: 1.45; }
+  /* /guides */
+</style>
+<script src="../assets/aff.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="../"><img src="../assets/mascot.png" alt="" width="34" height="34">Pump HQ</a>
+    <a class="where" href="../check/?r=game">Check a coin free</a>
+  </header>
+  <main>
+  <div id="intro">
+    <h1>Can you sell before the rug?</h1>
+    <p class="lead">Five real pump.fun coins, and $100 of play money for each. Some double, most of them crash. Get out in time.</p>
+    <div class="card">
+      <p id="friend" class="friend" hidden></p>
+      <ol>
+        <li><b>Buy it or skip it.</b> You see what you'd see on a terminal, just not the name.</li>
+        <li><b>Check it first,</b> if you want. You have 2 checks for 5 coins.</li>
+        <li><b>Sell.</b> The price moves like it really did, 20 times faster.</li>
+      </ol>
+      <button type="button" class="btn" id="play" disabled>Play</button>
+      <p class="under">Five new coins every day, the same for everybody. Free, no wallet, no sign-up.</p>
+      <noscript><p class="under">The game needs JavaScript.</p></noscript>
+    </div>
+  </div>
+
+  <section id="game" aria-label="The game">
+    <div class="gh"><span id="round">Coin 1 of 5</span><ol id="pips" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol><span>You have <b id="bank">$500</b></span></div>
+    <div class="ch"><canvas id="chart" role="img" aria-label="Chart of the coin's market cap. The numbers under it say the same."></canvas></div>
+    <div id="panel">
+      <div id="load"><p id="wait">Loading the coin…</p><button type="button" class="ghost" id="again" hidden>Try again</button></div>
+      <div id="look" hidden>
+        <dl class="facts"><div><dt>Age</dt><dd id="f_age"></dd></div><div><dt>Market cap</dt><dd id="f_mc"></dd></div><div><dt>Holders</dt><dd id="f_h"></dd></div><div><dt>Top 10 hold</dt><dd id="f_t"></dd></div></dl>
+        <p id="told" class="told" hidden><b id="told_h"></b><span id="told_t"></span></p>
+        <button type="button" class="ghost" id="check">Check it first (2 left)</button>
+        <div class="two"><button type="button" class="btn" id="buy">Buy for $100</button><button type="button" class="ghost" id="skip">Skip it</button></div>
+        <p class="keys">Keys: B buy, X skip, C check</p>
+      </div>
+      <div id="hold" hidden>
+        <p class="worth"><b id="val">$100</b><span id="pct"></span></p>
+        <p id="clock"></p>
+        <button type="button" id="sell">SELL</button>
+        <p class="keys">Or press the space bar</p>
+      </div>
+      <div id="after" hidden>
+        <h2 id="head"></h2><p id="sub"></p>
+        <ul id="lines"></ul>
+        <p class="who">This was <a id="who" href="https://dexscreener.com/" target="_blank" rel="noopener nofollow"></a><span id="day"></span></p>
+        <p id="ver" class="ver"><b id="ver_h"></b><span id="ver_t"></span></p>
+        <button type="button" class="btn" id="next">Next coin</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="over" aria-label="Your result">
+    <p class="cap">Your $500 became</p>
+    <p class="total" id="e_total"></p>
+    <p id="e_name"></p>
+    <p id="e_duel" hidden></p>
+    <ol id="list"></ol>
+    <ul id="e_lines"></ul>
+    <button type="button" class="btn" id="share">Challenge a friend</button>
+    <p id="shared" role="status"></p>
+    <button type="button" class="ghost" id="replay">Play 5 random coins</button>
+    <div class="cta phone-only">
+      <h2>Buying a real one?</h2>
+      <p>Paste its address first. In about 3 seconds you see whether one of these warnings is in it, and what the dev did. Free, no wallet.</p>
+      <a class="btn" id="tocheck" href="../check/?r=game">Check a real coin</a>
+    </div>
+    <div class="cta pc-only">
+      <h2>See RED before you buy</h2>
+      <p>The Pump HQ Scanner checks every coin you open on Axiom, pump.fun and Terminal, and warns you while you hold it. First hour free, no card.</p>
+      <a class="btn new-only" id="store" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej?utm_source=game" target="_blank" rel="noopener">Add to Chrome</a>
+      <a class="btn sent-only" href="https://whop.com/t-1fcf/pump-hq-scanner?utm_source=game">Get the Scanner</a>
+      <a class="alt" href="../check/?r=game">Or check one coin free, right here</a>
+    </div>
+  </section>
+  <p id="say" class="sr" role="status" aria-live="polite"></p>
+
+  <div id="more">
+  <h2 class="sec">Questions</h2>
+  <details><summary>Are these real coins?</summary><p>Yes. They're 60 pump.fun coins, drawn at random from the 394 that reached $20,000 in our recording from December 25 to 29, 2026, with the same share of warnings as in all 394. Every price is from their real trades, second by second. You see the name when your round is over, with a link to the chart. We left out coins with holes in our recording, coins nobody traded for five minutes, and names of real people and companies.</p></details>
+  <details><summary>Are there new coins every day?</summary><p>Yes. Every day at midnight UTC there are five new ones, the same for everybody, so you can compare with your friends. After those you can play as many random rounds as you like.</p></details>
+  <details><summary>Is any real money in this?</summary><p>No. It's play money, and you can't win or lose anything. You don't need a wallet or an account, and there's nothing to install.</p></details>
+  <details><summary>How do you work out what I get?</summary><p>Like pump.fun does. Your order moves the price in the coin's real pool. pump.fun takes 1.25% and a terminal like Axiom about 1%, when you buy and again when you sell. An order takes 3 seconds. Two things aren't in there: orders that fail, and what other people would have done because of your trade.</p></details>
+  <details><summary>What does RED mean in this game?</summary><p>Before you could buy, one of two things was true: a crew that had dumped another coin together was in it, or one wallet had bought 30% or more in one go. 40 of the 60 coins had one of these two. 28 of them lost half so fast that a stop loss at half got less than $25 of $100 back. Of the other 20 coins, 1 did. Coins with a warning often go up first, just like the others. The difference is how they fall. Our full check looks at more than these two things.</p></details>
+  <details><summary>Is this like real trading?</summary><p>It's a practice game. In real life you'd also pay for priority, some orders fail, and you don't know in advance which coins even get to $20,000: most never do. Of the 394 that did, 334 were down by half within the hour. So doing well here doesn't mean you'd make money with real coins.</p></details>
+  <p class="how">What these numbers come from: <a href="../stoploss/">Does a stop loss work on memecoins?</a></p>
+  </div>
+  </main>
+
+  <!-- guides -->
+  <h2 class="sec">More free guides</h2>
+  <nav class="guides" aria-label="More free guides">
+      <a href="../cabal/"><b>Cabal coins: one crew, hundreds of wallets</b><span>1,264 holders. 595 of them were one crew.</span></a>
+      <a href="../stoploss/"><b>Does a stop loss work on memecoins?</b><span>On more than half of the coins it got less than $10 of $100 back.</span></a>
+      <a href="../fakes/"><b>Fake billion-dollar coins</b><span>One showed $1.88 billion. Four seconds later: under $2,000.</span></a>
+      <a href="../mayhem/"><b>Mayhem mode</b><span>$93,800 on the chart, under $1 in the coin.</span></a>
+  </nav>
+  <!-- /guides -->
+
+  <footer>Play money only. Not made or endorsed by pump.fun, Axiom, DexScreener or any of these coins. A warning isn't an accusation against anybody: it shows what wallets did on a public blockchain. This isn't financial advice.<br>
+    <a href="../#guides">All free guides</a> · <a href="../privacy.html">Privacy</a> · © 2026 Pump HQ</footer>
+</div>
+<script src="../assets/game.js"></script>
+</body>
+</html>

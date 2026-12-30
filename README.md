@@ -42,6 +42,8 @@ What BOOST on pump.fun is (the rocket on Axiom), and what happens when it ends: 
 
 What Axiom's error messages mean, and what a failed trade costs: https://pumphq.github.io/scanner/errors/
 
+Can you sell before the rug? A free memecoin trading game with real pump.fun coins and play money: https://pumphq.github.io/scanner/game/
+
 Federal Crypto Reserve, USOV, USFF: how a coin fakes a billion dollars: https://pumphq.github.io/scanner/fakes/
 
 Does a stop loss work on memecoins? $45 of $100 back, less than $10 with a crew or one big buyer in the coin: https://pumphq.github.io/scanner/stoploss/
