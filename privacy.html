@@ -21,10 +21,10 @@
 <body>
 <main>
   <h1>Pump HQ Scanner privacy policy</h1>
-  <p class="muted">Last updated: December 29, 2026</p>
+  <p class="muted">Last updated: December 30, 2026</p>
   <p>Pump HQ Scanner is a browser extension that adds labels, a coin panel and launch alerts to
      axiom.trade, pump.fun and Terminal (terminal.pump.fun, trade.padre.gg). This policy explains what it stores and what it sends.
-     Some things only happen from version 2.3.0, 2.3.1, 2.3.2 or 2.3.3 on. Those say so.</p>
+     Some things only happen from version 2.3.0, 2.3.1, 2.3.2, 2.3.3 or 2.3.4 on. Those say so.</p>
 
   <div class="card">
     <h2>Before you agree (from version 2.3.0)</h2>
@@ -42,7 +42,8 @@
        Scanner you've seen. It also remembers the first five days you used it on (from version 2.3.1), so only people who
        know it are asked for a rating. For live warnings (from version 2.3.2) it remembers the last coins you had open until you close the
        browser. When Axiom shows an error message, like "slippage too low", the extension recognizes it to explain it (from version 2.3.3), and
-       remembers which ones it has explained. None of it is uploaded, except your Scanner key, the pass of the free hour, the
+       remembers which ones it has explained. From version 2.3.4 it also remembers how many free checks you have left today, when your key
+       ended, that you asked for your free hour, and that it has been on Axiom in this browser (then it doesn't ask "New to Axiom?" any more). None of it is uploaded, except your Scanner key, the pass of the free hour, the
        addresses of coins and the wallets of devs you track, as described below.</p>
 
     <h2>What the extension sends</h2>
@@ -69,6 +70,11 @@
           a pass that works for 60 minutes in this browser. Our server keeps a scrambled version of the number for 45 days,
           because there's one free hour per browser, and a scrambled version of your IP address for 7 days, because there's a
           limit per internet connection.</li>
+      <li><b>The free checks after the free hour (from version 2.3.4).</b> When your free hour is over or your key has ended, you can still
+          check three coins a day on a coin's page. Only when you click "Check this coin", the extension sends our server the coin's
+          address and a scrambled version of the random number, which counts your free checks. It's the same as with the
+          <a href="#freecheck">free coin check on this site</a>: that number and your IP address are scrambled, only used for the daily
+          limits, and deleted when the day is over (UTC).</li>
       <li><b>If you click "Start my free day" or "Get Pro" in the extension (from version 2.3.0),</b> it sends our server the
           random number and the plan you picked. Our server makes a checkout link at Whop with a random code on it. While you're
           there, and now and then for up to a day after, the extension asks our server whether it's done, and our server asks Whop, so the Scanner can
@@ -108,6 +114,11 @@
           day whether there's news, and from version 2.3.3 also when you open its window (once an hour at most). Nothing about you is sent with it.</li>
       <li><b>What it costs (from version 2.3.0):</b> where the extension names a price, it asks our server for today's price. Nothing
           about you is sent with it.</li>
+      <li><b>What our check found (from version 2.3.4):</b> when your free hour is over or your key has ended, the extension asks our server what
+          became of the coins our check flagged in the last 24 hours, to show you the numbers. Nothing about you is sent with it.</li>
+      <li><b>The referral link to Axiom (from version 2.3.4)</b> only carries our referral name, pumphq. The Scanner doesn't count who clicks it and tells us nothing about it. If you
+          sign up with it, or type that name in as the code, Axiom knows that you came from us and pays us a share of your fees; what it
+          shows us about sign-ups, for example that you joined or how much you trade, is up to Axiom.</li>
       <li><b>When you remove the Scanner (from version 2.3.1),</b> your browser opens a page on this site that asks what was missing.
           Its address only has the version number in it. Nothing is sent unless you tap an answer or press Send there.</li>
       <li><b>"Share" (from version 2.3.1)</b> only copies a text on your computer. Nothing is sent.</li>
@@ -119,8 +130,8 @@
     <h2>Your IP address</h2>
     <p>Like every website, our server sees the IP address a request comes from. It's used to stop too many requests at once and,
        scrambled and kept only in memory, to let an update or reinstall on the same network take over your key within a minute.
-       It's only saved, scrambled, for three things: the free hour (7 days, from version 2.3.0), the free coin check on our
-       site, and messages to us (both only until the day is over, because there's a limit per day).</p>
+       It's only saved, scrambled, for three things: the free hour (7 days, from version 2.3.0), the free coin checks on our
+       site and in the Scanner, and messages to us (these only until the day is over, because there's a limit per day).</p>
 
     <h2 id="ideas">Messages to us</h2>
     <p>You can write to us in the Scanner (from version 2.3.1), on <a href="ideas/">our page for ideas</a> and on the page that opens when
@@ -155,7 +166,7 @@
     <p>After you bought on Whop, our <a href="welcome/">welcome page</a> asks the Scanner in your browser whether it's there and on (from version 2.3.3), so
        one click can open its window for your key. The answer stays in your browser.</p>
 
-    <h2>The free coin check on this site</h2>
+    <h2 id="freecheck">The free coin check on this site</h2>
     <p>When you check a coin on <a href="check/">pumphq.github.io/scanner/check</a>, or open a link to a coin that somebody shared from
        there or from the Scanner, the page sends the Pump HQ server the coin's
        address and a random number your browser made up, which counts your free checks. That number and your IP address are
