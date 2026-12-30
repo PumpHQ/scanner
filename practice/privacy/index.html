@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pump HQ Practice privacy policy</title>
+<meta name="description" content="What Pump HQ Practice, the paper trading extension for Axiom, stores on your computer and what it sends.">
+<style>
+  :root { --bg: #0b0c10; --card: #101114; --line: #22242d; --text: #e6e7ee; --muted: #9a9db0; --accent: #f3bd5c; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Inter, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 40px 16px 64px; }
+  h1 { font-size: 28px; line-height: 1.25; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 28px 0 6px; }
+  .muted { color: var(--muted); font-size: 14px; }
+  ul { padding-left: 22px; margin: 8px 0; }
+  li { margin: 6px 0; }
+  a { color: var(--accent); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 4px 20px 16px; margin-top: 24px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Pump HQ Practice privacy policy</h1>
+  <p class="muted">Last updated: December 30, 2026</p>
+  <p>Pump HQ Practice is a browser extension for practicing memecoin trades on axiom.trade with play money. This page says what it
+     keeps and what it sends.</p>
+
+  <div class="card">
+    <h2>What stays on your computer</h2>
+    <p>Your practice trades, your balance of play money, your orders, your settings, the place of the panel, the last prices and what our
+       server told you about your coins. All of it is kept in your browser's extension storage and nowhere else. There is no account. If you
+       remove the extension, it's deleted. A backup is a file you save yourself.</p>
+
+    <h2>What it reads on Axiom</h2>
+    <p>Two things: the address of the page, to know which coin you have open, and the title of the tab, where Axiom writes the coin's name
+       and its price. It reads no wallet, no balance and none of your real trades. It clicks nothing on Axiom and sends nothing to Axiom. It
+       doesn't run on any other site.</p>
+
+    <h2>What it sends</h2>
+    <ul>
+      <li><b>DexScreener</b> gets the address of the coin you have open and of the coins you hold or have an order for, to answer with
+          their prices. For coins with an order that also happens while their page is closed.</li>
+      <li><b>GeckoTerminal</b> gets a coin's address and the address of its trading pool, and only when you have an order for that coin and
+          its price couldn't be seen for a few minutes, for example because your browser was closed, your computer slept or DexScreener had
+          no answer. That's how the order finds out what the price did in the meantime. Until it knows, it asks again.</li>
+      <li><b>Our server</b> gets a coin's address in two cases. First, when a coin you have open, hold or have an order for looks like a Mayhem coin:
+          there pump.fun's bot moves the price, and a sale can't bring more than the money that's really in the coin. Our server answers how much
+          that is, and it's asked again while you look at the coin or hold it. When you buy a coin in its first minutes, nobody else can tell yet whether it's
+          one, so our server is asked about that coin, too. If it's an ordinary one, it isn't asked about it again. For all other coins this never happens. Second, when you click "Ask Pump HQ about
+          my coins", or by itself when you open that page if you ticked "Always ask": it gets the addresses of your coins and answers with what our
+          coin check saw. Nothing else goes with either: no amounts, no times, no name, and no number for your browser. How many coins a connection asked for is counted under a scrambled IP address, only in
+          memory, until the day is over (UTC) or the server restarts, because there's a limit per day.</li>
+    </ul>
+    <p>DexScreener and GeckoTerminal are public market-data services. Like every website, all three see the IP address a question comes from.
+       Cloudflare passes the questions to our server on. In the Chrome Web Store's words, the coin you have open is "web history", and its
+       address and price are "website content".</p>
+
+    <h2>Links</h2>
+    <p>The extension has links to our Scanner and to Axiom. One of them is our referral link for Axiom, and it says so. They only open when you click them.
+       The ones to our own website have "r=practice" in their address, so we can count how many visitors came from here. Nothing else tells us that you clicked. If you sign up on Axiom through it, Axiom pays us a share of your fees and shows us that somebody signed up.</p>
+
+    <h2>How we use it</h2>
+    <p>The use of information received from Google APIs will adhere to the
+       <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use" rel="noopener">Chrome Web Store User Data Policy</a>, including
+       the Limited Use requirements. In plain words: what the extension sends is only used to show you prices, to find out how much money is in a coin, to fill your practice orders and to tell you what
+       our check saw. We don't sell it, we don't use it for ads, and we don't count what you do in the extension.</p>
+
+    <h2>Contact</h2>
+    <p>Questions: write to <a href="mailto:pumphqsupport@gmail.com">pumphqsupport@gmail.com</a>. The Scanner and this website have
+       <a href="../../privacy.html">their own privacy page</a>.</p>
+  </div>
+</main>
+</body>
+</html>
