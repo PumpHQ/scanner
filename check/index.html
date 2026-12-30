@@ -335,9 +335,11 @@ var PHQ_SHARE = (function () {
     [/^pump\.fun just stopped buying/i, "For about 5 minutes after it graduated, pump.fun was buying this coin itself. That pushed the price up, and now it's over."],
     [/look like fresh wallets/i, "Real traders trade many coins. When nearly all of the biggest holders have never touched another one, somebody often made these wallets just for this coin. In our count such coins went up more often than others at first, and fell to almost nothing within seconds more often, too."],
     [/can take the coins of/i, "These holders gave another wallet the right to move their coins, so all of it can be sold in one go. That's how 64% of $korvane was sold in one second: from $118,600 to $1,700."],
+    [/^one wallet bought [\d.]+% of this coin in one go/i, "When that much is sold at once, the price is at the bottom within a second, before anybody else can sell."],
+    [/^the dev bought [\d.]+% of this coin in one go/i, "That's the maker's own purchase. When that much is sold at once, the price is at the bottom within a second, before anybody else can sell."],
     [/^New dev, same wallets/i, "The dev's wallet is new, but these holders aren't. They sold another coin in one go before, and they can do it again here."],
     [/(dumped|sold) (a coin|coins) together with/i, "Back then they all sold in one go. One or two such wallets can still be chance."],
-    [/(dumped|sold) (a coin|coins) together/i, "They sold that coin in one go. Now they hold this one, and they can do it again. A stop loss doesn't save you then: sold at half, $8 of $100 came back in our count, on other coins $42."],
+    [/(dumped|sold) (a coin|coins) together/i, "They sold that coin in one go. Now they hold this one, and they can do it again. A stop loss doesn't save you then: sold at half, $8 of $100 came back in our count."],
     [/^shows \$.*real buyers? in 24 hours/i, "Jupiter leaves out wallets that look like bots. That leaves almost nobody to sell to, whatever the price says."],
     [/^fake crowd/i, "A big holder count should mean lots of people. This one looks like one person with many wallets, who can sell them all at once."],
     [/who bought still holds/i, "In a real crowd, a lot of people sell within minutes. When almost nobody does, it can be one person with many wallets."],
@@ -425,6 +427,10 @@ var PHQ_SHARE = (function () {
     if (d.mcap >= 1e6 && ((d.red || []).some(function (t) { return /^the dev bought [\d.]+% of this coin at launch|^dev sniped own launch: bought /i.test(t); }) || (d.red || []).concat(d.warn || []).some(function (t) { return /^shows \$.*real buyers? in 24 hours/i.test(t); }))) {
       var bh = el("p", "after"), bl = el("a", "", "How a coin shows " + (d.mcap >= 1e9 ? "billions" : "millions") + " with nobody buying");
       bl.href = "../fakes/"; bh.appendChild(bl); box.appendChild(bh);
+    }
+    if ((d.red || []).concat(d.warn || []).some(function (t) { return /^(one wallet|the dev) bought [\d.]+% of this coin in one go/i.test(t); })) {
+      var sp = el("p", "after"), sl = el("a", "", "Why a stop loss doesn't help on such a coin");
+      sl.href = "../stoploss/"; sp.appendChild(sl); box.appendChild(sp);
     }
     if ((d.red || []).concat(d.warn || []).some(function (t) { return /can take the coins of|(dumped|sold) (a coin|coins) together|look like fresh wallets/i.test(t); })) {
       var ch = el("p", "after"), cl = el("a", "", "How a crew dumps a coin with hundreds of wallets");
