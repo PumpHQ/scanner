@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper trading for Axiom: practice memecoins with fake SOL</title>
+<link rel="canonical" href="https://pumphq.github.io/scanner/practice/">
+<meta name="description" content="Free paper trading on Axiom's own page: play money, live prices, stop loss and take profit. When a coin dies, it shows you why. No account, no wallet.">
+<meta property="og:title" content="Trade memecoins on Axiom with fake SOL">
+<meta property="og:description" content="Live prices, stop loss, take profit. And when the coin dies, it shows you why. Free Chrome extension.">
+<meta property="og:image" content="https://pumphq.github.io/scanner/assets/og_practice.png">
+<meta property="og:url" content="https://pumphq.github.io/scanner/practice/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0718">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://scanner.pumphq.workers.dev; img-src 'self'; style-src 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'self'">
+<link rel="icon" href="../assets/favicon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "name": "Pump HQ Practice",
+   "applicationCategory": "FinanceApplication",
+   "operatingSystem": "Chrome, Edge, Brave",
+   "description": "Paper trading for memecoins on Axiom, with play money and live prices.",
+   "image": "https://pumphq.github.io/scanner/assets/og_practice.png",
+   "url": "https://pumphq.github.io/scanner/practice/",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is it free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, all of it. No account and no card. We earn money when somebody signs up on Axiom through our referral link, or buys our Scanner."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I lose real money with it?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not with the extension. It never touches your wallet and clicks nothing on Axiom. Axiom's own buttons still trade with real money, so watch which box you're clicking in: ours says PRACTICE."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How real are the prices?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It takes the live price that Axiom writes into the title of the tab, and works out what your purchase would move in the pool. Fees, priority fee and slippage are counted like in a real trade, so some trades fail, too."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does a stop loss work like in real life?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, and that's the point. When a coin drops from $36,000 to $2,000 within one second, your stop sells at $2,000. It then shows you what happened."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What happens to my orders when I close the page?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "While your browser is open, it keeps looking up the prices of coins with an order. Those can be up to three minutes old, so an order goes off a bit later than with the page open. After the browser was closed, it goes through the minutes in between and fills the order where it would have gone off."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it work on a phone?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No, Chrome extensions only work on computers. On your phone you can play our 5 coins of the day."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it work on pump.fun, Terminal or GMGN?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not yet. Only Axiom shows a live price we can use in the open page. Coins from pump.fun work, you just open them on Axiom."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<style>
+  :root {
+    --bg: #0b0714; --bg2: #140b24; --card: rgba(24, 15, 42, .78); --line: rgba(160, 120, 255, .18);
+    --text: #f1eefb; --muted: #b3abcb; --neon: #7cff4f; --red: #ff5d6c; --green: #2fd18b; --amber: #ffcf5a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--text); font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+         background: radial-gradient(900px 480px at 80% -8%, rgba(123, 63, 214, .38), transparent 60%),
+                     linear-gradient(180deg, var(--bg2) 0%, var(--bg) 45%, #07050d 100%); min-height: 100vh; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 18px 48px; }
+  a { color: #8fd8ff; }
+  :focus-visible { outline: 3px solid #8fd8ff; outline-offset: 2px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 0 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; color: var(--text); text-decoration: none; }
+  .brand img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 0 0 1px var(--line); }
+  .where { font-size: 12.5px; font-weight: 700; color: #0b1a05; background: var(--neon); border-radius: 999px; padding: 6px 12px; white-space: nowrap; text-decoration: none; }
+  h1 { font-size: clamp(30px, 8.4vw, 44px); line-height: 1.07; letter-spacing: -1.1px; margin: 10px 0 12px; font-weight: 800; }
+  .lead { font-size: 17px; color: #d8d1ec; margin: 0 0 16px; }
+  .big { border: 1px solid rgba(255, 93, 108, .45); background: linear-gradient(180deg, rgba(255, 93, 108, .20), rgba(255, 93, 108, .07)); border-radius: 16px; padding: 16px 18px; }
+  .big b { display: block; font-size: 44px; line-height: 1; letter-spacing: -1.5px; color: #ff8390; }
+  .big span { display: block; margin-top: 8px; font-size: 16.5px; }
+  h2.sec { font-size: 23px; line-height: 1.2; letter-spacing: -.4px; margin: 34px 0 12px; }
+  .n { border: 1px solid var(--line); background: var(--card); border-radius: 16px; padding: 16px 17px; margin: 0 0 12px; }
+  .n h3 { margin: 0 0 6px; font-size: 19px; line-height: 1.25; letter-spacing: -.2px; }
+  .n p { margin: 0 0 11px; color: #ded8ef; }
+  .n p:last-child { margin-bottom: 0; }
+  .cmp { display: grid; gap: 7px; margin: 0 0 11px; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: baseline; font-size: 15px; }
+  .row b { font-size: 17px; font-variant-numeric: tabular-nums; }
+  .row i { grid-column: 1 / -1; display: block; height: 9px; border-radius: 6px; background: rgba(255, 255, 255, .09); overflow: hidden; }
+  .row i::before { content: ""; display: block; height: 100%; width: var(--w); border-radius: 6px; background: var(--c, #8f7bd6); }
+  .cap { margin: 0 0 9px; font-size: 13.5px; font-weight: 700; color: var(--muted); }
+  .take { border-left: 3px solid var(--amber); padding-left: 12px; }
+  .cta { margin: 26px 0 0; border: 1px solid rgba(124, 255, 79, .38); background: rgba(124, 255, 79, .07); border-radius: 16px; padding: 18px; }
+  .cta h2 { margin: 0 0 6px; font-size: 21px; letter-spacing: -.3px; }
+  .cta p { margin: 0 0 13px; color: #ded8ef; }
+  .btn { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 54px; padding: 12px 18px; border-radius: 13px; font-weight: 800; font-size: 18px; line-height: 1.2; text-decoration: none; background: var(--neon); color: #0b1a05; }
+  .alt { display: block; margin-top: 12px; text-align: center; font-size: 15.5px; }
+  .how { color: var(--muted); font-size: 14.5px; }
+  .how p { margin: 0 0 10px; }
+  footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; }
+  .n ol { margin: 0; padding-left: 21px; color: #ded8ef; } .n li { margin: 0 0 9px; } .n li:last-child { margin-bottom: 0; }
+  .row i.bare { background: none; }
+  details { margin: 0 0 12px; font-size: 14px; color: #d8d1ec; } summary { cursor: pointer; padding: 6px 0; color: #8fd8ff; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } th, td { text-align: left; padding: 5px 8px 5px 0; border-bottom: 1px solid rgba(255, 255, 255, .09); font-weight: 400; } th { color: var(--muted); font-size: 12.5px; }
+  html:not(.sent) .sent-only, .sent .new-only { display: none !important; }
+  svg { display: block; width: 100%; height: auto; } svg text { fill: #b9add6; font-size: 11.5px; } svg text.v { fill: #ffb3bb; font-size: 13px; font-weight: 700; }
+  .key2 { display: flex; flex-wrap: wrap; gap: 5px 18px; margin: 12px 0 4px; font-size: 15px; } .key2 span::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 7px; border-radius: 3px; background: #7c6cf0; vertical-align: -1px; } .key2 .r::before { background: #ff5d6c; } .key2 .o::before { background: #c98500; }
+  .lv { margin: 13px 0 0; } .lv > b { display: block; margin: 0 0 4px; font-size: 15px; } .lv div { display: flex; align-items: center; gap: 8px; margin: 2px 0 0; padding-right: 44px; } .lv i { display: block; flex: none; width: var(--w); height: 14px; border-radius: 0 4px 4px 0; background: #7c6cf0; } .lv .cr i { background: #ff5d6c; } .lv .on i { background: #c98500; } .lv .on span { color: #f3bd5c; } .lv div span { font-weight: 700; font-size: 15px; line-height: 1; font-variant-numeric: tabular-nums; } .lv .cr span { color: #ff8390; }
+  .two { display: grid; gap: 22px; margin: 14px 0 0; } @media (min-width: 700px) { .two { grid-template-columns: 1fr 1fr; gap: 26px; } .two .wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: center; } }
+  .n .ch { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0 0 6px; } .ch b { font-size: 17px; color: #f4f0ff; } .ch span { color: var(--muted); font-size: 14px; } .n .cf { margin: 7px 0 0; font-size: 15.5px; } .cf b { color: #ff8390; }
+  .n blockquote { margin: 12px 0; padding: 1px 0 1px 12px; border-left: 3px solid rgba(160, 120, 255, .5); } blockquote b { display: block; } blockquote span { display: block; margin-top: 3px; color: var(--muted); font-size: 14.5px; }
+  .n ol + .take { margin-top: 14px; } .n table + p { margin-top: 14px; }
+  td { font-size: 14px; } td:nth-child(n+2), th:nth-child(n+2) { text-align: right; padding-right: 0; padding-left: 8px; }
+  .paste { margin: 16px 0 0; } .paste label { display: block; margin: 0 2px 7px; font-weight: 700; } .paste div { display: flex; gap: 8px; }
+  .paste input[type=text] { flex: 1; min-width: 0; min-height: 50px; padding: 0 14px; border: 1px solid rgba(160, 120, 255, .45); border-radius: 13px; background: rgba(0, 0, 0, .35); color: #fff; font: 600 16px ui-monospace, Consolas, monospace; }
+  .paste button { min-height: 50px; padding: 0 18px; border: 0; border-radius: 13px; background: var(--neon); color: #0b1a05; font: 800 16.5px/1 Inter, system-ui, sans-serif; cursor: pointer; }
+  html:not(.sent) .sent-only, .sent .new-only { display: none !important; }
+  /* guides */
+  #guides h2 { text-wrap: balance; }
+  .guides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 10px; margin: 14px 0 0; }
+  .guides a { display: block; padding: 14px 16px; border: 1px solid rgba(160, 120, 255, .24); border-radius: 14px; background: rgba(255, 255, 255, .035); color: var(--text); text-decoration: none; }
+  .guides a:hover, .guides a:focus-visible { border-color: rgba(124, 255, 79, .6); }
+  .guides b { display: block; font-size: 16.5px; line-height: 1.3; }
+  .guides span { display: block; margin-top: 3px; color: var(--muted); font-size: 14.5px; line-height: 1.45; }
+  /* /guides */
+</style>
+<style>
+  .shot { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); margin: 0 0 12px; } .sub { margin: 9px 0 0; text-align: center; color: var(--muted); font-size: 14px; }
+  .btn.gold { background: #f3bd5c; color: #1b1404; } .is-phone .pc-only { display: none !important; } html:not(.is-phone) .phone-only { display: none !important; }
+</style>
+<script src="../assets/practice.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="../"><img src="../assets/mascot.png" alt="" width="34" height="34">Pump HQ</a>
+    <a class="where" href="../check/?r=practice">Check a coin free</a>
+  </header>
+
+  <main>
+  <h1>Practice trading memecoins, right on Axiom</h1>
+  <p class="lead">A free Chrome extension with fake SOL and live prices. Buy, sell, set a stop loss, get rugged. It costs nothing, and afterwards you see why the coin died.</p>
+  <a class="btn gold pc-only" href="https://chromewebstore.google.com/detail/aohabeoapfphploichkdafajkncdekaa?utm_source=practice" target="_blank" rel="noopener">Add to Chrome, free</a>
+  <p class="sub pc-only">Works in Chrome, Edge and Brave. No account, no wallet.</p>
+  <a class="btn gold phone-only" href="../game/?r=practice">Play it on your phone: 5 real coins</a>
+  <p class="sub phone-only">The extension needs a computer. The game runs right here, free.</p>
+  <div style="margin-top:20px"><img class="shot" src="../assets/practice/1.webp" width="1280" height="800" alt="The practice box next to the chart of $QUANT: bought for 1 SOL at $32.8K, now up 51%"></div>
+
+  <section class="n">
+    <h3>How it works</h3>
+    <ol>
+      <li><b>Open any coin on Axiom.</b> The PRACTICE box is at the bottom left of its page. If Axiom was already open, press F5 there once.</li>
+      <li><b>Buy with one click.</b> You start with 10 SOL of play money.</li>
+      <li><b>Look at your portfolio</b> to see what worked, and why your coins died.</li>
+    </ol>
+    <p>Not on Axiom yet? There's a one-minute try-out in it, with a real coin that got rugged.</p>
+  </section>
+
+  <h2 class="sec">It rugs like the real thing</h2>
+  <img class="shot" src="../assets/practice/2.webp" width="1280" height="800" alt="The chart of $QUANT. The stop loss was set at $20K, the coin dropped in one second and it sold at $2.2K." loading="lazy">
+  <section class="n">
+    <p>With a slow price you could still sell at a profit after a rug, and you'd learn the wrong thing. This one takes every price Axiom shows. Fees, price impact and failed trades are in there, too.</p>
+    <p>$QUANT was a real coin on December 29. Its price went from $36,000 to $2,200 in one second. A stop loss at $20,000 couldn't save anybody. <a href="../stoploss/?r=practice">What a stop loss gets back, on 394 coins</a></p>
+    <p>And on pump.fun's Mayhem coins a bot moves the price without putting much money in. When Practice spots one, it looks up how much is really in the coin and never pays you more than that. <a href="../mayhem/?r=practice">What Mayhem mode does</a></p>
+  </section>
+
+  <h2 class="sec">Then it tells you why</h2>
+  <img class="shot" src="../assets/practice/3.webp" width="1280" height="800" alt="Why did it die? The dev had bought 37% of it in one go, then 964 wallets sold at once." loading="lazy">
+  <section class="n">
+    <p>If you ask it to, it looks up your coins in our own coin check: had one wallet bought a big part of it? Had its holders dumped a coin together before? Who sold in the second it crashed?</p>
+    <p>That's what you take with you when you trade for real.</p>
+  </section>
+
+  <img class="shot" src="../assets/practice/4.webp" width="1280" height="800" alt="Your numbers: how many trades you won, average win and loss, a calendar of your days" loading="lazy">
+  <img class="shot" src="../assets/practice/5.webp" width="1280" height="800" alt="Stop loss and take profit that set themselves on every coin you buy" loading="lazy">
+
+  <div class="cta" style="border-color:rgba(243,189,92,.45);background:rgba(243,189,92,.08)">
+    <h2>Lose fake SOL first</h2>
+    <p>Doing well with play money doesn't mean you'd make money with real coins. But every mistake in here is free.</p>
+    <a class="btn gold pc-only" href="https://chromewebstore.google.com/detail/aohabeoapfphploichkdafajkncdekaa?utm_source=practice" target="_blank" rel="noopener">Add to Chrome, free</a>
+    <a class="btn gold phone-only" href="../game/?r=practice">Play 5 real coins on your phone</a>
+  </div>
+
+  <h2 class="sec">Questions</h2>
+  <details><summary>Is it free?</summary><p>Yes, all of it. No account and no card. We earn money when somebody signs up on Axiom through our referral link, or buys our Scanner.</p></details>
+  <details><summary>Can I lose real money with it?</summary><p>Not with the extension. It never touches your wallet and clicks nothing on Axiom. Axiom's own buttons still trade with real money, so watch which box you're clicking in: ours says PRACTICE.</p></details>
+  <details><summary>How real are the prices?</summary><p>It takes the live price that Axiom writes into the title of the tab, and works out what your purchase would move in the pool. Fees, priority fee and slippage are counted like in a real trade, so some trades fail, too.</p></details>
+  <details><summary>Does a stop loss work like in real life?</summary><p>Yes, and that's the point. When a coin drops from $36,000 to $2,000 within one second, your stop sells at $2,000. It then shows you what happened.</p></details>
+  <details><summary>What happens to my orders when I close the page?</summary><p>While your browser is open, it keeps looking up the prices of coins with an order. Those can be up to three minutes old, so an order goes off a bit later than with the page open. After the browser was closed, it goes through the minutes in between and fills the order where it would have gone off.</p></details>
+  <details><summary>Does it work on a phone?</summary><p>No, Chrome extensions only work on computers. On your phone you can <a href="../game/?r=practice">play our 5 coins of the day</a>.</p></details>
+  <details><summary>Does it work on pump.fun, Terminal or GMGN?</summary><p>Not yet. Only Axiom shows a live price we can use in the open page. Coins from pump.fun work, you just open them on Axiom.</p></details>
+
+  <div class="cta">
+    <h2>Ready for real coins?</h2>
+    <p>Practice shows you why a coin died. The Pump HQ Scanner warns you before you buy: it checks every coin you open on Axiom, and keeps watching while you hold it.</p>
+    <a class="btn pc-only" href="https://chromewebstore.google.com/detail/olaljdjbkmfakgmmfbkncmfeclodajej?utm_source=practice_page" target="_blank" rel="noopener">Try the Scanner, first hour free</a>
+    <a class="btn phone-only" href="../check/?r=practice">Check a coin free</a>
+    <a class="alt pc-only" href="../check/?r=practice">Or check one coin free, right here</a>
+    <p class="phone-only" style="margin:12px 0 0">The Scanner is an extension for your computer. The check works right here.</p>
+  </div>
+
+  <section class="n" style="margin-top:22px">
+    <h3>New to Axiom?</h3>
+    <p>Sign up with <a href="https://axiom.trade/@pumphq" target="_blank" rel="noopener sponsored">our referral link</a>, or type the code <b>pumphq</b> where it asks for one, and you pay 10% less in fees. It only counts at sign-up. Axiom pays us a share of your fees, and you pay nothing extra.</p>
+  </section>
+  </main>
+
+  <!-- guides -->
+  <!-- /guides -->
+  <!-- guides -->
+  <h2 class="sec">More free guides</h2>
+  <nav class="guides" aria-label="More free guides">
+      <a href="../game/"><b>Can you sell before the rug?</b><span>A game with 5 real coins and $500 of play money.</span></a>
+      <a href="../caught/"><b>Caught today</b><span>Coins with our two strongest warnings, and what they did next.</span></a>
+      <a href="../cabal/"><b>Cabal coins: one crew, hundreds of wallets</b><span>1,264 holders. 595 of them were one crew.</span></a>
+      <a href="../stoploss/"><b>Does a stop loss work on memecoins?</b><span>On more than half of the coins it got less than $10 of $100 back.</span></a>
+  </nav>
+  <!-- /guides -->
+
+  <footer>Play money only, and not financial advice. <a href="privacy/">Privacy of Pump HQ Practice</a><br>
+    <a href="../#guides">All free guides</a> · <a href="../privacy.html">Privacy of this website</a> · <a href="../">Pump HQ Scanner</a></footer>
+</div>
+</body>
+</html>
