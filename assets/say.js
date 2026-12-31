@@ -18,11 +18,32 @@
   function random() { return Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(16)), function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); }
   function say(t) { msg.textContent = t; msg.hidden = !t; }
 
+  // Is there a payment card's number in it ("number"), or only the code on its back ("code")? Then it isn't sent. The same rule as in the Scanner (say.js) and on our server (ideas_text.py no_card)
+  function card(text) {
+    const t = text.replace(/[^\S\n]|\u2800/g, " ").replace(/[\p{C}\p{M}\u115f\u1160\u3164\uffa0]/gu, c => (c === "\n" ? c : "")).replace(/ {3,}/g, "  ").replace(/[\u0660-\u0669\u06f0-\u06f9\uff10-\uff19]/g, c => c.charCodeAt(0) & 15);
+    const fits = s => {
+      const d = s.replace(/\D/g, "");
+      if (!/^[2-6]\d{12,18}$/.test(d) || d.endsWith("000000")) return false;                        // how no card begins or ends: a time, a coin's supply
+      const sum = [...d].reverse().reduce((a, c, n) => a + (n % 2 ? c * 2 - (c > 4 ? 9 : 0) : +c), 0);
+      return sum % 10 === 0 || /^(\d{4}(\D)\d{4}\2\d{4}\2\d{4}|3[47]\d\d(\D)\d{6}\3\d{5})$/.test(s);
+    };
+    for (const m of t.matchAll(/\d(?:[ \-\u2010-\u2015\u2212\uff0d]{0,3}\d){12,}/g)) {
+      const row = m[0], g = [...row.matchAll(/\d+/g)].map(x => [x.index, x.index + x[0].length]);      // its groups
+      if (/[_$/]$|\d[.,]$/.test(t.slice(0, m.index))) g.shift();                                    // an amount, or a part of a link
+      if (/^(%|[.,]\d)/.test(t.slice(m.index + row.length))) g.pop();
+      const long = g.map(([a, b]) => b - a), is = (i, j) => fits(row.slice(g[i][0], g[j][1]));
+      if (g.length && (Math.min(...long) > 2 || Math.max(...long) === 1) && is(0, g.length - 1)) return "number";        // "412 31 12 4000 2500 1200" is a list of numbers, whatever they add up to
+      for (let i = 0; i < g.length; i++) for (let j = i; j < i + 6 && long[j] > 2; j++) if (is(i, j)) return "number";
+    }
+    if (/(^|\D)[2-6]\d{3}([.,/_|])\d{4}\2\d{4}\2\d{4}(?!\d)/.test(t)) return "number";
+    return /\b(cvc2?|cvv2?|cid|security code)\W{0,3}(is\s)?\d{3,4}\b/i.test(t) ? "code" : "";
+  }
+
   function counted() {
     var left = MOST - text.value.length;
     count.textContent = left < 100 ? left + (left === 1 ? " letter left" : " letters left") : "";
   }
-  text.addEventListener("input", function () { counted(); if (failed === 0) say(""); });
+  text.addEventListener("input", function () { counted(); if (failed === 0 || /^That looks like/.test(msg.textContent)) say(""); });
   text.addEventListener("paste", function (e) {                                                // the browser cuts what doesn't fit, so say it
     var t = (e.clipboardData && e.clipboardData.getData("text")) || "", room = MOST - text.value.length + (text.selectionEnd - text.selectionStart);
     if (t.replace(/\r\n/g, "\n").length > room) setTimeout(function () { say("Only " + MOST + " letters fit. The rest was cut off."); }, 0);
@@ -31,6 +52,8 @@
   function go() {
     var t = text.value;
     if (!t.trim()) { say("Write something first."); text.focus(); return; }
+    var no = card(t);
+    if (no) { say("That looks like " + (no === "code" ? "the code on a card" : "a card number") + ". Please take it out."); text.focus(); return; }
     if (last.text !== t) last = { text: t, id: random() };                                      // the same text again keeps its number: it can't be stored twice
     var b = { where: where, text: t, id: last.id };
     if (answer) b.answer = answer;

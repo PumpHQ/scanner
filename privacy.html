@@ -21,10 +21,10 @@
 <body>
 <main>
   <h1>Pump HQ Scanner privacy policy</h1>
-  <p class="muted">Last updated: December 30, 2026</p>
+  <p class="muted">Last updated: December 31, 2026</p>
   <p>Pump HQ Scanner is a browser extension that adds labels, a coin panel and launch alerts to
      axiom.trade, pump.fun and Terminal (terminal.pump.fun, trade.padre.gg). This policy explains what it stores and what it sends.
-     Some things only happen from version 2.3.0, 2.3.1, 2.3.2, 2.3.3 or 2.3.4 on. Those say so.</p>
+     Some things only happen from version 2.3.0, 2.3.1, 2.3.2, 2.3.3, 2.3.4 or 2.3.5 on. Those say so.</p>
 
   <div class="card">
     <h2>Before you agree (from version 2.3.0)</h2>
@@ -43,7 +43,8 @@
        know it are asked for a rating. For live warnings (from version 2.3.2) it remembers the last coins you had open until you close the
        browser. When Axiom shows an error message, like "slippage too low", the extension recognizes it to explain it (from version 2.3.3), and
        remembers which ones it has explained. From version 2.3.4 it also remembers how many free checks you have left today, when your key
-       ended, that you asked for your free hour, and that it has been on Axiom in this browser (then it doesn't ask "New to Axiom?" any more). None of it is uploaded, except your Scanner key, the pass of the free hour, the
+       ended, that you asked for your free hour, and that it has been on Axiom in this browser (then it doesn't ask "New to Axiom?" any more). From version 2.3.5 it
+       remembers that it asked you "What stopped you?", so it asks only once. None of it is uploaded, except your Scanner key, the pass of the free hour, the
        addresses of coins and the wallets of devs you track, as described below.</p>
 
     <h2>What the extension sends</h2>
@@ -110,6 +111,8 @@
           it. Your key and the random number don't. More under <a href="#ideas">Messages to us</a>.</li>
       <li><b>"What was missing?" (from version 2.3.1):</b> if you tap one of the four answers, only that answer is sent, and only
           counted.</li>
+      <li><b>"What stopped you?" (from version 2.3.5):</b> if you come back from Whop without a key, the extension may ask you that, once. We
+          count how often it was asked and which of the four answers was tapped, nothing else.</li>
       <li><b>News about the Scanner (from version 2.3.1):</b> with a key or in your free hour, the extension asks our server about once a
           day whether there's news, and from version 2.3.3 also when you open its window (once an hour at most). Nothing about you is sent with it.</li>
       <li><b>What it costs (from version 2.3.0):</b> where the extension names a price, it asks our server for today's price. Nothing
@@ -137,7 +140,8 @@
     <p>You can write to us in the Scanner (from version 2.3.1), on <a href="ideas/">our page for ideas</a> and on the page that opens when
        you remove the Scanner. We get your text, when it came and where you wrote it, and nothing about who you are. From the Scanner, what
        looks like an email address, a phone number, an @name or a key is taken out before the text is saved. On this site it stays in, so
-       we can answer if you want that.</p>
+       we can answer if you want that. A text that looks like it has a payment card's number in it isn't sent at all: the box asks you to
+       take it out (in the Scanner from version 2.3.5).</p>
     <p>We read every message ourselves, with the help of an AI tool. A short copy, without contact details and links, comes to our phone through a
        notification service (ntfy.sh). We use messages to make the Scanner better and to answer you, for nothing else. After 12
        months they're deleted. If you want one gone earlier, write to us and tell us how it starts.</p>
